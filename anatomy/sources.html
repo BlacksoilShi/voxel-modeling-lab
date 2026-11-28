@@ -13,6 +13,9 @@
 <li>安静呼吸的膈顶和肝脏位移幅度分别取 12 mm 和 10 mm。肺底随膈肌位移，肺尖附近逐渐衰减。心包与膈肌的联系用较小位移表示。实际呼吸节律与个体接触摩擦有待动态影像校准。<a href="https://pubmed.ncbi.nlm.nih.gov/7820402/">健康志愿者超声测量</a></li></ul>
 <h2>心脏与血流</h2><p>自建四腔、四瓣、体循环和肺循环的零维压力—流量模型。依据各腔压力差和阻力逐步积分血量，瓣膜采用单向流条件。几何使用各腔相对充盈率，心室壁内外侧使用不同的收缩幅度，瓣叶转角为模型近似。示踪点沿八段大血管的位置曲线移动，同一回流域按管段横截面积估计分流。适用范围为周期、方向、收缩与射血的耦合；分支速度分布、脉搏波传播及毛细血管交换仍待验证。<a href="https://www.imagwiki.nibib.nih.gov/physiome/jsim/models/webmodel/NSR/lumpedparametercirculation">Physiome 闭环模型</a> · <a href="https://models.physiomeproject.org/exposure/80b5f68859cc05abcc1656bc69e09580/ModelMain.cml/view">四腔循环建模文献</a> · <a href="data/validation.json">数值验证报告</a></p>
 
+<h2>附着区近看</h2>
+<p>左肘近看采用 DBCLS 的五个 BodyParts3D 3.0 STL，并对整个左臂使用同一平移配准。肌肉接合截面的顶点沿重建的肌腱带延伸到桡骨表面。止点区域参考解剖测量，具体位置、肌腱绕行和尺神经滑幅为演示近似。<a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D/tree/2c83c698788cff57f6317bddcf712e7acfbea7d8">STL 来源及授权说明</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/17923307/">远端肱二头肌附着区测量</a></p>
+<p>二尖瓣沿用原图谱的瓣叶与原生分支表面，根据心室侧深度及邻近距离，把候选腱索末端绑定于乳头肌三角面。近看视图依据房室压差、瓣环侧固定区和腱索长度限制更新形状。近似分色用于显示局部组织，完整瓣膜接触、逆流、个体应变和真实材料参数仍需独立验证。<a href="viewer/attachments.html#mitral">交互近看</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30187238/">腱索力学模型对照</a></p>
 <h2>验证边界</h2>
 <p>左肘七条肌肉的路径变化和闭合面体积均已检查。肱桡肌远端沿前臂旋转，左臂皮肤按原网格的连通区域识别。肌束长度仍需用同姿态超声或动态 MRI 校准。<a href="https://pubmed.ncbi.nlm.nih.gov/27083062/">人体肱二头肌与肱三头肌超声研究</a></p>
 <p>横结肠系膜、右臂的一个复合神经组，其体素占用体积与显示面有较大差异。部分细分血管与支气管的原始头文件所报容积，也与原网格本身不一致。多姿势下的软组织接触、皮下滑移及远端血流仍有待个体实测校准。</p>

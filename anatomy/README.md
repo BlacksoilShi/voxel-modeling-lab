@@ -46,3 +46,18 @@ anatomy/node_modules/.bin/esbuild anatomy/viewer/app.js --bundle --minify --outf
 使用空的重建目录会重做全部部件。复用相同输入和目录时，可从上次完成的部件继续。原始动捕文件存放在 sources；几何输入清单带 SHA-256。Z-Anatomy 神经组继承 CC BY-SA 4.0，4.3 OBJ 衍生部件遵循发布方所列 CC BY-SA 2.1 JP，DBCLS 4.0 数据遵循 CC BY 4.0。图谱源和逐组划分见来源页。
 
 可选的界面回归检查使用 Playwright 和本机 Chrome。启动查看器后运行 `node anatomy/build/check-viewer.cjs`；该脚本会重新生成 previews 下的实机截图。
+
+### 附着区近看
+
+在全身查看器中选择「附着与联动近看」，可切换左肘和二尖瓣。左肘使用相互独立的屈伸与旋前参数，二尖瓣读取同一循环模型的左房、左室压力。三维视图驱动几何表面，小窗以 0.125 mm 间距对当前姿态作实体横切。两套近看模型与全身查看器共用图谱坐标。
+
+重建时将下方的 `WORK` 替换为已有部件的烘焙目录，`STLS` 替换为用于缓存五个 BodyParts3D 3.0 STL 的目录。构建脚本会校验源文件的 SHA-256。
+
+```sh
+python3 anatomy/build/attachments.py WORK STLS
+anatomy/node_modules/.bin/esbuild anatomy/viewer/attachments.js --bundle --minify --outfile=anatomy/viewer/attachments.min.js
+anatomy/node_modules/.bin/esbuild anatomy/build/check-attachments.mjs --bundle --platform=node --outfile=/tmp/check-attachments.cjs
+node /tmp/check-attachments.cjs anatomy/data
+```
+
+左肘验证覆盖 25 组姿态，检查肌腱两端接缝、尺骨对旋前参数的独立性及桡骨远端移动方向。心脏验证覆盖 200 个周期采样，测量腱索绑定顶点与乳头肌表面的距离。体素切片另用 1 mm 校准立方体检查占用格数。
