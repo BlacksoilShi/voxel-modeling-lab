@@ -27,18 +27,7 @@
     "structures": 2051,
     "medianAbsolutePercent": 0.039,
     "p95AbsolutePercent": 0.331,
-    "overFivePercent": [
-      {
-        "id": "FJ3398",
-        "name": "Transverse mesocolon",
-        "pct": 28.03
-      },
-      {
-        "id": "za-right-arm-other",
-        "name": "right arm other nerve group",
-        "pct": 7.81
-      }
-    ]
+    "overFivePercent": []
   },
   "sourceVolumeComparison": {
     "minSourceVolumeCm3": 0.05,

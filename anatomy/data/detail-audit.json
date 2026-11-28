@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "baseSurfaces": 2472,
+    "baseTriangles": 8108922,
+    "registeredSurfaces": 535,
+    "registeredTriangles": 8171738,
+    "upgradedBaseTriangles": 1266670,
+    "maleSurfaces": 107,
+    "maleTriangles": 5501011,
+    "maleVoxelCells": 386670503,
+    "femaleSurfaces": 107,
+    "femaleTriangles": 4679510,
+    "femaleVoxelCells": 299550538
+  },
+  "registeredMeshesWithIrregularEdges": {
+    "FJ1462M": 4,
+    "FJ1537": 4
+  },
+  "baseMeshVolumeComparison": {
+    "minMeshVolumeCm3": 0.05,
+    "structures": 2051,
+    "medianAbsolutePercent": 0.039,
+    "p95AbsolutePercent": 0.331,
+    "overFivePercent": []
+  }
+}

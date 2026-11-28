@@ -30,6 +30,14 @@ const output = require('node:path').resolve(__dirname, '../previews');
     await page.locator('[data-key="organs"]').click();await ready();await page.locator('#slice').click();await page.locator('#height').fill('1190');await page.locator('#height').dispatchEvent('input');await page.waitForFunction(()=>document.querySelector('#legend').textContent.includes('实际占用'));await page.locator('#stage').screenshot({path:output+'/slice.jpg'});
     await page.locator('[data-key="arm"]').click();await ready();await page.locator('#patch').click();await page.waitForFunction(()=>document.querySelector('#legend').textContent.includes('取样窗'));await page.locator('#stage').screenshot({path:output+'/patch.jpg'});
     await page.locator('#home').click();await ready();await page.locator('#search').fill('正中神经');await page.locator('#matches button').first().click();await ready();assert((await page.locator('#selected').textContent()).includes('median nerve'));
+    for(const [id,source,label] of [['FJ3177','male','标本原始占用横切'],['FJ3256','female','标本原始占用横切'],['FJ3177','','配准高清表面横切'],['FJ1462M','','边缘未闭合']]){
+      await page.goto('/#part/'+id+(source?'/'+source:''));await ready();
+      await page.locator('#slice').click();
+      await page.waitForFunction(label=>document.querySelector('#legend').textContent.includes(label),label);
+      await page.locator('#surface').click();await ready();
+      await page.locator('#patch').click();
+      await page.waitForFunction(()=>document.querySelector('#legend').textContent.includes('取样窗'));
+    }
     assert.deepEqual(errors,[]);console.log('11 views, measured playback, 2 different posed voxel sections, local solid cells, and structure search verified.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

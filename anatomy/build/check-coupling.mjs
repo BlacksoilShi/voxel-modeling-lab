@@ -47,7 +47,7 @@ function inside(p,v,tri){
  return hits%2;
 }
 let changed=0,probes=0,insideRest=0;
-for(const [cavity,adjacent] of [['FJ2422',['FJ2428','FJ2420','FJ2429','FJ3413']],['FJ2423',['FJ2428','FJ2421','FJ2419','FJ2966']]]){
+for(const [cavity,adjacent] of [['FJ2422',['FJ2428','FJ2420','FJ2429','FJ3413','FJ2631','FJ2655','FJ2723']],['FJ2423',['FJ2428','FJ2421','FJ2419','FJ2966','FJ2631','FJ2655','FJ2723']]]){
  const surface=conform(load(cavity),heart.domain,'heart'),tri=surface.index.array,rest=pointsOf(surface),bindings=rest.map(p=>bindPoint(heart.domain,...p)),tests=[];
  for(const id of adjacent){
   const pts=pointsOf(load(id));

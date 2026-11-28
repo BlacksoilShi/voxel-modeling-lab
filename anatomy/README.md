@@ -32,6 +32,7 @@ python3 anatomy/build/bake.py /tmp/anatomy-inputs /tmp/anatomy-work
 node anatomy/build/decode-glb.mjs /tmp/anatomy-inputs/za
 python3 anatomy/build/supplement.py /tmp/anatomy-inputs /tmp/anatomy-work
 python3 anatomy/build/contact.py /tmp/anatomy-work
+python3 anatomy/build/solid-display.py /tmp/anatomy-work
 python3 anatomy/build/pack.py /tmp/anatomy-work anatomy/sources/partof.tsv anatomy/data
 python3 anatomy/build/rig.py /tmp/anatomy-inputs/isa.zip
 python3 anatomy/build/posed.py /tmp/anatomy-work
@@ -75,3 +76,22 @@ node /tmp/fit-coupling.cjs anatomy/data
 anatomy/node_modules/.bin/esbuild anatomy/build/check-coupling.mjs --bundle --platform=node --outfile=/tmp/check-coupling.cjs
 node /tmp/check-coupling.cjs anatomy/data
 ```
+
+
+### 全身高清特写
+
+「高清部件特写」可按器官系统选择结构。全身及联动视图将配准来源的法线投到原图谱表面，保持接触轮廓。单件特写显示配准后的高密度网格。点击「高清细节」可保持相机位置切回图谱基准面。535 个配准部件的网格合计 8,171,738 面，原有对应表面为 1,266,670 面。高清来源和原图谱之间的双向采样距离 P95 可在部件信息中查看。
+
+107 块骨支持分别查看两个 Visible Human 标本。特写仅将标本平移到画面中心，保留各自的毫米尺寸。「局部体素」和「体素横切」读取所选标本归档的 0.25 mm 实心格。采集间距另列于界面。0.125 mm 高清图谱特写按所选表面采样。若源网格存在边缘异常，切片会标明使用图谱原始实心格。全身静止横切继续使用各标签已保存的占用。
+
+从仓库根目录运行以下命令可重建并核对高清数据。STL 清单固定到仓库版本并逐文件校验 Git blob。标本来自本项目早期的男女全身骨架归档。构建依赖见上文。
+
+```sh
+python3 anatomy/build/detail.py /tmp/anatomy-work /tmp/anatomy-stl /tmp/anatomy-hd-cache
+python3 anatomy/build/specimens.py
+python3 anatomy/build/audit-detail.py
+```
+
+- [高清资源逐件校验](data/detail-audit.json)
+- [男女标本骨骼的来源与原始间距](../paired-skeletons-full-hd/README.md)
+- [实机近看对照](previews/hd-audit.jpg)
