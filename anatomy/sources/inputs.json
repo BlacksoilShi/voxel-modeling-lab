@@ -1,0 +1,1472 @@
+[
+  {
+    "path": "isa.zip",
+    "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+    "sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+    "bytes": 142717267
+  },
+  {
+    "path": "atlas.json",
+    "url": "https://human-atlas.pudone.com/models/atlas.json",
+    "sha256": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+    "bytes": 1335285
+  },
+  {
+    "path": "dr-details.json",
+    "url": "https://anatomy.drtun.com/models/details/manifest.json",
+    "sha256": "673641c7c0c47253548a097bc45bca66cb6ae3cca77347b5877cdca192c7186f",
+    "bytes": 1234910
+  },
+  {
+    "path": "extra/FJ3262.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3262_BP24066_FMA23131_Left%20humerus.obj",
+    "sha256": "c9512362bc5bb07b29292a5444eda8be7f6f6a0959f59213a695bc6323aa0010",
+    "bytes": 247065
+  },
+  {
+    "path": "extra/FJ3855.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3855_BP29570_FMA242857_Choroid%20plexus%20of%20right%20lateral%20ventricle.obj",
+    "sha256": "7a43ca18ad6786a880ef5615112dd70cbd91077ad45d1a6c10611ac6fca84583",
+    "bytes": 336023
+  },
+  {
+    "path": "extra/FJ3891.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3891_BP29534_FMA50886_Right%20abducens%20nerve.obj",
+    "sha256": "2447bdf59125a20d8d4285a48e70d623248c5591aa5ba3d024158d033124223c",
+    "bytes": 75374
+  },
+  {
+    "path": "extra/FJ3892.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3892_BP29071_FMA52941_Right%20anterior%20superior%20alveolar%20nerve.obj",
+    "sha256": "576e6451f91fd44c6ce28fdfd5986eb6bd6ee7c15f09f52ed95d411d55d5a292",
+    "bytes": 102300
+  },
+  {
+    "path": "extra/FJ3893.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3893_BP29166_FMA80540_Trunk%20of%20right%20auriculotemporal%20nerve.obj",
+    "sha256": "1a2820984531bce032339479d2206e1908f3512a7f40ad18b255f68324d9a36a",
+    "bytes": 242145
+  },
+  {
+    "path": "extra/FJ3894.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3894_BP29543_FMA50890_Right%20vestibulocochlear%20nerve.obj",
+    "sha256": "6be6de736fcf27c481890f605f1cc5e2211547b2a993a51a2922cf622d0c739e",
+    "bytes": 98735
+  },
+  {
+    "path": "extra/FJ3895.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3895_BP29121_FMA53072_Branch%20of%20right%20mandibular%20nerve%20to%20right%20otic%20ganglion.obj",
+    "sha256": "5aa2232cae8754776772af3cc5db0de7e23cea66ed7420e1f6120b57e4d82f88",
+    "bytes": 32903
+  },
+  {
+    "path": "extra/FJ3896.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3896_BP29352_FMA53311_Buccal%20branch%20of%20right%20facial%20nerve.obj",
+    "sha256": "76e5894cb39a6dae74745dd8cd05038f34a10d4ab5d897b5172f9b11a3476950",
+    "bytes": 263995
+  },
+  {
+    "path": "extra/FJ3897.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3897_BP29111_FMA53067_Right%20buccal%20nerve.obj",
+    "sha256": "2f5b9de8f0879b7b6dcd72d759ed98d079637c4c31dce3bb5bf0388b9efc19c5",
+    "bytes": 118744
+  },
+  {
+    "path": "extra/FJ3898.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3898_BP29302_FMA53398_Cervical%20branch%20of%20right%20facial%20nerve.obj",
+    "sha256": "37fc40c0f053ffe99538b456b443edc94832c7d86af9da83a80e00d088e121b0",
+    "bytes": 177935
+  },
+  {
+    "path": "extra/FJ3899.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3899_BP29410_FMA65421_Trunk%20of%20right%20facial%20nerve.obj",
+    "sha256": "b9a13f88f9282463941529d7b081e5885fa650071b17b8dfc4fde0bec675b600",
+    "bytes": 293679
+  },
+  {
+    "path": "extra/FJ3900.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3900_BP29182_FMA52732_Ganglionic%20branch%20of%20right%20maxillary%20nerve%20to%20right%20pterygopalatine%20ganglion.obj",
+    "sha256": "9bc93141b7f89ddca2e4150db2a070204b966dde7d8a96b627c8c3e3519583e3",
+    "bytes": 18638
+  },
+  {
+    "path": "extra/FJ3901.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3901_BP29500_FMA50894_Left%20glossopharyngeal%20nerve.obj",
+    "sha256": "75b6042e1038a077c1c26e4158cc51930a4fa61749603a07f2d8131882f83d8c",
+    "bytes": 450504
+  },
+  {
+    "path": "extra/FJ3902.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3902_BP29212_FMA52803_Right%20greater%20palatine%20nerve.obj",
+    "sha256": "de6bcfc880cc87de8e945898dc882298db5b7307ddb723115461c68a10defd23",
+    "bytes": 79995
+  },
+  {
+    "path": "extra/FJ3903.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3903_BP29069_FMA80518_Trunk%20of%20right%20inferior%20alveolar%20nerve.obj",
+    "sha256": "2eab9520e09631b4d0b618204dfdf480f07a29f5d1c4954c3bfe72fcda5b3aa3",
+    "bytes": 151847
+  },
+  {
+    "path": "extra/FJ3904.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3904_BP29004_FMA52990_External%20nasal%20branch%20of%20right%20infra-orbital%20nerve.obj",
+    "sha256": "e773015fb08f3ae4fabf90ef8b119bace9d51b3301f8b9c5a3e0adc1061c3df2",
+    "bytes": 59758
+  },
+  {
+    "path": "extra/FJ3905.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3905_BP29078_FMA52987_Inferior%20palpebral%20branch%20of%20right%20infra-orbital%20nerve.obj",
+    "sha256": "4d29986fb84661bbf84138255713e5cafdf22c02a500fefc3ef5d25924fc29d8",
+    "bytes": 39607
+  },
+  {
+    "path": "extra/FJ3906.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3906_BP29087_FMA52992_Internal%20nasal%20branch%20of%20right%20infra-orbital%20nerve.obj",
+    "sha256": "dadcf34f56238965d6220b02b437034a59c4a237c31baa48889e4682e0604296",
+    "bytes": 28544
+  },
+  {
+    "path": "extra/FJ3907.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3907_BP29062_FMA52994_Superior%20labial%20branch%20of%20right%20infra-orbital%20nerve.obj",
+    "sha256": "7d43162461d121c8b7ee8605e0300262c35e5e1988a6d7ba616e330caa7abb27",
+    "bytes": 74787
+  },
+  {
+    "path": "extra/FJ3908.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3908_BP21112_FMA52677_Left%20anterior%20ethmoidal%20nerve.obj",
+    "sha256": "927b342fe8b2fecbbae6d1758989213d95e231519d19c43d2eb2b70736a01a7d",
+    "bytes": 61574
+  },
+  {
+    "path": "extra/FJ3909.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3909_BP21151_FMA52674_Communicating%20branch%20of%20left%20nasociliary%20nerve%20with%20left%20ciliary%20ganglion.obj",
+    "sha256": "b3064d49feb33e44d79a535ff82c2230cab42578a11bba9028158d0c2123c72d",
+    "bytes": 16149
+  },
+  {
+    "path": "extra/FJ3910.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3910_BP20367_FMA52640_Left%20frontal%20nerve.obj",
+    "sha256": "e4b12d254ac3d9f58c8bff01f3fbad3cf429267df6c6c0ccb68ac59f2178fb52",
+    "bytes": 159178
+  },
+  {
+    "path": "extra/FJ3911.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3911_BP22715_FMA52699_Left%20infratrochlear%20nerve.obj",
+    "sha256": "c3fc29f375e787403462b4bcb055daa36f9eaee4b7705e2174c045810cb5a7cb",
+    "bytes": 35897
+  },
+  {
+    "path": "extra/FJ3912.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3912_BP20380_FMA52630_Left%20lacrimal%20nerve.obj",
+    "sha256": "87f1693f3da50f0b56f886f0f4f2774bfb6cafe5a72eee21270eed5a70b62686",
+    "bytes": 120211
+  },
+  {
+    "path": "extra/FJ3913.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3913_BP20818_FMA52670_Left%20nasociliary%20nerve.obj",
+    "sha256": "ece48cefdbe3cc599970d669e54438ba03d0ad00780fd16df95363b871f8e589",
+    "bytes": 32508
+  },
+  {
+    "path": "extra/FJ3915.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3915_BP29573_FMA52593_Left%20olfactory%20nerve.obj",
+    "sha256": "acc52312f2ab4ee3dfd9b5e42fdc7ca355f88dc30601e2a9a132ed1c021bbe05",
+    "bytes": 35627
+  },
+  {
+    "path": "extra/FJ3916.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3916_BP29573_FMA52593_Left%20olfactory%20nerve.obj",
+    "sha256": "aabc22a6bd9aa15a7b58113c64ee266f2e1e6421f9c2fddee8f7d6d06bb6f324",
+    "bytes": 33117
+  },
+  {
+    "path": "extra/FJ3917.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3917_BP29573_FMA52593_Left%20olfactory%20nerve.obj",
+    "sha256": "54264c36c990f50674ef2199fbe60f5f00780e7ba86e8fbf8d5035d077cf678f",
+    "bytes": 33767
+  },
+  {
+    "path": "extra/FJ3918.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3918_BP29573_FMA52593_Left%20olfactory%20nerve.obj",
+    "sha256": "dffca41e9959979549a18dd9a96f015c67315064d4d94a6978123e6fc3a39b8f",
+    "bytes": 35048
+  },
+  {
+    "path": "extra/FJ3919.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3919_BP29573_FMA52593_Left%20olfactory%20nerve.obj",
+    "sha256": "f1b7a851c96a32aee12039981d7f3f60ecb7af01902aeb21161e32f9bcd2fe03",
+    "bytes": 35322
+  },
+  {
+    "path": "extra/FJ3920.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3920_BP29573_FMA52593_Left%20olfactory%20nerve.obj",
+    "sha256": "b5e966aa7faaed3dcf2a49edce1792926d06d5de55836069713540af94f1cc83",
+    "bytes": 35449
+  },
+  {
+    "path": "extra/FJ3921.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3921_BP23833_FMA52623_Left%20ophthalmic%20nerve.obj",
+    "sha256": "79409d56822b38b6423f87ca106017565c366aca0b198cfa17533761c3073dc8",
+    "bytes": 58220
+  },
+  {
+    "path": "extra/FJ3922.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3922_BP21490_FMA52716_Left%20posterior%20ethmoidal%20nerve.obj",
+    "sha256": "c33577353d91761b7dd9bc3656fafd53c5cef6a325f59bdd29d7ae3bc4aa1cf1",
+    "bytes": 36962
+  },
+  {
+    "path": "extra/FJ3923.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3923_BP29761_FMA80695_Trunk%20of%20left%20recurrent%20laryngeal%20nerve.obj",
+    "sha256": "d7a4d859120d395bc487b1ceb87f46d4e5157926802371da94ec9e2edc5a8164",
+    "bytes": 315416
+  },
+  {
+    "path": "extra/FJ3924.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3924_BP20828_FMA52657_Left%20supra-orbital%20nerve.obj",
+    "sha256": "8cea89d6b5e70e6e02ebe2127efeef33da4248ee97b8811e0ffeeb496f02df65",
+    "bytes": 83094
+  },
+  {
+    "path": "extra/FJ3925.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3925_BP21030_FMA52644_Left%20supratrochlear%20nerve.obj",
+    "sha256": "a9c58c4ebeecc18fc7abf700cdb1db1ee5c03a17a1b3e512daa99a0fc55b30ca",
+    "bytes": 134071
+  },
+  {
+    "path": "extra/FJ3926.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3926_BP29477_FMA18157_Trunk%20of%20left%20vagus%20nerve.obj",
+    "sha256": "d9a723878f9fc77ca8e82778dcbd08a40fc27b5d3880c404f30747f854d3074c",
+    "bytes": 1963465
+  },
+  {
+    "path": "extra/FJ3927.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3927_BP29502_FMA50887_Left%20abducens%20nerve.obj",
+    "sha256": "6d73c3be88280529fc93c08427d0c305883831e1a253f8e608128a17dda7dda7",
+    "bytes": 77089
+  },
+  {
+    "path": "extra/FJ3928.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3928_BP29554_FMA81015_Trunk%20of%20left%20accessory%20nerve.obj",
+    "sha256": "77f13262c3670ff37fc3b9b0a25710a4c8bf226a80280d2abbc4c2fd8557cd47",
+    "bytes": 524103
+  },
+  {
+    "path": "extra/FJ3929.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3929_BP29126_FMA52733_Ganglionic%20branch%20of%20left%20maxillary%20nerve%20to%20left%20pterygopalatine%20ganglion.obj",
+    "sha256": "0e2867bd00f988df1966bf00efa0df0d62da1b7b6275e373c7b5327cf3a3ad53",
+    "bytes": 18709
+  },
+  {
+    "path": "extra/FJ3930.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3930_BP29082_FMA52942_Left%20anterior%20superior%20alveolar%20nerve.obj",
+    "sha256": "ce2cfc344ca89a5d7e56e168d279d652a50860ea3ec4f4c5eef01f3b65dc22aa",
+    "bytes": 102220
+  },
+  {
+    "path": "extra/FJ3931.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3931_BP29210_FMA80541_Trunk%20of%20left%20auriculotemporal%20nerve.obj",
+    "sha256": "3c52884c9eb53a7d4b2f5183b95bc9f3b49a00d256b9d3fb875ca561f46f15f6",
+    "bytes": 245820
+  },
+  {
+    "path": "extra/FJ3932.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3932_BP29535_FMA50891_Left%20vestibulocochlear%20nerve.obj",
+    "sha256": "0ad502daacef35f5332e4afafacfa4eb4e054ff4aec32301b7e9d2c8cdbd98b0",
+    "bytes": 100417
+  },
+  {
+    "path": "extra/FJ3933.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3933_BP29270_FMA53073_Branch%20of%20left%20mandibular%20nerve%20to%20left%20otic%20ganglion.obj",
+    "sha256": "a7d2db851e863db6ce20435e45ca75c56dc13c1fd5300fb036c842999c57b8f0",
+    "bytes": 34249
+  },
+  {
+    "path": "extra/FJ3934.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3934_BP29347_FMA53312_Buccal%20branch%20of%20left%20facial%20nerve.obj",
+    "sha256": "48441f4fa6ed429d30d34c85346c2c4e3295f6cd7b3b1ea6e2f0d73c684482a4",
+    "bytes": 267627
+  },
+  {
+    "path": "extra/FJ3935.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3935_BP29164_FMA53068_Left%20buccal%20nerve.obj",
+    "sha256": "51d301007c9d8587bcf90f8d10a04252632a21ad109e46be86f57c11e019b83c",
+    "bytes": 120245
+  },
+  {
+    "path": "extra/FJ3936.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3936_BP29357_FMA53399_Cervical%20branch%20of%20left%20facial%20nerve.obj",
+    "sha256": "25cbcd7e3810161533c9ae6403106abfb66493fd3f968108c7cb0590400c44be",
+    "bytes": 181829
+  },
+  {
+    "path": "extra/FJ3937.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3937_BP28777_FMA52690_Left%20external%20nasal%20nerve.obj",
+    "sha256": "dd9b2a52872173229cdb57765333791624110adb784995e90a72c47e370a5ddc",
+    "bytes": 56036
+  },
+  {
+    "path": "extra/FJ3938.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3938_BP29462_FMA65422_Trunk%20of%20left%20facial%20nerve.obj",
+    "sha256": "11e87253b185411f5d8755b26547b421936b20263dbd01fe77bd05af111a4ec9",
+    "bytes": 299069
+  },
+  {
+    "path": "extra/FJ3939.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3939_BP29500_FMA50894_Left%20glossopharyngeal%20nerve.obj",
+    "sha256": "b5974899a90d02463da0385030c9105cbcb37e71f4e34d0b8d4d9b13a5b66291",
+    "bytes": 457294
+  },
+  {
+    "path": "extra/FJ3940.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3940_BP29137_FMA52804_Left%20greater%20palatine%20nerve.obj",
+    "sha256": "0f52ddabacff1ee7ec335536d40f197d41e500c00ee8e2b6b3c1d425b679866f",
+    "bytes": 79875
+  },
+  {
+    "path": "extra/FJ3941.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3941_BP29459_FMA80483_Trunk%20of%20left%20hypoglossal%20nerve.obj",
+    "sha256": "bdef6f96d99391903b39322a760318ecaaa0aa534efe21796004bc81a7fa5d73",
+    "bytes": 120080
+  },
+  {
+    "path": "extra/FJ3942.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3942_BP29102_FMA80519_Trunk%20of%20left%20inferior%20alveolar%20nerve.obj",
+    "sha256": "47f86e1c2bd4aefa937b1e30c56fdb7371c94564ef58161b9fa44485e8317bab",
+    "bytes": 153857
+  },
+  {
+    "path": "extra/FJ3943.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3943_BP29025_FMA52991_External%20nasal%20branch%20of%20left%20infra-orbital%20nerve.obj",
+    "sha256": "cc05ae9b4916dfbd992ca69340df569489520eae404418db07104bb1ba9faab6",
+    "bytes": 60207
+  },
+  {
+    "path": "extra/FJ3944.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3944_BP29015_FMA52988_Inferior%20palpebral%20branch%20of%20left%20infra-orbital%20nerve.obj",
+    "sha256": "72db3b2eb58572fa5d575f0f225caa8547fd318cbe34327f302d37d147f4f134",
+    "bytes": 40592
+  },
+  {
+    "path": "extra/FJ3945.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3945_BP29003_FMA52993_Internal%20nasal%20branch%20of%20left%20infra-orbital%20nerve.obj",
+    "sha256": "881178f6d2c9f99705ed3cdb9768f00c7983fe1985a358c26dcf9d91497c2146",
+    "bytes": 29137
+  },
+  {
+    "path": "extra/FJ3946.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3946_BP29024_FMA52995_Superior%20labial%20branch%20of%20left%20infra-orbital%20nerve.obj",
+    "sha256": "ec3874c65480f96ba77e7bad315b53c57e11fa9173b40ae2c24b0fa3366b08d9",
+    "bytes": 75627
+  },
+  {
+    "path": "extra/FJ3947.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3947_BP28825_FMA52687_Internal%20nasal%20branch%20of%20left%20anterior%20ethmoidal%20nerve.obj",
+    "sha256": "900c98d1d65af9617c418b716826042c4795d54fd965b146b7cdcd8ff5a90f0c",
+    "bytes": 22955
+  },
+  {
+    "path": "extra/FJ3948.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3948_BP28697_FMA52685_Lateral%20internal%20nasal%20branch%20of%20left%20anterior%20ethmoidal%20nerve.obj",
+    "sha256": "8bd1fd899becca3c6e69527a80a7c8ea8d4d6b7e594fe2153e777ab87ee60b18",
+    "bytes": 30643
+  },
+  {
+    "path": "extra/FJ3949.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3949_BP29199_FMA80512_Trunk%20of%20left%20lingual%20nerve.obj",
+    "sha256": "fc111c90759c98a8884557b3dc6fc1dbf8dec735ff6a1ab96b163b0eafc392bd",
+    "bytes": 147877
+  },
+  {
+    "path": "extra/FJ3950.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3950_BP22719_FMA82735_Left%20long%20ciliary%20nerve.obj",
+    "sha256": "7ff3869f99feef981f0111126f74b6bd1f3797b860738a9cec62dfd77f40d9ad",
+    "bytes": 23374
+  },
+  {
+    "path": "extra/FJ3951.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3951_BP29377_FMA52998_Left%20mandibular%20nerve.obj",
+    "sha256": "258363cb099ac440b381d0770b4b3c342ba01cc99a376f3860a54280f96d1117",
+    "bytes": 40739
+  },
+  {
+    "path": "extra/FJ3952.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3952_BP29350_FMA53367_Marginal%20mandibular%20branch%20of%20left%20facial%20nerve.obj",
+    "sha256": "09bfef79c73f8403193e446bf31392cfff2944293f7e528fd5f260fcddbd3ca3",
+    "bytes": 256760
+  },
+  {
+    "path": "extra/FJ3953.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3953_BP29133_FMA53105_Left%20masseteric%20nerve.obj",
+    "sha256": "a48bd762e1328199f01b85ca0d4acdde7240da0557fe81dbda080af5bd2d5ee7",
+    "bytes": 103468
+  },
+  {
+    "path": "extra/FJ3954.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3954_BP29330_FMA80595_Trunk%20of%20left%20maxillary%20nerve.obj",
+    "sha256": "3e079970c3f9693ffd478eafc0185f454edd3c6694165cb6ac0d73a99d17910b",
+    "bytes": 79976
+  },
+  {
+    "path": "extra/FJ3955.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3955_BP29120_FMA52730_Left%20middle%20meningeal%20nerve.obj",
+    "sha256": "1c82191e029f1e453028028f59fff833885f7e19756cbd67411e7a12b86a28f8",
+    "bytes": 28436
+  },
+  {
+    "path": "extra/FJ3956.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3956_BP28937_FMA53252_Left%20mental%20nerve.obj",
+    "sha256": "fa99a0de8a38dde67a7c5e19a7a86aca6b4e02f456fa0f52e8833f9b1a0097bb",
+    "bytes": 93123
+  },
+  {
+    "path": "extra/FJ3957.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3957_BP29084_FMA52940_Left%20middle%20superior%20alveolar%20nerve.obj",
+    "sha256": "e76340fbdf8782335e603cbf47f5e46cc2fdbab9f9ba90e87075c644c2c92fc5",
+    "bytes": 78130
+  },
+  {
+    "path": "extra/FJ3958.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3958_BP28957_FMA80524_Trunk%20of%20left%20mylohyoid%20nerve.obj",
+    "sha256": "c4c2d3ab3bd7bd731fb681ef815b1c29b2095b951cb9200c563cd1af0ad703f8",
+    "bytes": 113299
+  },
+  {
+    "path": "extra/FJ3959.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3959_BP29143_FMA52799_Left%20nasopalatine%20nerve.obj",
+    "sha256": "7b347f625403ea3c9f9911c961ea38fd25dfee427375de68baae50154c0873d3",
+    "bytes": 62441
+  },
+  {
+    "path": "extra/FJ3960.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3960_BP29197_FMA53058_Left%20medial%20pterygoid%20nerve.obj",
+    "sha256": "a30219aaf346eb4ae41ceacb4f8032b454bcaf9cc3cbb118537e6f3e2117a644",
+    "bytes": 59730
+  },
+  {
+    "path": "extra/FJ3961.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3961_BP29054_FMA53110_Left%20lateral%20pterygoid%20nerve.obj",
+    "sha256": "cf3f628b1f1c68853bfff21ef99b1a0cafe5de029580db87fb706cfd68da6e1d",
+    "bytes": 52029
+  },
+  {
+    "path": "extra/FJ3962.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3962_BP29265_FMA80553_Trunk%20of%20branch%20of%20left%20mandibular%20nerve%20to%20tensor%20tympani.obj",
+    "sha256": "894c0fcd9c0c153110ca0ced0878af6cff8df2a179ddac68e8e2d74613efa575",
+    "bytes": 54774
+  },
+  {
+    "path": "extra/FJ3964.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3964_BP29185_FMA53287_Occipital%20branch%20of%20left%20posterior%20auricular%20nerve.obj",
+    "sha256": "a8574c2831da4a4c26075ab5fe459d559aa02d5cddc05447a60adb79ace79cc9",
+    "bytes": 232351
+  },
+  {
+    "path": "extra/FJ3965.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3965_BP29175_FMA52580_Nerve%20to%20left%20ciliary%20ganglion.obj",
+    "sha256": "f8fd3639da0830572b5c7109eff5086cae0083284083ce532b85020be3a2e71f",
+    "bytes": 17483
+  },
+  {
+    "path": "extra/FJ3968.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3968_BP29438_FMA65426_Trunk%20of%20left%20oculomotor%20nerve.obj",
+    "sha256": "416c07d2d859ad02c81f0ba0ce921abcec1c2ae20704d62b9dec4fa31b92ccac",
+    "bytes": 39293
+  },
+  {
+    "path": "extra/FJ3971.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3971_BP29086_FMA52774_Orbital%20branch%20of%20left%20maxillary%20nerve%20to%20left%20orbitalis.obj",
+    "sha256": "e5651973c6aa2b50c5105fac3820f05f96c9bf7b0c3aec8d66020d976a1f47ce",
+    "bytes": 32068
+  },
+  {
+    "path": "extra/FJ3972.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3972_BP29344_FMA77524_Pharyngeal%20nerve.obj",
+    "sha256": "f3d4c5324d694806179b434dec43bd4c3aa88713ebf95103f481922b17131c19",
+    "bytes": 71647
+  },
+  {
+    "path": "extra/FJ3973.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3973_BP29299_FMA80806_Trunk%20of%20left%20posterior%20auricular%20nerve.obj",
+    "sha256": "234271390320724163cbf55c77243b3d1afa1e3cace71142b6448c801dee2fb3",
+    "bytes": 203858
+  },
+  {
+    "path": "extra/FJ3974.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3974_BP29092_FMA52825_Left%20posterior%20inferior%20nasal%20nerve.obj",
+    "sha256": "e550e258cd78c2a4fcb2cc33311d0c992141b912d2f1fb518475d91f9abffbb6",
+    "bytes": 96560
+  },
+  {
+    "path": "extra/FJ3975.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3975_BP29013_FMA52937_Left%20posterior%20superior%20alveolar%20nerve.obj",
+    "sha256": "47f19a959066883cd56e2508c15a5161e442a78e249610b26fca810e733aa186",
+    "bytes": 105872
+  },
+  {
+    "path": "extra/FJ3976.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3976_BP29138_FMA52784_Left%20lateral%20posterior%20superior%20nasal%20nerve.obj",
+    "sha256": "a03f452ce2a24b5e2da96e00eaaa2edab66fa428e4340af59d7714919f5d6351",
+    "bytes": 47176
+  },
+  {
+    "path": "extra/FJ3978.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3978_BP29140_FMA52787_Left%20medial%20posterior%20superior%20nasal%20nerve.obj",
+    "sha256": "11e9cbce84836a0bed88238db86afaf2dd408a1fb64c08715c5c2c63b6360f11",
+    "bytes": 53242
+  },
+  {
+    "path": "extra/FJ3979.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3979_BP29341_FMA80828_Trunk%20of%20temporal%20branch%20of%20left%20facial%20nerve.obj",
+    "sha256": "ce680d0639aadc62c6e18942ed7af63a364d3204c904ecd6f7059b6344bd28be",
+    "bytes": 346082
+  },
+  {
+    "path": "extra/FJ3980.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3980_BP29463_FMA65424_Trunk%20of%20left%20trigeminal%20nerve.obj",
+    "sha256": "f7e1789b0df8a66ffad551245e3d2043a79f38764669d995a7ab69d650661d0e",
+    "bytes": 13700
+  },
+  {
+    "path": "extra/FJ3981.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3981_BP23034_FMA50882_Left%20trochlear%20nerve.obj",
+    "sha256": "e2cc5d5c57a7859cbd23ba31e9ee26deba19206c4125f6c2634fda99de50a7fa",
+    "bytes": 313898
+  },
+  {
+    "path": "extra/FJ3982.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3982_BP29360_FMA80847_Trunk%20of%20zygomatic%20branch%20of%20left%20facial%20nerve.obj",
+    "sha256": "e94ea3c1e818677f7b160d1cdff827430a1c662ad1921ebf7b64d147a11c8a1d",
+    "bytes": 263119
+  },
+  {
+    "path": "extra/FJ3983.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3983_BP29129_FMA52969_Left%20zygomatic%20nerve.obj",
+    "sha256": "ad441d4ace8cec2b65fd6f7980bb47ec64ea7d2c1db5d278cb44d19a54187eb4",
+    "bytes": 128687
+  },
+  {
+    "path": "extra/FJ3984.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3984_BP29156_FMA80511_Trunk%20of%20right%20lingual%20nerve.obj",
+    "sha256": "ee5a91f1c971091bfa3398f7d102669308fe82380e22563a81369ecf00c2d8a1",
+    "bytes": 147211
+  },
+  {
+    "path": "extra/FJ3985.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3985_BP29281_FMA52997_Right%20mandibular%20nerve.obj",
+    "sha256": "a82827feaf5225334b8f5985c1df076f1fa8b1d1eb83b83ec7541c2716d7e2b8",
+    "bytes": 40716
+  },
+  {
+    "path": "extra/FJ3986.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3986_BP29323_FMA53366_Marginal%20mandibular%20branch%20of%20right%20facial%20nerve.obj",
+    "sha256": "80a6d4373045f7517d8f260a4bd190fef198cc3d847346e874e3f5c57050e99f",
+    "bytes": 251866
+  },
+  {
+    "path": "extra/FJ3987.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3987_BP29127_FMA53104_Right%20masseteric%20nerve.obj",
+    "sha256": "74c93dcd7b7cde15193c6df645ac0820e1988ef7dc21f0bee9f6c0af8ccaf568",
+    "bytes": 103947
+  },
+  {
+    "path": "extra/FJ3988.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3988_BP29403_FMA80594_Trunk%20of%20right%20maxillary%20nerve.obj",
+    "sha256": "4d33aeccaf8e6c2f637cabb7179b4892f7a6bff650496463115b8b8c01484fd2",
+    "bytes": 79086
+  },
+  {
+    "path": "extra/FJ3989.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3989_BP29205_FMA52729_Right%20middle%20meningeal%20nerve.obj",
+    "sha256": "8f5dfc76e8524091c18b20768aee2f442b8604a5cf6d6df4fa73f4d54b51ad7b",
+    "bytes": 27559
+  },
+  {
+    "path": "extra/FJ3990.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3990_BP28919_FMA53251_Right%20mental%20nerve.obj",
+    "sha256": "cac2afe3a3e1de780161592f430b2734420e6535ed5b1115dc5070fe29db42d5",
+    "bytes": 88218
+  },
+  {
+    "path": "extra/FJ3991.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3991_BP28993_FMA52939_Right%20middle%20superior%20alveolar%20nerve.obj",
+    "sha256": "1171bd1816579f1b7e98174e2e2ce46c9e5d15c5369034b1b6f242f0ddb25808",
+    "bytes": 76699
+  },
+  {
+    "path": "extra/FJ3992.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3992_BP28909_FMA80523_Trunk%20of%20right%20mylohyoid%20nerve.obj",
+    "sha256": "6382b1da8b450c807ce651c54a250faec2721d02422ed7cbe8ba76c7042d71b3",
+    "bytes": 111341
+  },
+  {
+    "path": "extra/FJ3993.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3993_BP29147_FMA52798_Right%20nasopalatine%20nerve.obj",
+    "sha256": "ee1728878871e867bf6fa41be7d9864634b71419a99c7040e1e08a9a057734a0",
+    "bytes": 62555
+  },
+  {
+    "path": "extra/FJ3994.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3994_BP29232_FMA53057_Right%20medial%20pterygoid%20nerve.obj",
+    "sha256": "9fbbe989091c74e43891e6783a7f15bd39ed1cb68bc85be1e8d6443d1a9067d5",
+    "bytes": 58791
+  },
+  {
+    "path": "extra/FJ3995.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3995_BP29080_FMA53109_Right%20lateral%20pterygoid%20nerve.obj",
+    "sha256": "d67a72ee54331632ab8baa3fb58e0e34e26d8139f0c8286bdf6fd75feea669ce",
+    "bytes": 53016
+  },
+  {
+    "path": "extra/FJ3996.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3996_BP29219_FMA80552_Trunk%20of%20branch%20of%20right%20mandibular%20nerve%20to%20tensor%20tympani.obj",
+    "sha256": "c3065079d3151b0bbc635ece141046beb8ad2ea1ffd52618aab06421821483f6",
+    "bytes": 54039
+  },
+  {
+    "path": "extra/FJ3998.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3998_BP29193_FMA53286_Occipital%20branch%20of%20right%20posterior%20auricular%20nerve.obj",
+    "sha256": "8740a2827b8403d9b8b3b69a3c2d9b549cbac6e1c3564b8a5ebea25242e77fae",
+    "bytes": 229040
+  },
+  {
+    "path": "extra/FJ3999.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ3999_BP29093_FMA52773_Orbital%20branch%20of%20right%20maxillary%20nerve%20to%20right%20orbitalis.obj",
+    "sha256": "19a5732c79142973ef916b820000bc4b7b774e086c562a6c9c3ee28a451da504",
+    "bytes": 31581
+  },
+  {
+    "path": "extra/FJ4000.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4000_BP29344_FMA77524_Pharyngeal%20nerve.obj",
+    "sha256": "5a60def5d5ec5be3c983a2fdbd1af63128c352912e0e6a173bce033445dd93ca",
+    "bytes": 69487
+  },
+  {
+    "path": "extra/FJ4001.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4001_BP29285_FMA80805_Trunk%20of%20right%20posterior%20auricular%20nerve.obj",
+    "sha256": "f6be92e38f7139381d0c1ea43be98fe2da0ad068c01c17bd28e8e5a6b813ad49",
+    "bytes": 200096
+  },
+  {
+    "path": "extra/FJ4002.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4002_BP29085_FMA52824_Right%20posterior%20inferior%20nasal%20nerve.obj",
+    "sha256": "d9f8a657096f532b353fb60b649be3cf1b31006e36d34811054133f1d39cddb1",
+    "bytes": 94600
+  },
+  {
+    "path": "extra/FJ4003.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4003_BP28997_FMA52936_Right%20posterior%20superior%20alveolar%20nerve.obj",
+    "sha256": "81458ca8ba6a3e600ea48f30ad8e74efcb6b81eef49cd820b85050bb046a000f",
+    "bytes": 106723
+  },
+  {
+    "path": "extra/FJ4004.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4004_BP29209_FMA52785_Right%20lateral%20posterior%20superior%20nasal%20nerve.obj",
+    "sha256": "6200a072ac74ac87e93582b3760590a4a66a22b125e68c0961f207c2288bef54",
+    "bytes": 48582
+  },
+  {
+    "path": "extra/FJ4005.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4005_BP29247_FMA52786_Right%20medial%20posterior%20superior%20nasal%20nerve.obj",
+    "sha256": "2f7112087261db956b7cb9153d1c0a9762b6d466435d224ace3e2c4c59a5a809",
+    "bytes": 52358
+  },
+  {
+    "path": "extra/FJ4006.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4006_BP23799_FMA52676_Right%20anterior%20ethmoidal%20nerve.obj",
+    "sha256": "091cea5ac932586c54fcdbcf4983459ddf00be9349382c88a76c4734f6975e17",
+    "bytes": 61044
+  },
+  {
+    "path": "extra/FJ4007.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4007_BP21146_FMA52673_Communicating%20branch%20of%20right%20nasociliary%20nerve%20with%20right%20ciliary%20ganglion.obj",
+    "sha256": "af15e5b1bf2d18223ec4161bd8f839ef478920a5f04220a1f958de72169c63dc",
+    "bytes": 14436
+  },
+  {
+    "path": "extra/FJ4008.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4008_BP20449_FMA52639_Right%20frontal%20nerve.obj",
+    "sha256": "b54494ac6df47e832f95f26ad06b0bb6fed12bab7b8fdb6f284fb00d0cd0c579",
+    "bytes": 159456
+  },
+  {
+    "path": "extra/FJ4009.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4009_BP28826_FMA52709_Palpebral%20branch%20of%20right%20infratrochlear%20nerve.obj",
+    "sha256": "bdb3a9eeddfa1b16944988dbec27063907745b5af206651f4fcfbc30d6391d9b",
+    "bytes": 35155
+  },
+  {
+    "path": "extra/FJ4010.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4010_BP20357_FMA52629_Right%20lacrimal%20nerve.obj",
+    "sha256": "819e13434b1b3cb85315b65cf07f31be89d74927620a3420b28784fdc1f8acee",
+    "bytes": 121068
+  },
+  {
+    "path": "extra/FJ4011.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4011_BP21130_FMA52698_Right%20infratrochlear%20nerve.obj",
+    "sha256": "224fcce629046eaa35ff6c9701a4033fe93bcce3b1f6a8788c68d2804150cc25",
+    "bytes": 32717
+  },
+  {
+    "path": "extra/FJ4013.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4013_BP29597_FMA52592_Right%20olfactory%20nerve.obj",
+    "sha256": "4ffabe238662ceccf33d60c9ca96dacf16e67ef1af514b1a4627d6721c7cee32",
+    "bytes": 36382
+  },
+  {
+    "path": "extra/FJ4014.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4014_BP29597_FMA52592_Right%20olfactory%20nerve.obj",
+    "sha256": "e83fdc95d2d3e37295d9b44fad7c07eecd49169735aaa1a0f2b8bc5bcec4b958",
+    "bytes": 32697
+  },
+  {
+    "path": "extra/FJ4015.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4015_BP29597_FMA52592_Right%20olfactory%20nerve.obj",
+    "sha256": "735a86a2edb9cca69a92f9fe0b333e8a54cfb84a806b34ca3c18147977f293d3",
+    "bytes": 32940
+  },
+  {
+    "path": "extra/FJ4016.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4016_BP29597_FMA52592_Right%20olfactory%20nerve.obj",
+    "sha256": "20ae52f7918f99b81a2d80f100bdee4804a70c1371e89df055be3a5378d9cf63",
+    "bytes": 35903
+  },
+  {
+    "path": "extra/FJ4017.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4017_BP29597_FMA52592_Right%20olfactory%20nerve.obj",
+    "sha256": "4733e26b5671e9d42ac63a08360152bfe90e594e5c725ab63ec222ef29ec62c6",
+    "bytes": 35003
+  },
+  {
+    "path": "extra/FJ4018.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4018_BP29597_FMA52592_Right%20olfactory%20nerve.obj",
+    "sha256": "dc79abcab823814e3d94894e0ab1bbccc1134b4dda641ecbc81f8146e0c8ea79",
+    "bytes": 36825
+  },
+  {
+    "path": "extra/FJ4019.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4019_BP20226_FMA52622_Right%20ophthalmic%20nerve.obj",
+    "sha256": "c20b23b2c39c9db92ea5379e679f57ff6375ab81672e00ea8ce97a2c639bc33f",
+    "bytes": 58403
+  },
+  {
+    "path": "extra/FJ4020.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4020_BP21144_FMA52715_Right%20posterior%20ethmoidal%20nerve.obj",
+    "sha256": "7ebaa141f22440572908847f7a77cd167d34843cd8d913ac59ab041d4d290421",
+    "bytes": 27936
+  },
+  {
+    "path": "extra/FJ4021.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4021_BP29389_FMA80694_Trunk%20of%20right%20recurrent%20laryngeal%20nerve.obj",
+    "sha256": "788f9eee2f853038749d9de7f7158d31666ccdc292143ba661afad7047de5fac",
+    "bytes": 157643
+  },
+  {
+    "path": "extra/FJ4022.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4022_BP22693_FMA52656_Right%20supra-orbital%20nerve.obj",
+    "sha256": "a36ffc32674e5ffd681e4c83c7512c62f15a37d03d5f4e6a99857ff2cecc2ba7",
+    "bytes": 82680
+  },
+  {
+    "path": "extra/FJ4023.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4023_BP22708_FMA52643_Right%20supratrochlear%20nerve.obj",
+    "sha256": "e12802fe618a91f860a0998dd5b8f0ec9a380f35f03e4dc074e8285ec1e0cc0b",
+    "bytes": 134797
+  },
+  {
+    "path": "extra/FJ4024.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4024_BP29476_FMA18151_Trunk%20of%20right%20vagus%20nerve.obj",
+    "sha256": "be374d656c6ec642a93681673744d0330b06d70a84d0dd53bcd3dcde870284df",
+    "bytes": 1651782
+  },
+  {
+    "path": "extra/FJ4025.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4025_BP29541_FMA81014_Trunk%20of%20right%20accessory%20nerve.obj",
+    "sha256": "f61eb9a8d12433202449935ff9b051ecb7012d305cfcd4cb25a7c79da31ac23d",
+    "bytes": 514568
+  },
+  {
+    "path": "extra/FJ4026.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4026_BP28799_FMA52689_Right%20external%20nasal%20nerve.obj",
+    "sha256": "08576a4ec69b572f7e18c2988394000aff13e3a6fd02374369900f0bd46adeb7",
+    "bytes": 54959
+  },
+  {
+    "path": "extra/FJ4027.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4027_BP29430_FMA80482_Trunk%20of%20right%20hypoglossal%20nerve.obj",
+    "sha256": "680000147b0ac768185da3310b3aaf910889d8428fd5891a8db3e1d2f32d320f",
+    "bytes": 318286
+  },
+  {
+    "path": "extra/FJ4028.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4028_BP28762_FMA52686_Internal%20nasal%20branch%20of%20right%20anterior%20ethmoidal%20nerve.obj",
+    "sha256": "7f039209746b592c0b8a5e43b95939918105ede4847be85be452ff1daff7eb77",
+    "bytes": 25433
+  },
+  {
+    "path": "extra/FJ4029.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4029_BP28712_FMA52684_Lateral%20internal%20nasal%20branch%20of%20right%20anterior%20ethmoidal%20nerve.obj",
+    "sha256": "210018ca26bfea674dc27d9268ea198c4f829fd172d3c1f72e38ae27469ae60b",
+    "bytes": 28090
+  },
+  {
+    "path": "extra/FJ4030.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4030_BP29214_FMA52579_Nerve%20to%20right%20ciliary%20ganglion.obj",
+    "sha256": "6f8d6802ccf3fd8b7a7510a165a022e71cc72929dfb5b1105f03d00104e1f1d1",
+    "bytes": 20290
+  },
+  {
+    "path": "extra/FJ4033.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4033_BP29461_FMA65425_Trunk%20of%20right%20oculomotor%20nerve.obj",
+    "sha256": "3be46eec2cabf39270b443326760fd3077b9f894bdd563ebe6d02bc786853bca",
+    "bytes": 40326
+  },
+  {
+    "path": "extra/FJ4034.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4034_BP29461_FMA65425_Trunk%20of%20right%20oculomotor%20nerve.obj",
+    "sha256": "e29e7e539955a915bd893c4ff533c4a00726a6ea3808a2d3065662a2cbed296d",
+    "bytes": 64569
+  },
+  {
+    "path": "extra/FJ4038.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4038_BP29432_FMA65423_Trunk%20of%20right%20trigeminal%20nerve.obj",
+    "sha256": "e9169b6ac3881ded050f2fd6c7605cc4692d1b3696a0567154fc68c60aad5bc4",
+    "bytes": 13719
+  },
+  {
+    "path": "extra/FJ4039.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4039_BP23210_FMA50881_Right%20trochlear%20nerve.obj",
+    "sha256": "41405d1a29aea69114e34f513c2f2e525ccefb2a88451784abfbe35c788bdffa",
+    "bytes": 312751
+  },
+  {
+    "path": "extra/FJ4040.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4040_BP29394_FMA80827_Trunk%20of%20temporal%20branch%20of%20right%20facial%20nerve.obj",
+    "sha256": "88a32aa7f67701ff5cf919c53e878bfe27a36c8b3a028593a9e650338dbed642",
+    "bytes": 340608
+  },
+  {
+    "path": "extra/FJ4041.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4041_BP29335_FMA80846_Trunk%20of%20zygomatic%20branch%20of%20right%20facial%20nerve.obj",
+    "sha256": "342d43a3a773f420bbda1c3767ca6a4b7faf4eae51236ec4a76db97c10d82fdf",
+    "bytes": 258270
+  },
+  {
+    "path": "extra/FJ4042.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4042_BP29246_FMA52968_Right%20zygomatic%20nerve.obj",
+    "sha256": "feb0578a474a2666e468e9ebcf2b5448b4d07637cba1f843cd8e95d7fc865673",
+    "bytes": 134123
+  },
+  {
+    "path": "extra/FJ4156.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4156_BP29455_FMA6201_Pericardial%20branch%20of%20phrenic%20nerve.obj",
+    "sha256": "b52a9b3469141b1fae1905f8d98551baa859ff2d97ee4153821970dc39449258",
+    "bytes": 34255
+  },
+  {
+    "path": "extra/FJ4157.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4157_BP29423_FMA65387_Trunk%20of%20left%20phrenic%20nerve.obj",
+    "sha256": "8f0b011b7675e9484f6779d05368853541cd498971e31ff0e024d8bdc8971fa7",
+    "bytes": 67550
+  },
+  {
+    "path": "extra/FJ4158.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4158_BP29313_FMA65326_Left%20anterior%20interosseous%20nerve.obj",
+    "sha256": "8dfe1d72b88241c98e172662d81ac35440f848aca553475caca50090b3ba21b1",
+    "bytes": 29314
+  },
+  {
+    "path": "extra/FJ4159.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4159_BP29800_FMA8922_Anterior%20cutaneous%20branch%20of%20left%20first%20intercostal%20nerve.obj",
+    "sha256": "f2342030606f6555098659bdd09e806e8650fb3dda298e6e1cc387cc6bee5215",
+    "bytes": 46261
+  },
+  {
+    "path": "extra/FJ4163.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4163_BP29795_FMA6115_Anterior%20cutaneous%20branch%20of%20left%20second%20intercostal%20nerve.obj",
+    "sha256": "011f5a6487e6e919695e114c498e35cfb35f41aed2e06b3714da0a3a2d1eb8d0",
+    "bytes": 33421
+  },
+  {
+    "path": "extra/FJ4171.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4171_BP29488_FMA37074_Left%20axillary%20nerve.obj",
+    "sha256": "ba5be7fa0836ccfa72b016da504ab8ff04498c053d3ca4f5cf6b7ff18940418d",
+    "bytes": 46757
+  },
+  {
+    "path": "extra/FJ4172.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4172_BP29806_FMA37071_Left%20radial%20nerve.obj",
+    "sha256": "a6cd726af7026964e340fdae14c1dc22a8c8fbe0ed8996c937709e83a4cef909",
+    "bytes": 35574
+  },
+  {
+    "path": "extra/FJ4173.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4173_BP29081_FMA65396_Trunk%20of%20left%20great%20auricular%20nerve.obj",
+    "sha256": "82f55fb034d158ce9c7a767e7e52fc5e598c149f2f9e2a9265c7c553acdcd3ba",
+    "bytes": 83521
+  },
+  {
+    "path": "extra/FJ4174.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4174_BP29305_FMA85332_Trunk%20of%20left%20first%20intercostal%20nerve.obj",
+    "sha256": "46617af185bdc1d74b152120664ef2146ac553e30366798bd0f8dfa18b7dac29",
+    "bytes": 50342
+  },
+  {
+    "path": "extra/FJ4178.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4178_BP29343_FMA85334_Trunk%20of%20left%20second%20intercostal%20nerve.obj",
+    "sha256": "d49324805db7d3ecfaec13bde329278c658bfd417d33343ec4809d5231b0615a",
+    "bytes": 71345
+  },
+  {
+    "path": "extra/FJ4185.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4185_BP29040_FMA65908_Left%20second%20intercostobrachial%20nerve.obj",
+    "sha256": "9f467fa539885021336d9800ba581f7dea01aba5478d34d940ca6fd7e07f26f9",
+    "bytes": 128467
+  },
+  {
+    "path": "extra/FJ4197.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4197_BP29803_FMA6752_Lateral%20cutaneous%20branch%20of%20left%20first%20intercostal%20nerve.obj",
+    "sha256": "c9545d536395b7f1e7abdb333040021fcfc92157e08c2031266fb8e15c932821",
+    "bytes": 79619
+  },
+  {
+    "path": "extra/FJ4209.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4209_BP29800_FMA8922_Anterior%20cutaneous%20branch%20of%20left%20first%20intercostal%20nerve.obj",
+    "sha256": "33a4919560df3ea0a4391d234540396e39447bc22cfa6f4066e8d30d0a851918",
+    "bytes": 57098
+  },
+  {
+    "path": "extra/FJ4213.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4213_BP29795_FMA6115_Anterior%20cutaneous%20branch%20of%20left%20second%20intercostal%20nerve.obj",
+    "sha256": "ab74313bb7e1c9974b1095c80f925bcae65d9a9a09ceff0a4c8df1c77687ca93",
+    "bytes": 60927
+  },
+  {
+    "path": "extra/FJ4221.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4221_BP28988_FMA65389_Left%20lesser%20occipital%20nerve.obj",
+    "sha256": "879fc0bde040b9ba28fe0f78a4fcf02fea3e24bd69193f85cb6cd3c375dab314",
+    "bytes": 104089
+  },
+  {
+    "path": "extra/FJ4222.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4222_BP29235_FMA79667_Trunk%20of%20left%20long%20thoracic%20nerve.obj",
+    "sha256": "4fb3e702f359607165b89d30d4d94c6883d64e9f878583db223fb5187a9062ae",
+    "bytes": 99937
+  },
+  {
+    "path": "extra/FJ4223.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4223_BP29528_FMA65295_Left%20medial%20pectoral%20nerve.obj",
+    "sha256": "3ba80e21c2805f78aa0c8067342c5a644b08745515e2b928f4abd33d2bee32ae",
+    "bytes": 182549
+  },
+  {
+    "path": "extra/FJ4224.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4224_BP29809_FMA37068_Left%20median%20nerve.obj",
+    "sha256": "0005af3008aa7ae05d1c8900bd559458f897d89fc99c4899323195af81ba99e3",
+    "bytes": 275660
+  },
+  {
+    "path": "extra/FJ4225.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4225_BP29815_FMA37066_Left%20musculocutaneous%20nerve.obj",
+    "sha256": "33bcb8e18b548e418eaef9905d8639382498628b0937a2faba4b43b2d257e303",
+    "bytes": 209111
+  },
+  {
+    "path": "extra/FJ4226.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4226_BP29455_FMA6201_Pericardial%20branch%20of%20phrenic%20nerve.obj",
+    "sha256": "d3f8a433870376379548dbe56681a08da7878626188da6f51e5fe241842c67b9",
+    "bytes": 32661
+  },
+  {
+    "path": "extra/FJ4240.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4240_BP29806_FMA37071_Left%20radial%20nerve.obj",
+    "sha256": "b7bbc22a41bcfc72af2c1a9b6fedd888e372d784887ef4d7400f079e678f698d",
+    "bytes": 281192
+  },
+  {
+    "path": "extra/FJ4241.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4241_BP29108_FMA79671_Trunk%20of%20left%20subclavian%20nerve.obj",
+    "sha256": "b27ca8eaf3d1050b81333c317d2ea749fde10da49a43d51a5c5c47fb84edf350",
+    "bytes": 38077
+  },
+  {
+    "path": "extra/FJ4242.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4242_BP29426_FMA65306_Left%20superior%20subscapular%20nerve.obj",
+    "sha256": "b73b9361cbfbc1acee0ef817cb279f9d80f1ea7c006cbacffd0673dd5e63343a",
+    "bytes": 69024
+  },
+  {
+    "path": "extra/FJ4243.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4243_BP29488_FMA37074_Left%20axillary%20nerve.obj",
+    "sha256": "1744a5584078ab48f0a1fd4e4c06efefd304c61208eda1f2792d17d745179d12",
+    "bytes": 27986
+  },
+  {
+    "path": "extra/FJ4244.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4244_BP29533_FMA65416_Left%20supraclavicular%20nerve.obj",
+    "sha256": "87ec4b0e8a2b26d9bd68b76692583907e77495006c04cc27c2ec40f0268027da",
+    "bytes": 151705
+  },
+  {
+    "path": "extra/FJ4245.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4245_BP29808_FMA7023_Trunk%20of%20left%20first%20thoracic%20nerve.obj",
+    "sha256": "730268434b74e1ae81dc620a8b841836a9212fbff2cbd201f0a3a1fde4439034",
+    "bytes": 24327
+  },
+  {
+    "path": "extra/FJ4248.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4248_BP29807_FMA7025_Trunk%20of%20left%20second%20thoracic%20nerve.obj",
+    "sha256": "0248dfe17771bcf2f714318160d7f184cb3127473096329899efc3a946feaee8",
+    "bytes": 27165
+  },
+  {
+    "path": "extra/FJ4256.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4256_BP29546_FMA65292_Left%20thoracodorsal%20nerve.obj",
+    "sha256": "97fbf447a823d44529a6f69a382395cad552bda6200a9ffa53d06c9f7b3724c2",
+    "bytes": 149894
+  },
+  {
+    "path": "extra/FJ4257.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4257_BP29547_FMA55173_Left%20transverse%20cervical%20nerve.obj",
+    "sha256": "de235ed7814f81c43919c28cd13ab6501b05f6b1a85ace86b0a98d4de34f91f7",
+    "bytes": 69702
+  },
+  {
+    "path": "extra/FJ4258.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4258_BP29812_FMA37321_Left%20ulnar%20nerve.obj",
+    "sha256": "e83c41c5d566d299f56e4e68ae45022fa7b41a649e4a2a6e4de1cc6ba17ad38f",
+    "bytes": 276297
+  },
+  {
+    "path": "extra/FJ4260.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4260_BP29456_FMA6442_Left%20first%20cervical%20nerve.obj",
+    "sha256": "105b1717c2f70059928f164a575199ebdf801905c80372c3be1228aff88fb9af",
+    "bytes": 134503
+  },
+  {
+    "path": "extra/FJ4261.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4261_BP29310_FMA7003_Trunk%20of%20left%20second%20cervical%20nerve.obj",
+    "sha256": "7c350173fe65eacc6f48aff7a2c224e6f1f904e63f05fe41cec69f42d902e746",
+    "bytes": 69930
+  },
+  {
+    "path": "extra/FJ4262.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4262_BP29408_FMA7005_Trunk%20of%20left%20third%20cervical%20nerve.obj",
+    "sha256": "a13f145f88a653114ecdef8f416bb29cc1237cccd254ec03ec6b405103c2c252",
+    "bytes": 86754
+  },
+  {
+    "path": "extra/FJ4263.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4263_BP29309_FMA7007_Trunk%20of%20left%20fourth%20cervical%20nerve.obj",
+    "sha256": "94f418aa78b950bf3f39ebe6086795c6c66c0fee49c5ed795f6523d0c4f21eb0",
+    "bytes": 60427
+  },
+  {
+    "path": "extra/FJ4264.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4264_BP29324_FMA24105_Trunk%20of%20left%20fifth%20cervical%20nerve.obj",
+    "sha256": "c45e251cfc015a3fd9834805a55e29fb3123485d3bc321af2b1442fa975d9c00",
+    "bytes": 115363
+  },
+  {
+    "path": "extra/FJ4265.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4265_BP29315_FMA7011_Trunk%20of%20left%20sixth%20cervical%20nerve.obj",
+    "sha256": "4f8c708b7a866609078ce513432b060fd9bf04f2b899aef52ebaf9c8af13a200",
+    "bytes": 68404
+  },
+  {
+    "path": "extra/FJ4266.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4266_BP29366_FMA7013_Trunk%20of%20left%20seventh%20cervical%20nerve.obj",
+    "sha256": "d22ca0d722f811e9fba1cc51accfbd50d0e8805070b6fe0616cf9700e57e529a",
+    "bytes": 58244
+  },
+  {
+    "path": "extra/FJ4267.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4267_BP29406_FMA7015_Trunk%20of%20left%20eighth%20cervical%20nerve.obj",
+    "sha256": "6e3be4f8b771cd9d2226869e18f2c8e99155319063c44ec1c6869bb930674002",
+    "bytes": 60680
+  },
+  {
+    "path": "extra/FJ4268.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4268_BP29802_FMA44997_Medial%20dorsal%20digital%20branch%20of%20left%20radial%20nerve%20to%20left%20middle%20finger.obj",
+    "sha256": "2d5746ee24015a824621a25a34a94799b269222d108785e11c6fe69e0276453d",
+    "bytes": 56793
+  },
+  {
+    "path": "extra/FJ4269.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4269_BP29786_FMA44977_First%20dorsal%20digital%20branch%20of%20radial%20nerve.obj",
+    "sha256": "db79eeaa7ce17b437e79846dea09b93ea021e2b0d54dade976b98fe5d6d00d00",
+    "bytes": 42712
+  },
+  {
+    "path": "extra/FJ4270.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4270_BP29794_FMA44979_First%20dorsal%20digital%20branch%20of%20left%20radial%20nerve.obj",
+    "sha256": "22cb87e03de72e017a4caa63603f93793a30cc300570be73990562cad5210fdc",
+    "bytes": 97984
+  },
+  {
+    "path": "extra/FJ4271.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4271_BP29790_FMA44986_Dorsal%20digital%20branch%20of%20left%20radial%20nerve%20to%20medial%20side%20of%20left%20index%20finger.obj",
+    "sha256": "180533a3530d9d7c10415f3e6126ca181147b36d84538707f9ca59c9cde17d1f",
+    "bytes": 35917
+  },
+  {
+    "path": "extra/FJ4273.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4273_BP29300_FMA65364_Inferior%20trunk%20of%20left%20brachial%20nerve%20plexus.obj",
+    "sha256": "d04bdf01c87bb85a6476fae87427993eacf640093acbd279954352a2a42486db",
+    "bytes": 24250
+  },
+  {
+    "path": "extra/FJ4274.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4274_BP29122_FMA45239_Lateral%20cord%20of%20left%20brachial%20nerve%20plexus.obj",
+    "sha256": "b386c72f814da56f26b3fa8647e53d76b75f20008a7b6678d50d644c0358f445",
+    "bytes": 21771
+  },
+  {
+    "path": "extra/FJ4275.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4275_BP29196_FMA45241_Medial%20cord%20of%20left%20brachial%20nerve%20plexus.obj",
+    "sha256": "dafa39b78d7491f619aa9aa09e676da0560dd86357cc4d118e7ab4ce7cc89e7d",
+    "bytes": 103364
+  },
+  {
+    "path": "extra/FJ4276.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4276_BP29380_FMA65366_Middle%20trunk%20of%20left%20brachial%20nerve%20plexus.obj",
+    "sha256": "af471cdd660e8ec2dd4f783e2d3537c0cb0f96f522031d88389fa1fc12481526",
+    "bytes": 22974
+  },
+  {
+    "path": "extra/FJ4278.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4278_BP29777_FMA44984_Lateral%20dorsal%20digital%20branch%20of%20radial%20nerve%20to%20index%20finger.obj",
+    "sha256": "6fb98b933f510a6be6e93040652ef57e590163bb2b0c88ec17b5b2b19be5e2db",
+    "bytes": 39534
+  },
+  {
+    "path": "extra/FJ4279.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4279_BP29423_FMA65387_Trunk%20of%20left%20phrenic%20nerve.obj",
+    "sha256": "9d9fb727aa8a3bd4d8596f2cdda44a6bf1e8ef941f288d3ade9542203d99d846",
+    "bytes": 64088
+  },
+  {
+    "path": "extra/FJ4280.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4280_BP29303_FMA45243_Posterior%20cord%20of%20left%20brachial%20nerve%20plexus.obj",
+    "sha256": "2951c684acb4242e581f95e2d17bbe59e485bbc77c1d148d7284c68d1883135d",
+    "bytes": 65939
+  },
+  {
+    "path": "extra/FJ4281.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4281_BP29027_FMA65338_Lateral%20proper%20palmar%20digital%20branch%20of%20left%20median%20nerve%20to%20left%20thumb.obj",
+    "sha256": "d88b84cc7425ef07af878e7e653dfb6dc19da4bb3f7c357596a06bb49ed0b3d0",
+    "bytes": 50406
+  },
+  {
+    "path": "extra/FJ4282.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4282_BP29041_FMA65344_Medial%20proper%20palmar%20digital%20branch%20of%20left%20median%20nerve%20to%20left%20index%20finger.obj",
+    "sha256": "32c713dcc51b4795a93a5f92837ea3bd3c8d385d7b8d8041941b17fc466c838f",
+    "bytes": 58943
+  },
+  {
+    "path": "extra/FJ4283.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4283_BP29095_FMA65348_Medial%20proper%20palmar%20digital%20branch%20of%20left%20median%20nerve%20to%20left%20middle%20finger.obj",
+    "sha256": "59eb7f2804fb9cb54f54e98411c5b72e71a1e287cfca48eb177cecf1b36a7b92",
+    "bytes": 54685
+  },
+  {
+    "path": "extra/FJ4284.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4284_BP29101_FMA65342_Lateral%20proper%20palmar%20digital%20branch%20of%20left%20median%20nerve%20to%20left%20index%20finger.obj",
+    "sha256": "75ad7bedddb7d669889e2e9d7f1e93b4ea38ea039f6028aae27ff87f3e2a7ba2",
+    "bytes": 46792
+  },
+  {
+    "path": "extra/FJ4285.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4285_BP29115_FMA44867_Lateral%20proper%20palmar%20digital%20branch%20of%20median%20nerve%20to%20middle%20finger.obj",
+    "sha256": "320f55307f8ff753ed20beedd13d8716e6b391f324db59dc1d658c4c2b6615c8",
+    "bytes": 39168
+  },
+  {
+    "path": "extra/FJ4286.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4286_BP29194_FMA44871_Lateral%20proper%20palmar%20digital%20branch%20of%20left%20median%20nerve%20to%20left%20ring%20finger.obj",
+    "sha256": "9e26a20ae66a12b1aa1feaa692c8e7ab76379a9d5ea744d812d95a09e915a9df",
+    "bytes": 55592
+  },
+  {
+    "path": "extra/FJ4287.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4287_BP28982_FMA65340_Medial%20proper%20palmar%20digital%20branch%20of%20left%20median%20nerve%20to%20left%20thumb.obj",
+    "sha256": "33073fc6ea60d9d09a2952586de20e064098c3562cfd57b52b89a269c263409b",
+    "bytes": 28590
+  },
+  {
+    "path": "extra/FJ4290.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4290_BP29296_FMA65362_Superior%20trunk%20of%20left%20brachial%20nerve%20plexus.obj",
+    "sha256": "eef38026c899cc0602025cbdff6efab87c45da270b2b4ff63989f1bd5db52077",
+    "bytes": 26889
+  },
+  {
+    "path": "extra/FJ4291.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4291_BP29635_FMA75533_Set%20of%20phrenico-abdominal%20branches%20of%20phrenic%20nerve.obj",
+    "sha256": "20c14106def611e9545307c64a636fdbbfa2f7f354463eca4b8f1c1b6a7c4d4a",
+    "bytes": 58496
+  },
+  {
+    "path": "extra/FJ4426.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4426_BP29816_FMA242005_Neural%20tissue%20of%20spinal%20cord.obj",
+    "sha256": "16a3dbf5a0fbc6334df956071a8e27b4f538a9d1f18178919984df0856aa7053",
+    "bytes": 852923
+  },
+  {
+    "path": "extra/FJ4714.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ4714_BP29507_FMA50783_Basilar%20venous%20plexus.obj",
+    "sha256": "8f6cc261b3b90d385847a190d2cd5c35fdbfdbc052aba020e1836b1c981da6c5",
+    "bytes": 307308
+  },
+  {
+    "path": "extra/FJ5004.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ5004_BP29421_FMA51123_Right%20pterygoid%20plexus.obj",
+    "sha256": "af9fa1494bac63c54aa01a071a3d3907dec15a53740a15c5e29d70b33844898c",
+    "bytes": 229339
+  },
+  {
+    "path": "extra/FJ5048.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ5048_BP29634_FMA71693_Set%20of%20branches%20of%20cavernous%20part%20of%20internal%20carotid%20artery%20to%20nerves.obj",
+    "sha256": "1b835ac8cc656e1058b1ce4781926e0b53e0abacfc75f6287e76ebc969291157",
+    "bytes": 16210
+  },
+  {
+    "path": "extra/FJ5154.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ5154_BP29558_FMA50822_Pharyngeal%20venous%20plexus.obj",
+    "sha256": "498bb0ff9346355b317ec3505cbb63542c9ea74dcac1b4d20dc976fde96a71c1",
+    "bytes": 441843
+  },
+  {
+    "path": "extra/FJ7501M.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ7501M_BP23214_FMA50878_Left%20optic%20nerve.obj",
+    "sha256": "b0ffb2097bb6fd3609c68df8aea9b5383c074863e0b4583184a7135ccbae5c54",
+    "bytes": 97007
+  },
+  {
+    "path": "extra/FJ7501.obj",
+    "url": "https://media.githubusercontent.com/media/olivercase/body_parts_3d_api/fd527e6f4daf732fd814314d9257df5877b844bc/meshes/FJ7501_BP23301_FMA50875_Right%20optic%20nerve.obj",
+    "sha256": "15c204aca7e2140d534e10e1bc048cfe8ed67a5ab480365be2fbff5c8e5b398f",
+    "bytes": 97548
+  },
+  {
+    "path": "lungs/FMA13415.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13415.stl",
+    "sha256": "0b9ac7108dd886892ebbe2f852f86ee1dca43a956333865fe144fd4ecc739d7b",
+    "bytes": 1533584
+  },
+  {
+    "path": "lungs/FMA23131.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA23131.stl",
+    "sha256": "a0650a72c481093ee8c3b1fe7cf8ad97b2d63875685e1acf608dec7a5e031748",
+    "bytes": 824684
+  },
+  {
+    "path": "lungs/FMA7148.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7148.stl",
+    "sha256": "a6764d20879cf7ba1acd8284c1b0255b20111d8bd3b92838cf97600e6f3d9065",
+    "bytes": 469284
+  },
+  {
+    "path": "lungs/FMA7333.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7333.stl",
+    "sha256": "cd168d6c22d10dcb5e8be3ec88e9a97b33a261fc3e8195001daaac32d964a177",
+    "bytes": 1519984
+  },
+  {
+    "path": "lungs/FMA7337.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7337.stl",
+    "sha256": "cfb1641ad8443abd6da3919d3f7565f7d119dc740b7cf91d51d17ae9f2f67eda",
+    "bytes": 3279684
+  },
+  {
+    "path": "lungs/FMA7370.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7370.stl",
+    "sha256": "d5e0401182d8af9e9b05f4cac7eb4f728598650645370a15eec83ea1598b7e24",
+    "bytes": 2032684
+  },
+  {
+    "path": "lungs/FMA7371.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7371.stl",
+    "sha256": "17419dd2f9d837e162286b8545308893a9377e1f410c6e3c6385b45f1a6e90a3",
+    "bytes": 2214484
+  },
+  {
+    "path": "lungs/FMA7383.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7383.stl",
+    "sha256": "a12839911dd06f97d21f716d717a207ad0237dc602ce2ad2ad53fbcd402d4673",
+    "bytes": 1173984
+  },
+  {
+    "path": "za/za-right-arm-median.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-arm-median-detail.glb",
+    "sha256": "d151e573e21a22390a3b2be2af5755e233ebc0dfcf1623b09524624d66ea14ee",
+    "bytes": 79276
+  },
+  {
+    "path": "za/za-right-arm-ulnar.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-arm-ulnar-detail.glb",
+    "sha256": "b47bd2b5f6b93f9092ee1fa6283864c59a6be14f3187e1350bd61d4c5ba16a16",
+    "bytes": 73368
+  },
+  {
+    "path": "za/za-right-arm-radial.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-arm-radial-detail.glb",
+    "sha256": "39ba12f755cb048b9b2f443fd2606fec626bd828266e4fad7a2db475d3dc5da2",
+    "bytes": 103108
+  },
+  {
+    "path": "za/za-right-arm-axillary.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-arm-axillary-detail.glb",
+    "sha256": "bf5e01b4aa7bc74258935a55b86efbaf408e9fdc02ca9c146b7c89c5d8ca0e31",
+    "bytes": 22420
+  },
+  {
+    "path": "za/za-right-arm-musculocutaneous.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-arm-musculocutaneous-detail.glb",
+    "sha256": "50a9d698cf5467c93d63739b56c38bfb58e949d16dfbecac40f59f636bcbb3f8",
+    "bytes": 12664
+  },
+  {
+    "path": "za/za-right-arm-other.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-arm-other-detail.glb",
+    "sha256": "5a5319f80650c00ff62e95b3c52f89ed680ddc22be1e9708892e1d2d4419fc31",
+    "bytes": 157560
+  },
+  {
+    "path": "za/za-left-leg-femoral.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-femoral-detail.glb",
+    "sha256": "8b87d9142b6ab223fc5bd77de6d2670e20de385c6b08482dfaf85651ceef7f65",
+    "bytes": 20584
+  },
+  {
+    "path": "za/za-left-leg-obturator.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-obturator-detail.glb",
+    "sha256": "539f6c37850bef12b715fff410a531cab637c0211f2f947296686bb8f101c76a",
+    "bytes": 23476
+  },
+  {
+    "path": "za/za-left-leg-deep-fibular.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-deep-fibular-detail.glb",
+    "sha256": "42a0f151da681331bd996a8fa72deabde9c3a94fd71b7188a2fb94f9d7afcabb",
+    "bytes": 30100
+  },
+  {
+    "path": "za/za-left-leg-superficial-fibular.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-superficial-fibular-detail.glb",
+    "sha256": "bc44099118c302c127c9574af7d076fc79bd889f096595a65e671e33250f5fe9",
+    "bytes": 64088
+  },
+  {
+    "path": "za/za-left-leg-common-fibular.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-common-fibular-detail.glb",
+    "sha256": "25c18930d6cce63d8dad025fc9a30d6314958b92ff6d3162e7d71cd66efb3f49",
+    "bytes": 10244
+  },
+  {
+    "path": "za/za-left-leg-medial-plantar.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-medial-plantar-detail.glb",
+    "sha256": "9903efd5eb113f48bd7318e42094f2e3a5894560c93618878109b01f7124b5c2",
+    "bytes": 34460
+  },
+  {
+    "path": "za/za-left-leg-lateral-plantar.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-lateral-plantar-detail.glb",
+    "sha256": "54a72dfabe979e415b662656929b112d00aa72de7eaf4618f42428cdb8a185c9",
+    "bytes": 37352
+  },
+  {
+    "path": "za/za-left-leg-tibial.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-tibial-detail.glb",
+    "sha256": "c9399cf058fcbcf297295f2cfedc19602845d614c057f4f5fb355497c0c31eab",
+    "bytes": 11124
+  },
+  {
+    "path": "za/za-left-leg-sciatic.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-sciatic-detail.glb",
+    "sha256": "b05f71324b3193c018dd603e8f90cdac0509ab78d07f717e28eb4cad38f150d9",
+    "bytes": 53792
+  },
+  {
+    "path": "za/za-left-leg-other.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-left-leg-other-detail.glb",
+    "sha256": "3b577ae9fa68b44df6fadd9dd3e19ba565d0c057f08f293f75d5fe5897423e49",
+    "bytes": 116476
+  },
+  {
+    "path": "za/za-right-leg-femoral.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-femoral-detail.glb",
+    "sha256": "b52f80d51a82120df88e04343b4b3ed5347756e9564cb626c6d42faa5e2c74c5",
+    "bytes": 20520
+  },
+  {
+    "path": "za/za-right-leg-obturator.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-obturator-detail.glb",
+    "sha256": "49afd383e0fd8f59bcd75947c9f7a363de187c9173b7a365df30405e5c38ebdd",
+    "bytes": 23480
+  },
+  {
+    "path": "za/za-right-leg-deep-fibular.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-deep-fibular-detail.glb",
+    "sha256": "1ef9b3c2125dc7406ca70ad8cda5e8e3463a18cb624bee465a8550be58ceedac",
+    "bytes": 30136
+  },
+  {
+    "path": "za/za-right-leg-superficial-fibular.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-superficial-fibular-detail.glb",
+    "sha256": "86cb84a5ef14d4f325d20153498981b38eaabf0d258bc999204bccbfbf1172b0",
+    "bytes": 63896
+  },
+  {
+    "path": "za/za-right-leg-common-fibular.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-common-fibular-detail.glb",
+    "sha256": "ca3eb734a2df7c0d44b5bdd09d40f988686d14d3101427eccc8c9696e7aa139d",
+    "bytes": 10180
+  },
+  {
+    "path": "za/za-right-leg-medial-plantar.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-medial-plantar-detail.glb",
+    "sha256": "d0f5b8b91b18002c06b2f7726bf3aecf8918df9185b5400d62182b118d8dd561",
+    "bytes": 34508
+  },
+  {
+    "path": "za/za-right-leg-lateral-plantar.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-lateral-plantar-detail.glb",
+    "sha256": "f09d1f5d10bbb030464446a210a26605ff8962e34a6b3a529a773c8217f32828",
+    "bytes": 37384
+  },
+  {
+    "path": "za/za-right-leg-tibial.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-tibial-detail.glb",
+    "sha256": "0ec4abcc35658eedbaf35dc1ad39410f03992578789a11496c4a3665856f9f47",
+    "bytes": 11096
+  },
+  {
+    "path": "za/za-right-leg-sciatic.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-sciatic-detail.glb",
+    "sha256": "f48fc2d63022ec60eb24b5d823de040c67147eff90800ded77e2ac4bae3c6ceb",
+    "bytes": 53840
+  },
+  {
+    "path": "za/za-right-leg-other.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-right-leg-other-detail.glb",
+    "sha256": "beca1967c028ea97498aaa16f7ebcbbd24614fd9d67e1beef7202b341a1d519b",
+    "bytes": 116600
+  },
+  {
+    "path": "za/za-cauda.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-cauda-detail.glb",
+    "sha256": "48c1aae30cf802561fc53d8bdd856f7b6784dfd41062095f03887c31de1083d6",
+    "bytes": 51000
+  },
+  {
+    "path": "za/za-sympathetic.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-sympathetic-detail.glb",
+    "sha256": "4baaface6f56784e0f398ab5095918630bbfe124bf5d9ae5dab93ab6911f3086",
+    "bytes": 331860
+  },
+  {
+    "path": "za/za-pelvic.glb",
+    "url": "https://anatomy.drtun.com/models/details/group:za-pelvic-detail.glb",
+    "sha256": "f0f795fe17defa6eff23bf8e5c7d186597e40e04d17a6104d6a9a913f58c7ddf",
+    "bytes": 40116
+  }
+]

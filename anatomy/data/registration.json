@@ -1,0 +1,340 @@
+{
+  "lungTranslationMm": [
+    0.45290374755859375,
+    -3.69830322265625,
+    -17.419921875
+  ],
+  "landmarkTranslationsMm": {
+    "FMA23131": [
+      0.652008056640625,
+      -3.69830322265625,
+      -10.2900390625
+    ],
+    "FMA7148": [
+      -5.965350151062012,
+      1.1110000610351562,
+      -21.39501953125
+    ],
+    "FMA13415": [
+      0.45290374755859375,
+      -4.402898788452148,
+      -17.419921875
+    ]
+  },
+  "nerveGroups": {
+    "za-right-arm-median": [
+      "(Communicating branch of median nerve with ulnar nerve).r",
+      "Anterior interosseous nerve of forearm.r",
+      "Common palmar digital branches of median nerve.r",
+      "Median nerve.r",
+      "Muscular branches of median nerve.r",
+      "Palmar branch of median nerve.r",
+      "Proper palmar digital branches of median nerve.r"
+    ],
+    "za-right-arm-ulnar": [
+      "Common palmar digital branches of ulnar nerve.r",
+      "Deep branch of ulnar nerve.r",
+      "Dorsal branch of ulnar nerve.r",
+      "Dorsal digital branches of ulnar nerve.r",
+      "Muscular branches of ulnar nerve.r",
+      "Palmar branch of ulnar nerve.r",
+      "Proper palmar digital branches of ulnar nerve.r",
+      "Superficial branch of ulnar nerve.r",
+      "Ulnar nerve.r"
+    ],
+    "za-right-arm-radial": [
+      "Deep branch of radial nerve.r",
+      "Dorsal digital branches of radial nerve.r",
+      "Inferior lateral brachial cutaneous nerve.r",
+      "Muscular branches of radial nerve.r",
+      "Posterior antebrachial cutaneous nerve.r",
+      "Posterior interosseous nerve of forearm.r",
+      "Radial nerve.r",
+      "Superficial branch of radial nerve.r"
+    ],
+    "za-right-arm-axillary": [
+      "Axillary nerve.r",
+      "Muscular branches of axillary nerve.r",
+      "Superior lateral brachial cutaneous nerve.r"
+    ],
+    "za-right-arm-musculocutaneous": [
+      "Lateral antebrachial cutaneous nerve.r",
+      "Musculocutaneous nerve.r"
+    ],
+    "za-right-arm-other": [
+      "Anterior branch of medial antebrachial cutaneous nerve.r",
+      "Anterior division of inferior trunk of brachial plexus.r",
+      "Anterior division of middle trunk of brachial plexus.r",
+      "Anterior division of superior trunk of brachial plexus.r",
+      "Dorsal scapular nerve.r",
+      "Inferior subscapular nerve.r",
+      "Inferior trunk of brachial plexus.r",
+      "Lateral pectoral nerve.r",
+      "Long thoracic nerve.r",
+      "Medial antebrachial cutaneous nerve.r",
+      "Medial brachial cutaneous nerve.r",
+      "Medial pectoral nerve.r",
+      "Middle trunk of brachial plexus.r",
+      "Posterior branch of medial antebrachial cutaneous nerve.r",
+      "Posterior cord of brachial plexus.r",
+      "Posterior division of inferior trunk of brachial plexus.r",
+      "Posterior division of middle trunk of brachial plexus.r",
+      "Posterior division of superior trunk of brachial plexus.r",
+      "Roots of brachial plexus.r",
+      "Subclavian nerve.r",
+      "Superior subscapular nerve.r",
+      "Superior trunk of brachial plexus.r",
+      "Suprascapular nerve.r",
+      "Thoracodorsal nerve.r"
+    ],
+    "za-left-leg-femoral": [
+      "Anterior cutaneous branches of femoral nerve.l",
+      "Femoral nerve.l"
+    ],
+    "za-left-leg-obturator": [
+      "Anterior branch of obturator nerve.l",
+      "Obturator nerve.l",
+      "Posterior branch of obturator nerve.l"
+    ],
+    "za-left-leg-deep-fibular": [
+      "Deep fibular nerve.l",
+      "Dorsal digital branches of deep fibular nerve.l",
+      "Muscular branches of deep fibular nerve.l"
+    ],
+    "za-left-leg-superficial-fibular": [
+      "Dorsal digital branches of superficial fibular nerve.l",
+      "Intermediate dorsal cutaneous nerve of foot.l",
+      "Medial dorsal cutaneous nerve of foot.l",
+      "Superficial fibular nerve.l"
+    ],
+    "za-left-leg-common-fibular": [
+      "Common fibular nerve.l"
+    ],
+    "za-left-leg-medial-plantar": [
+      "Common plantar digital branches of medial plantar nerve.l",
+      "Medial plantar nerve.l",
+      "Proper plantar digital branches of medial plantar nerve.l"
+    ],
+    "za-left-leg-lateral-plantar": [
+      "Common plantar digital branches of lateral plantar nerve.l",
+      "Lateral plantar nerve.l",
+      "Proper plantar digital branches of lateral plantar nerve.l"
+    ],
+    "za-left-leg-tibial": [
+      "Tibial nerve.l"
+    ],
+    "za-left-leg-sciatic": [
+      "Medial sural cutaneous nerve.l",
+      "Nerve to piriformis muscle.l",
+      "Sciatic nerve.l",
+      "Superior gluteal nerve.l",
+      "Sural communicating branch of common fibular nerve.l",
+      "Sural nerve.l"
+    ],
+    "za-left-leg-other": [
+      "Anterior root of posterior femoral cutaneous nerve.l",
+      "Femoral branch of genitofemoral nerve.l",
+      "Genital branch of genitofemoral nerve.l",
+      "Genitofemoral nerve.l",
+      "Ilio-inguinal nerve.l",
+      "Infrapatellar branch of saphenous nerve.l",
+      "Lateral femoral cutaneous nerve.l",
+      "Medial crural cutaneous branches of saphenous nerve.l",
+      "Nerve to quadratus femoris muscle.l",
+      "Posterior femoral cutaneous nerve.l",
+      "Posterior root of posterior femoral cutaneous nerve.l",
+      "Saphenous nerve.l"
+    ],
+    "za-right-leg-femoral": [
+      "Anterior cutaneous branches of femoral nerve.r",
+      "Femoral nerve.r"
+    ],
+    "za-right-leg-obturator": [
+      "Anterior branch of obturator nerve.r",
+      "Obturator nerve.r",
+      "Posterior branch of obturator nerve.r"
+    ],
+    "za-right-leg-deep-fibular": [
+      "Deep fibular nerve.r",
+      "Dorsal digital branches of deep fibular nerve.r",
+      "Muscular branches of deep fibular nerve.r"
+    ],
+    "za-right-leg-superficial-fibular": [
+      "Dorsal digital branches of superficial fibular nerve.r",
+      "Intermediate dorsal cutaneous nerve of foot.r",
+      "Medial dorsal cutaneous nerve of foot.r",
+      "Superficial fibular nerve.r"
+    ],
+    "za-right-leg-common-fibular": [
+      "Common fibular nerve.r"
+    ],
+    "za-right-leg-medial-plantar": [
+      "Common plantar digital branches of medial plantar nerve",
+      "Medial plantar nerve.r",
+      "Proper plantar digital branches of medial plantar nerve.r"
+    ],
+    "za-right-leg-lateral-plantar": [
+      "Common plantar digital branches of lateral plantar nerve.r",
+      "Lateral plantar nerve.r",
+      "Proper plantar digital branches of lateral plantar nerve.r"
+    ],
+    "za-right-leg-tibial": [
+      "Tibial nerve.r"
+    ],
+    "za-right-leg-sciatic": [
+      "Medial sural cutaneous nerve.r",
+      "Nerve to piriformis muscle.r",
+      "Sciatic nerve.r",
+      "Superior gluteal nerve.r",
+      "Sural communicating branch of common fibular nerve.r",
+      "Sural nerve.r"
+    ],
+    "za-right-leg-other": [
+      "Anterior root of posterior femoral cutaneous nerve.r",
+      "Femoral branch of genitofemoral nerve.r",
+      "Genital branch of genitofemoral nerve.r",
+      "Genitofemoral nerve.r",
+      "Ilio-inguinal nerve.r",
+      "Infrapatellar branch of saphenous nerve.r",
+      "Lateral femoral cutaneous nerve.r",
+      "Medial crural cutaneous branches of saphenous nerve.r",
+      "Nerve to quadratus femoris muscle.r",
+      "Posterior femoral cutaneous nerve.r",
+      "Posterior root of posterior femoral cutaneous nerve.r",
+      "Saphenous nerve.r"
+    ],
+    "za-cauda": [
+      "Cauda equina"
+    ],
+    "za-sympathetic": [
+      "Sympathetic nerves.l",
+      "Sympathetic nerves.r",
+      "Sympathetic trunk.l",
+      "Sympathetic trunk.r"
+    ],
+    "za-pelvic": [
+      "Iliohypogastric nerve.l",
+      "Iliohypogastric nerve.r",
+      "Pudendal nerve.l",
+      "Pudendal nerve.r"
+    ]
+  },
+  "nerveEndCaps": {
+    "za-right-arm-median": {
+      "count": 35,
+      "maxDiagonalMm": 2.71
+    },
+    "za-right-arm-ulnar": {
+      "count": 30,
+      "maxDiagonalMm": 2.688
+    },
+    "za-right-arm-radial": {
+      "count": 42,
+      "maxDiagonalMm": 2.63
+    },
+    "za-right-arm-axillary": {
+      "count": 6,
+      "maxDiagonalMm": 2.706
+    },
+    "za-right-arm-musculocutaneous": {
+      "count": 3,
+      "maxDiagonalMm": 2.662
+    },
+    "za-right-arm-other": {
+      "count": 87,
+      "maxDiagonalMm": 4.12
+    },
+    "za-left-leg-femoral": {
+      "count": 8,
+      "maxDiagonalMm": 2.681
+    },
+    "za-left-leg-obturator": {
+      "count": 10,
+      "maxDiagonalMm": 1.359
+    },
+    "za-left-leg-deep-fibular": {
+      "count": 8,
+      "maxDiagonalMm": 1.365
+    },
+    "za-left-leg-superficial-fibular": {
+      "count": 28,
+      "maxDiagonalMm": 1.383
+    },
+    "za-left-leg-common-fibular": {
+      "count": 2,
+      "maxDiagonalMm": 1.365
+    },
+    "za-left-leg-medial-plantar": {
+      "count": 19,
+      "maxDiagonalMm": 1.375
+    },
+    "za-left-leg-lateral-plantar": {
+      "count": 18,
+      "maxDiagonalMm": 1.378
+    },
+    "za-left-leg-tibial": {
+      "count": 2,
+      "maxDiagonalMm": 5.306
+    },
+    "za-left-leg-sciatic": {
+      "count": 27,
+      "maxDiagonalMm": 5.381
+    },
+    "za-left-leg-other": {
+      "count": 55,
+      "maxDiagonalMm": 2.716
+    },
+    "za-right-leg-femoral": {
+      "count": 8,
+      "maxDiagonalMm": 2.692
+    },
+    "za-right-leg-obturator": {
+      "count": 10,
+      "maxDiagonalMm": 1.377
+    },
+    "za-right-leg-deep-fibular": {
+      "count": 8,
+      "maxDiagonalMm": 1.372
+    },
+    "za-right-leg-superficial-fibular": {
+      "count": 30,
+      "maxDiagonalMm": 1.374
+    },
+    "za-right-leg-common-fibular": {
+      "count": 2,
+      "maxDiagonalMm": 1.365
+    },
+    "za-right-leg-medial-plantar": {
+      "count": 20,
+      "maxDiagonalMm": 1.383
+    },
+    "za-right-leg-lateral-plantar": {
+      "count": 19,
+      "maxDiagonalMm": 1.372
+    },
+    "za-right-leg-tibial": {
+      "count": 2,
+      "maxDiagonalMm": 5.485
+    },
+    "za-right-leg-sciatic": {
+      "count": 22,
+      "maxDiagonalMm": 5.421
+    },
+    "za-right-leg-other": {
+      "count": 54,
+      "maxDiagonalMm": 2.711
+    },
+    "za-cauda": {
+      "count": 36,
+      "maxDiagonalMm": 1.376
+    },
+    "za-sympathetic": {
+      "count": 80,
+      "maxDiagonalMm": 0.837
+    },
+    "za-pelvic": {
+      "count": 20,
+      "maxDiagonalMm": 1.367
+    }
+  }
+}

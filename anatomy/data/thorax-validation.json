@@ -1,0 +1,13 @@
+{
+  "latticeMm": 1,
+  "lungUnionMl": 3155.829,
+  "intersectionMl": {
+    "heart": 0.0,
+    "liver": 0.0,
+    "rib": 0.0,
+    "bronchi": 60.522,
+    "diaphragm": 0.0
+  },
+  "bronchialOccupancyInsideLungPct": 97.26,
+  "registration": "BodyParts3D 3.0 lung lobes translated into atlas 4.0 frame"
+}

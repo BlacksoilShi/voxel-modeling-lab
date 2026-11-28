@@ -1,0 +1,90 @@
+{
+  "parts": 2472,
+  "counts": {
+    "skeletal": 296,
+    "sensory": 45,
+    "nerve": 268,
+    "connective": 40,
+    "muscular": 397,
+    "arterial": 639,
+    "brain": 107,
+    "cord": 2,
+    "endocrine": 4,
+    "venous": 395,
+    "digestive": 106,
+    "cardiac": 23,
+    "respiratory": 124,
+    "lymphatic": 3,
+    "skin": 2,
+    "hair": 3,
+    "reproductive": 12,
+    "urinary": 6
+  },
+  "labelVoxelCount": 5251378868,
+  "occupancyRuns": 93487079,
+  "meshVolumeComparison": {
+    "minMeshVolumeCm3": 0.05,
+    "structures": 2051,
+    "medianAbsolutePercent": 0.039,
+    "p95AbsolutePercent": 0.331,
+    "overFivePercent": [
+      {
+        "id": "FJ3398",
+        "name": "Transverse mesocolon",
+        "pct": 28.03
+      },
+      {
+        "id": "za-right-arm-other",
+        "name": "right arm other nerve group",
+        "pct": 7.81
+      }
+    ]
+  },
+  "sourceVolumeComparison": {
+    "minSourceVolumeCm3": 0.05,
+    "structures": 2026,
+    "medianAbsolutePercent": 0.44,
+    "p95AbsolutePercent": 39.13
+  },
+  "musclePathLengthChangeAt75Mm": {
+    "FJ1478M": -32.55,
+    "FJ1512M": -10.44,
+    "FJ1486M": -16.85,
+    "FJ1487M": -7.46,
+    "FJ1479M": 19.87,
+    "FJ1477M": 17.9,
+    "FJ1480M": 5.67
+  },
+  "muscleClosedMeshVolumeMaxErrorPct": {
+    "FJ1477M": 0.0,
+    "FJ1478M": 0.0,
+    "FJ1479M": 0.0,
+    "FJ1480M": 0.0,
+    "FJ1486M": 0.0,
+    "FJ1487M": 0.0,
+    "FJ1512M": 0.0
+  },
+  "posedStructureCounts": {
+    "capture-min": 45,
+    "capture-max": 45,
+    "flex75": 45
+  },
+  "cardiacCycleIntegratedFlowMl": [
+    64.529,
+    64.515,
+    64.528,
+    64.527,
+    64.547,
+    64.525,
+    64.528,
+    64.528
+  ],
+  "cardiac": {
+    "strokeMl": 64.5,
+    "cardiacOutputLMin": 4.61,
+    "systemicPulmonaryDeltaMl": 0.0104,
+    "volumeDriftMl": 0.0,
+    "systolic": 101,
+    "diastolic": 67
+  }
+}

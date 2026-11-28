@@ -1,0 +1,48 @@
+# 人体分层体素与运动实验
+
+运行目录中的本地服务器，在浏览器中打开打印的地址。查看器仅依赖 Python 3.10 或更新版本的标准库及支持 WebGL 2 的浏览器，资源随仓库分发。
+
+```sh
+git lfs pull
+python3 anatomy/serve.py --port 8786
+```
+
+主坐标采用原始图谱毫米坐标，Z 向头端，前方为 −Y，左侧为 +X。独立标签允许空间包含与相交。轴位横切读取真实占用格。左肘支持两帧实测角度及手动 75° 的重体素化截面，含 45 个组织标签，皮肤仅保存左臂范围。在连续表面模式可进行头颈、肘部、呼吸和心动检查。在“发丝微区”可看皮肤表面上单根发丝的局部试样。
+
+- [组织来源、许可、模型假设和验证范围](sources.html)
+- [逐部件清单与 FMA 概念](data/anatomy.json)
+- [支持关系与血流方向](data/relations.json)
+- [体素和运动质量检查](data/validation.json)
+- [胸部跨图谱接触检查](data/thorax-validation.json)
+
+## 文件格式
+
+每个部件的 `scale` 表示每毫米的格数。体素中心为 `(index + 0.5) / scale` 毫米。volume 文件存放独立 zlib 数据段。清单中的 volume 为文件序号与部件起始偏移，slabs 为 8 mm 高度编号、部件内偏移、压缩字节数。每段解压后为小端 int16 四元组，依次表示 X 起点、连续格数、Y、Z，并按 Z、Y、X 排序。pose 文件沿用相同编码，偏移见 poses.json。发丝微区有独立局部原点和格距，见 hair.json；hair-micro.gz 存放按发丝构建的行程。
+
+mesh 文件为 gzip 包，每个部件依次编码顶点位置、法线及三角形索引。位置为 uint16，除以 32 并加上包围盒下界后得到毫米。法线为 int8，除以 127。索引按顶点数选 uint16 或 uint32。主查看面使用来源表面及相同空间坐标；肺叶查看面从接触修正后的体素重建，发丝查看面从程序试样的体素重建。
+
+## 从源数据重建
+
+需 Python 3.10+、NumPy、SciPy、scikit-image、fast-simplification、C++17 编译器及 Node.js。查看器随附编译产物。JavaScript 源码使用 three 0.160.0 兼容接口及 esbuild。先在 anatomy 目录安装本地构建依赖，然后从仓库根目录运行。
+
+```sh
+npm install --prefix anatomy --no-save --package-lock=false three@0.160.0 esbuild
+python3 anatomy/build/inputs.py /tmp/anatomy-inputs
+python3 anatomy/build/bake.py /tmp/anatomy-inputs /tmp/anatomy-work
+node anatomy/build/decode-glb.mjs /tmp/anatomy-inputs/za
+python3 anatomy/build/supplement.py /tmp/anatomy-inputs /tmp/anatomy-work
+python3 anatomy/build/contact.py /tmp/anatomy-work
+python3 anatomy/build/pack.py /tmp/anatomy-work anatomy/sources/partof.tsv anatomy/data
+python3 anatomy/build/rig.py /tmp/anatomy-inputs/isa.zip
+python3 anatomy/build/posed.py /tmp/anatomy-work
+python3 anatomy/build/circulation.py
+python3 anatomy/build/hair.py /tmp/anatomy-inputs/isa.zip
+python3 anatomy/build/relations.py
+python3 anatomy/build/thorax.py
+python3 anatomy/build/verify.py
+anatomy/node_modules/.bin/esbuild anatomy/viewer/app.js --bundle --minify --outfile=anatomy/viewer/app.min.js
+```
+
+使用空的重建目录会重做全部部件。复用相同输入和目录时，可从上次完成的部件继续。原始动捕文件存放在 sources；几何输入清单带 SHA-256。Z-Anatomy 神经组继承 CC BY-SA 4.0，4.3 OBJ 衍生部件遵循发布方所列 CC BY-SA 2.1 JP，DBCLS 4.0 数据遵循 CC BY 4.0。图谱源和逐组划分见来源页。
+
+可选的界面回归检查使用 Playwright 和本机 Chrome。启动查看器后运行 `node anatomy/build/check-viewer.cjs`；该脚本会重新生成 previews 下的实机截图。
