@@ -8,7 +8,7 @@ const data=process.argv[2]||'anatomy/data';
 const readJson=name=>JSON.parse(fs.readFileSync(data+'/'+name+'.json'));
 const meta=readJson('attachments');
 const packed=gunzipSync(fs.readFileSync(data+'/attachments.bin.gz'));
-const model=createModel(meta,Uint8Array.from(packed).buffer);
+const model=createModel(meta,Uint8Array.from(packed).buffer,readJson('coupling').frames);
 let worstArm=0,worstHeart=0,poses=0;
 for(const flex of [0,20,45,75,95]){
   model.arm(flex,0);

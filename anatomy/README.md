@@ -61,3 +61,17 @@ node /tmp/check-attachments.cjs anatomy/data
 ```
 
 左肘验证覆盖 25 组姿态，检查肌腱两端接缝、尺骨对旋前参数的独立性及桡骨远端移动方向。心脏验证覆盖 200 个周期采样，测量腱索绑定顶点与乳头肌表面的距离。体素切片另用 1 mm 校准立方体检查占用格数。
+
+### 转头与心动的接触检查
+
+全身查看器支持 `/#neck` 和 `/#heart`。可以切换正、侧、背面；心壁支持实体和透视两种显示。头颈转动、心脏和血管分别在共享的四面体控制格内变形。跨越控制格面的原始三角形先沿格面及对角面切分，光照法线使用相邻格点平均切线。心腔容积按原图谱的相对容积拟合，瓣口驱动为近似。原始体素横切为静止参考，动态接触检查针对三维表面。
+
+下面的命令在部件烘焙和附着区数据生成后运行。
+
+```sh
+python3 anatomy/build/fit-superficial.py WORK
+anatomy/node_modules/.bin/esbuild anatomy/build/fit-coupling.mjs --bundle --platform=node --outfile=/tmp/fit-coupling.cjs
+node /tmp/fit-coupling.cjs anatomy/data
+anatomy/node_modules/.bin/esbuild anatomy/build/check-coupling.mjs --bundle --platform=node --outfile=/tmp/check-coupling.cjs
+node /tmp/check-coupling.cjs anatomy/data
+```

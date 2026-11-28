@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {makeField,bindPoint,interpolate} from './motion-lattice.js';
+import {conform} from './conforming-mesh.js';
 
 const v = a => new T.Vector3(...a);
 const smooth = T.MathUtils.smoothstep;
@@ -34,7 +36,7 @@ function tube(rest,rows,cols) {
   return shape(rest,ix);
 }
 const blankTube=(rows,cols)=>tube(new Float32Array((rows+1)*cols*3),rows,cols);
-export function createModel(meta,bytes) {
+export function createModel(meta,bytes,couplingFrames) {
   const items={}, tendons=[], cords=[];
   for(const [name,desc] of Object.entries(meta.meshes)){
     const count=desc.vertices*3, rest=new Float32Array(bytes,desc.offset,count);
@@ -55,7 +57,7 @@ export function createModel(meta,bytes) {
     items[name]=blankTube(18,ends.length);
     tendons.push({...data,ends,base,name});
   }
-  const valve=meta.valve, normal=v(valve.normal), across=v(valve.across), center=v(valve.center);
+  const valve=meta.valve, normal=v(valve.normal), center=v(valve.center);
   for(const c of meta.cords){
     const s=items[c.leaf];
     const roots=c.roots.map(([i,pm,anchor])=>({i,pm,anchor,origin:read(s.rest,i),support:sample(anchor,items[pm].rest)}));
@@ -69,6 +71,24 @@ export function createModel(meta,bytes) {
     s.geometry.addGroup(0,classified[0].length,0);
     s.geometry.addGroup(classified[0].length,classified[1].length,1);
     cords.push({...c,roots});
+  }
+  const heartField=makeField('heart'),bound={};
+  // Register the tips once in the rest atlas. Every subsequent pose maps the
+  // whole surface, including the triangle that supports each tip, identically.
+  for(const c of cords){
+    const s=items[c.leaf];
+    for(let i=0;i<s.rest.length/3;i++){
+      const r=c.roots[c.nearest[i]],p=read(s.rest,i);
+      p.addScaledVector(r.support.clone().sub(r.origin),1-smooth(p.distanceTo(r.origin),0,4)).toArray(s.position,3*i);
+    }
+    finish(s);
+  }
+  for(const name of ['anterior','posterior','papA','papP']){
+    const s=items[name],geometry=conform(s.geometry,heartField.domain,'heart');
+    const position=geometry.attributes.position.array,rest=position.slice();
+    geometry.setAttribute('restPosition',new T.BufferAttribute(rest,3));
+    items[name]={geometry,position,rest};
+    bound[name]=Array.from({length:rest.length/3},(_,i)=>bindPoint(heartField.domain,rest[3*i],rest[3*i+1],rest[3*i+2]));
   }
   const labels={};
   let anchors=[], metrics={};
@@ -126,42 +146,33 @@ export function createModel(meta,bytes) {
     metrics={residual,glide,points:anchors.length};
   }
   function heart(row) {
-    const pressure=row[14]-row[13], closing=smooth(pressure,-3,22), open=smooth(-pressure,0,5);
-    for(const name of ['papA','papP']){
-      const points=items[name].rest;
-      const centerDepth=mean(Array.from({length:points.length/3},(_,i)=>read(points,i))).dot(normal);
-      deform(name,p=>p.addScaledVector(normal,-2.8*closing*smooth(p.dot(normal)-centerDepth,-8,6)));
+    const phase=Math.round(row[0]*couplingFrames.length)%couplingFrames.length;
+    heartField.update(couplingFrames[phase]);
+    const scratch=[];
+    for(const [name,bindings] of Object.entries(bound)){
+      const s=items[name];
+      for(let i=0;i<bindings.length;i++){
+        interpolate(bindings[i],heartField.data,scratch);
+        for(let k=0;k<3;k++)s.position[i*3+k]=s.rest[i*3+k]+scratch[k];
+      }
+      finish(s);
     }
-    anchors=[];let maxResidual=0,spanChange=0;
+    anchors=[];let residual=0,spanChange=0;
     for(const c of cords){
-      const s=items[c.leaf], sign=c.leaf==='anterior'?-1:1;
-      const roots=c.roots.map(r=>sample(r.anchor,items[r.pm].position));
-      const [edge,annulus]=valve.bounds[c.leaf];
-      deform(c.leaf,(p,i)=>{
-        const index=c.nearest[i], root=c.roots[index], support=roots[index];
-        const rel=p.clone().sub(center), depth=rel.dot(normal);
-        const rootDist=p.distanceTo(root.origin), mobility=smooth(rootDist,0,25);
-        const weight=1-smooth(depth,edge,annulus);
-        const tether=p.clone().sub(root.origin).add(support);
-        p.addScaledVector(across,weight*(-rel.dot(across)*.86*closing+sign*open*7))
-          .addScaledVector(normal,weight*(2.2*closing-1.8*open));
-        p.lerp(tether,(1-mobility)*weight);
-        const diff=p.clone().sub(support),len=diff.length();
-        const limit=root.origin.distanceTo(read(s.rest,i))+1.2;
-        if(len>limit)p.addScaledVector(diff,-(len-limit)/len*weight*(1-smooth(depth,edge-2,annulus)));
-        return p;
+      const s=items[c.leaf],bases=c.roots.map(r=>{
+        const p=r.support,delta=interpolate(bindPoint(heartField.domain,p.x,p.y,p.z),heartField.data);
+        return p.clone().add(v(delta));
       });
       c.roots.forEach((r,i)=>{
-        const tip=read(s.position,r.i);
-        maxResidual=Math.max(maxResidual,roots[i].distanceTo(tip));
-        anchors.push(roots[i]);
+        anchors.push(bases[i]);
+        residual=Math.max(residual,bases[i].distanceTo(read(s.position,r.i)));
       });
-      const tip=read(s.position,c.tag), ri=c.nearest[c.tag], base=roots[ri];
-      spanChange+=tip.distanceTo(base)-read(s.rest,c.tag).distanceTo(c.roots[ri].support);
+      const tip=read(s.position,c.tag),i=c.nearest[c.tag];
+      spanChange+=tip.distanceTo(bases[i])-read(s.rest,c.tag).distanceTo(c.roots[i].support);
       if(c.leaf==='anterior')labels.cord=tip;
-      else labels.pap=base;
+      else labels.pap=bases[i];
     }
-    metrics={residual:maxResidual,pressure,excursion:spanChange/cords.length,points:anchors.length};
+    metrics={residual,pressure:row[14]-row[13],excursion:spanChange/cords.length,points:anchors.length};
   }
   return {items,arm,heart,labels,get anchors(){return anchors;},get metrics(){return metrics;}};
 }

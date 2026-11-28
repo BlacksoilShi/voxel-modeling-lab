@@ -39,8 +39,8 @@ async function get(url,type) {
   return response.json();
 }
 async function start() {
-  const [meta,bytes,circ]=await Promise.all([get('../data/attachments.json'),get('../data/attachments.bin.gz','gzip'),get('../data/circulation.json')]);
-  const model=createModel(meta,bytes), scene=new T.Scene(), objects={}, mats={};
+  const [meta,bytes,circ,coupling]=await Promise.all([get('../data/attachments.json'),get('../data/attachments.bin.gz','gzip'),get('../data/circulation.json'),get('../data/coupling.json')]);
+  const model=createModel(meta,bytes,coupling.frames), scene=new T.Scene(), objects={}, mats={};
   const canvas=$('scene'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(2,devicePixelRatio));
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
