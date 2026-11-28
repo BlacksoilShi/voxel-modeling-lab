@@ -1,0 +1,26 @@
+{
+  "scapula": {
+    "old": 40822,
+    "current": 183161,
+    "site": 6180,
+    "sameRows": 158085,
+    "p95PreviousToCurrentMm": 0.056,
+    "p95SiteToVoxelMm": 0.04
+  },
+  "femur": {
+    "old": 68156,
+    "current": 307122,
+    "site": 884,
+    "sameRows": 332325,
+    "p95PreviousToCurrentMm": 0.058,
+    "p95SiteToVoxelMm": 0.062
+  },
+  "scaphoid": {
+    "old": 1264,
+    "current": 5702,
+    "site": 304,
+    "sameRows": 3751,
+    "p95PreviousToCurrentMm": 0.063,
+    "p95SiteToVoxelMm": 0.057
+  }
+}

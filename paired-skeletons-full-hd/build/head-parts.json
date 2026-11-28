@@ -1,0 +1,352 @@
+{
+  "FJ3199_ETHMOID": {
+    "atlasId": "FJ3199",
+    "label": "Ethmoid",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 32342
+  },
+  "FJ3200_FRONTAL_BONE": {
+    "atlasId": "FJ3200",
+    "label": "Frontal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 94942
+  },
+  "FJ3263_LEFT_INFERIOR_NASAL_CONCHA": {
+    "atlasId": "FJ3263",
+    "label": "Left inferior nasal concha",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 3970
+  },
+  "FJ3265_LEFT_LACRIMAL_BONE": {
+    "atlasId": "FJ3265",
+    "label": "Left lacrimal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 3324
+  },
+  "FJ3269_LEFT_MAXILLA": {
+    "atlasId": "FJ3269",
+    "label": "Left maxilla",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 35040
+  },
+  "FJ3272_LEFT_NASAL_BONE": {
+    "atlasId": "FJ3272",
+    "label": "Left nasal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 2652
+  },
+  "FJ3273_LEFT_PALATINE_BONE": {
+    "atlasId": "FJ3273",
+    "label": "Left palatine bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 11424
+  },
+  "FJ3274_LEFT_PARIETAL_BONE": {
+    "atlasId": "FJ3274",
+    "label": "Left parietal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 73664
+  },
+  "FJ3281_LEFT_TEMPORAL_BONE": {
+    "atlasId": "FJ3281",
+    "label": "Left temporal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 42720
+  },
+  "FJ3287_LEFT_ZYGOMATIC_BONE": {
+    "atlasId": "FJ3287",
+    "label": "Left zygomatic bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 10292
+  },
+  "FJ3289_MANDIBLE": {
+    "atlasId": "FJ3289",
+    "label": "Mandible",
+    "kind": "bone",
+    "attachment": "jaw",
+    "originalTriangles": 45950
+  },
+  "FJ3309_OCCIPITAL_BONE": {
+    "atlasId": "FJ3309",
+    "label": "Occipital bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 89364
+  },
+  "FJ3369_RIGHT_INFERIOR_NASAL_CONCHA": {
+    "atlasId": "FJ3369",
+    "label": "Right inferior nasal concha",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 4084
+  },
+  "FJ3371_RIGHT_LACRIMAL_BONE": {
+    "atlasId": "FJ3371",
+    "label": "Right lacrimal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 3304
+  },
+  "FJ3375_RIGHT_MAXILLA": {
+    "atlasId": "FJ3375",
+    "label": "Right maxilla",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 35172
+  },
+  "FJ3378_RIGHT_NASAL_BONE": {
+    "atlasId": "FJ3378",
+    "label": "Right nasal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 2690
+  },
+  "FJ3379_RIGHT_PALATINE_BONE": {
+    "atlasId": "FJ3379",
+    "label": "Right palatine bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 11256
+  },
+  "FJ3380_RIGHT_PARIETAL_BONE": {
+    "atlasId": "FJ3380",
+    "label": "Right parietal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 73034
+  },
+  "FJ3386_RIGHT_TEMPORAL_BONE": {
+    "atlasId": "FJ3386",
+    "label": "Right temporal bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 43646
+  },
+  "FJ3392_RIGHT_ZYGOMATIC_BONE": {
+    "atlasId": "FJ3392",
+    "label": "Right zygomatic bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 10598
+  },
+  "FJ3394_SPHENOID_BONE": {
+    "atlasId": "FJ3394",
+    "label": "Sphenoid bone",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 63128
+  },
+  "FJ3395_VOMER": {
+    "atlasId": "FJ3395",
+    "label": "Vomer",
+    "kind": "bone",
+    "attachment": "head",
+    "originalTriangles": 7740
+  },
+  "FJ1254_LEFT_LOWER_FIRST_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1254",
+    "label": "Left lower first secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 5000
+  },
+  "FJ1255_LEFT_LOWER_FIRST_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1255",
+    "label": "Left lower first secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 3452
+  },
+  "FJ1256_LEFT_LOWER_SECOND_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1256",
+    "label": "Left lower second secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 4642
+  },
+  "FJ1257_LEFT_LOWER_SECOND_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1257",
+    "label": "Left lower second secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 3294
+  },
+  "FJ1258_LEFT_LOWER_CENTRAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1258",
+    "label": "Left lower central secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 2958
+  },
+  "FJ1259_LEFT_LOWER_LATERAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1259",
+    "label": "Left lower lateral secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 2926
+  },
+  "FJ1260_LEFT_LOWER_SECONDARY_CANINE_TOOTH": {
+    "atlasId": "FJ1260",
+    "label": "Left lower secondary canine tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 3376
+  },
+  "FJ1261_LEFT_UPPER_FIRST_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1261",
+    "label": "Left upper first secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 6010
+  },
+  "FJ1262_LEFT_UPPER_FIRST_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1262",
+    "label": "Left upper first secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 4310
+  },
+  "FJ1263_LEFT_UPPER_SECOND_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1263",
+    "label": "Left upper second secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 5364
+  },
+  "FJ1264_LEFT_UPPER_SECOND_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1264",
+    "label": "Left upper second secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 4100
+  },
+  "FJ1265_LEFT_UPPER_CENTRAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1265",
+    "label": "Left upper central secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 3512
+  },
+  "FJ1266_LEFT_UPPER_LATERAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1266",
+    "label": "Left upper lateral secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 3558
+  },
+  "FJ1267_LEFT_UPPER_SECONDARY_CANINE_TOOTH": {
+    "atlasId": "FJ1267",
+    "label": "Left upper secondary canine tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 3808
+  },
+  "FJ1268_RIGHT_LOWER_FIRST_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1268",
+    "label": "Right lower first secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 4976
+  },
+  "FJ1269_RIGHT_LOWER_FIRST_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1269",
+    "label": "Right lower first secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 3432
+  },
+  "FJ1270_RIGHT_LOWER_SECOND_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1270",
+    "label": "Right lower second secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 4692
+  },
+  "FJ1271_RIGHT_LOWER_SECOND_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1271",
+    "label": "Right lower second secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 3152
+  },
+  "FJ1272_RIGHT_LOWER_CENTRAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1272",
+    "label": "Right lower central secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 2874
+  },
+  "FJ1273_RIGHT_LOWER_LATERAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1273",
+    "label": "Right lower lateral secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 2932
+  },
+  "FJ1274_RIGHT_LOWER_SECONDARY_CANINE_TOOTH": {
+    "atlasId": "FJ1274",
+    "label": "Right lower secondary canine tooth",
+    "kind": "tooth",
+    "attachment": "jaw",
+    "originalTriangles": 3358
+  },
+  "FJ1275_RIGHT_UPPER_SECOND_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1275",
+    "label": "Right upper second secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 5326
+  },
+  "FJ1276_RIGHT_UPPER_FIRST_SECONDARY_MOLAR_TOOTH": {
+    "atlasId": "FJ1276",
+    "label": "Right upper first secondary molar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 5978
+  },
+  "FJ1277_RIGHT_UPPER_FIRST_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1277",
+    "label": "Right upper first secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 4312
+  },
+  "FJ1278_RIGHT_UPPER_SECOND_SECONDARY_PREMOLAR_TOOTH": {
+    "atlasId": "FJ1278",
+    "label": "Right upper second secondary premolar tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 4064
+  },
+  "FJ1279_RIGHT_UPPER_CENTRAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1279",
+    "label": "Right upper central secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 3450
+  },
+  "FJ1280_RIGHT_UPPER_LATERAL_SECONDARY_INCISOR_TOOTH": {
+    "atlasId": "FJ1280",
+    "label": "Right upper lateral secondary incisor tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 3480
+  },
+  "FJ1281_RIGHT_UPPER_SECONDARY_CANINE_TOOTH": {
+    "atlasId": "FJ1281",
+    "label": "Right upper secondary canine tooth",
+    "kind": "tooth",
+    "attachment": "head",
+    "originalTriangles": 3716
+  }
+}

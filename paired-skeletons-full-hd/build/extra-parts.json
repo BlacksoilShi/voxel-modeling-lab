@@ -1,0 +1,754 @@
+{
+  "FJ3318_PROXIMAL_PHALANX_OF_LEFT_THUMB": {
+    "atlasId": "FJ3318",
+    "label": "Proximal phalanx of left thumb",
+    "kind": "bone",
+    "attachment": "L_thumb_proximal",
+    "originalTriangles": 3700,
+    "referenceFit": true
+  },
+  "FJ3188_DISTAL_PHALANX_OF_LEFT_THUMB": {
+    "atlasId": "FJ3188",
+    "label": "Distal phalanx of left thumb",
+    "kind": "bone",
+    "attachment": "L_thumb_distal",
+    "originalTriangles": 2222,
+    "referenceFit": true
+  },
+  "FJ3313_PROXIMAL_PHALANX_OF_LEFT_INDEX_FINGER": {
+    "atlasId": "FJ3313",
+    "label": "Proximal phalanx of left index finger",
+    "kind": "bone",
+    "attachment": "L_index_finger_proximal",
+    "originalTriangles": 4834,
+    "referenceFit": true
+  },
+  "FJ3296_MIDDLE_PHALANX_OF_LEFT_INDEX_FINGER": {
+    "atlasId": "FJ3296",
+    "label": "Middle phalanx of left index finger",
+    "kind": "bone",
+    "attachment": "L_index_finger_middle",
+    "originalTriangles": 2464,
+    "referenceFit": true
+  },
+  "FJ3183_DISTAL_PHALANX_OF_LEFT_INDEX_FINGER": {
+    "atlasId": "FJ3183",
+    "label": "Distal phalanx of left index finger",
+    "kind": "bone",
+    "attachment": "L_index_finger_distal",
+    "originalTriangles": 1584,
+    "referenceFit": true
+  },
+  "FJ3316_PROXIMAL_PHALANX_OF_LEFT_MIDDLE_FINGER": {
+    "atlasId": "FJ3316",
+    "label": "Proximal phalanx of left middle finger",
+    "kind": "bone",
+    "attachment": "L_middle_finger_proximal",
+    "originalTriangles": 5396,
+    "referenceFit": true
+  },
+  "FJ3299_MIDDLE_PHALANX_OF_LEFT_MIDDLE_FINGER": {
+    "atlasId": "FJ3299",
+    "label": "Middle phalanx of left middle finger",
+    "kind": "bone",
+    "attachment": "L_middle_finger_middle",
+    "originalTriangles": 2974,
+    "referenceFit": true
+  },
+  "FJ3186_DISTAL_PHALANX_OF_LEFT_MIDDLE_FINGER": {
+    "atlasId": "FJ3186",
+    "label": "Distal phalanx of left middle finger",
+    "kind": "bone",
+    "attachment": "L_middle_finger_distal",
+    "originalTriangles": 1526,
+    "referenceFit": true
+  },
+  "FJ3317_PROXIMAL_PHALANX_OF_LEFT_RING_FINGER": {
+    "atlasId": "FJ3317",
+    "label": "Proximal phalanx of left ring finger",
+    "kind": "bone",
+    "attachment": "L_ring_finger_proximal",
+    "originalTriangles": 4444,
+    "referenceFit": true
+  },
+  "FJ3291_MIDDLE_PHALANX_OF_LEFT_RING_FINGER": {
+    "atlasId": "FJ3291",
+    "label": "Middle phalanx of left ring finger",
+    "kind": "bone",
+    "attachment": "L_ring_finger_middle",
+    "originalTriangles": 2698,
+    "referenceFit": true
+  },
+  "FJ3187_DISTAL_PHALANX_OF_LEFT_RING_FINGER": {
+    "atlasId": "FJ3187",
+    "label": "Distal phalanx of left ring finger",
+    "kind": "bone",
+    "attachment": "L_ring_finger_distal",
+    "originalTriangles": 1144,
+    "referenceFit": true
+  },
+  "FJ3314_PROXIMAL_PHALANX_OF_LEFT_LITTLE_FINGER": {
+    "atlasId": "FJ3314",
+    "label": "Proximal phalanx of left little finger",
+    "kind": "bone",
+    "attachment": "L_little_finger_proximal",
+    "originalTriangles": 3424,
+    "referenceFit": true
+  },
+  "FJ3297_MIDDLE_PHALANX_OF_LEFT_LITTLE_FINGER": {
+    "atlasId": "FJ3297",
+    "label": "Middle phalanx of left little finger",
+    "kind": "bone",
+    "attachment": "L_little_finger_middle",
+    "originalTriangles": 1976,
+    "referenceFit": true
+  },
+  "FJ3184_DISTAL_PHALANX_OF_LEFT_LITTLE_FINGER": {
+    "atlasId": "FJ3184",
+    "label": "Distal phalanx of left little finger",
+    "kind": "bone",
+    "attachment": "L_little_finger_distal",
+    "originalTriangles": 1090,
+    "referenceFit": true
+  },
+  "FJ3329_PROXIMAL_PHALANX_OF_LEFT_BIG_TOE": {
+    "atlasId": "FJ3329",
+    "label": "Proximal phalanx of left big toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 2936,
+    "referenceFit": true
+  },
+  "FJ3182_DISTAL_PHALANX_OF_LEFT_BIG_TOE": {
+    "atlasId": "FJ3182",
+    "label": "Distal phalanx of left big toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 1696,
+    "referenceFit": true
+  },
+  "FJ3328_PROXIMAL_PHALANX_OF_LEFT_SECOND_TOE": {
+    "atlasId": "FJ3328",
+    "label": "Proximal phalanx of left second toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 1492,
+    "referenceFit": true
+  },
+  "FJ3293_MIDDLE_PHALANX_OF_LEFT_SECOND_TOE": {
+    "atlasId": "FJ3293",
+    "label": "Middle phalanx of left second toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 798,
+    "referenceFit": true
+  },
+  "FJ3179_DISTAL_PHALANX_OF_LEFT_SECOND_TOE": {
+    "atlasId": "FJ3179",
+    "label": "Distal phalanx of left second toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 614,
+    "referenceFit": true
+  },
+  "FJ3311_PROXIMAL_PHALANX_OF_LEFT_THIRD_TOE": {
+    "atlasId": "FJ3311",
+    "label": "Proximal phalanx of left third toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 1408,
+    "referenceFit": true
+  },
+  "FJ3294_MIDDLE_PHALANX_OF_LEFT_THIRD_TOE": {
+    "atlasId": "FJ3294",
+    "label": "Middle phalanx of left third toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 734,
+    "referenceFit": true
+  },
+  "FJ3180_DISTAL_PHALANX_OF_LEFT_THIRD_TOE": {
+    "atlasId": "FJ3180",
+    "label": "Distal phalanx of left third toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 450,
+    "referenceFit": true
+  },
+  "FJ3312_PROXIMAL_PHALANX_OF_LEFT_FOURTH_TOE": {
+    "atlasId": "FJ3312",
+    "label": "Proximal phalanx of left fourth toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 1350,
+    "referenceFit": true
+  },
+  "FJ3295_MIDDLE_PHALANX_OF_LEFT_FOURTH_TOE": {
+    "atlasId": "FJ3295",
+    "label": "Middle phalanx of left fourth toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 658,
+    "referenceFit": true
+  },
+  "FJ3181_DISTAL_PHALANX_OF_LEFT_FOURTH_TOE": {
+    "atlasId": "FJ3181",
+    "label": "Distal phalanx of left fourth toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 458,
+    "referenceFit": true
+  },
+  "FJ3315_PROXIMAL_PHALANX_OF_LEFT_LITTLE_TOE": {
+    "atlasId": "FJ3315",
+    "label": "Proximal phalanx of left little toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 1428,
+    "referenceFit": true
+  },
+  "FJ3298_MIDDLE_PHALANX_OF_LEFT_LITTLE_TOE": {
+    "atlasId": "FJ3298",
+    "label": "Middle phalanx of left little toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 364,
+    "referenceFit": true
+  },
+  "FJ3185_DISTAL_PHALANX_OF_LEFT_LITTLE_TOE": {
+    "atlasId": "FJ3185",
+    "label": "Distal phalanx of left little toe",
+    "kind": "bone",
+    "attachment": "L_toes",
+    "originalTriangles": 364,
+    "referenceFit": true
+  },
+  "FJ3327_PROXIMAL_PHALANX_OF_RIGHT_THUMB": {
+    "atlasId": "FJ3327",
+    "label": "Proximal phalanx of right thumb",
+    "kind": "bone",
+    "attachment": "R_thumb_proximal",
+    "originalTriangles": 3768,
+    "referenceFit": true
+  },
+  "FJ3198_DISTAL_PHALANX_OF_RIGHT_THUMB": {
+    "atlasId": "FJ3198",
+    "label": "Distal phalanx of right thumb",
+    "kind": "bone",
+    "attachment": "R_thumb_distal",
+    "originalTriangles": 2286,
+    "referenceFit": true
+  },
+  "FJ3322_PROXIMAL_PHALANX_OF_RIGHT_INDEX_FINGER": {
+    "atlasId": "FJ3322",
+    "label": "Proximal phalanx of right index finger",
+    "kind": "bone",
+    "attachment": "R_index_finger_proximal",
+    "originalTriangles": 4688,
+    "referenceFit": true
+  },
+  "FJ3303_MIDDLE_PHALANX_OF_RIGHT_INDEX_FINGER": {
+    "atlasId": "FJ3303",
+    "label": "Middle phalanx of right index finger",
+    "kind": "bone",
+    "attachment": "R_index_finger_middle",
+    "originalTriangles": 2448,
+    "referenceFit": true
+  },
+  "FJ3193_DISTAL_PHALANX_OF_RIGHT_INDEX_FINGER": {
+    "atlasId": "FJ3193",
+    "label": "Distal phalanx of right index finger",
+    "kind": "bone",
+    "attachment": "R_index_finger_distal",
+    "originalTriangles": 1520,
+    "referenceFit": true
+  },
+  "FJ3325_PROXIMAL_PHALANX_OF_RIGHT_MIDDLE_FINGER": {
+    "atlasId": "FJ3325",
+    "label": "Proximal phalanx of right middle finger",
+    "kind": "bone",
+    "attachment": "R_middle_finger_proximal",
+    "originalTriangles": 5212,
+    "referenceFit": true
+  },
+  "FJ3306_MIDDLE_PHALANX_OF_RIGHT_MIDDLE_FINGER": {
+    "atlasId": "FJ3306",
+    "label": "Middle phalanx of right middle finger",
+    "kind": "bone",
+    "attachment": "R_middle_finger_middle",
+    "originalTriangles": 2996,
+    "referenceFit": true
+  },
+  "FJ3196_DISTAL_PHALANX_OF_RIGHT_MIDDLE_FINGER": {
+    "atlasId": "FJ3196",
+    "label": "Distal phalanx of right middle finger",
+    "kind": "bone",
+    "attachment": "R_middle_finger_distal",
+    "originalTriangles": 1484,
+    "referenceFit": true
+  },
+  "FJ3326_PROXIMAL_PHALANX_OF_RIGHT_RING_FINGER": {
+    "atlasId": "FJ3326",
+    "label": "Proximal phalanx of right ring finger",
+    "kind": "bone",
+    "attachment": "R_ring_finger_proximal",
+    "originalTriangles": 4318,
+    "referenceFit": true
+  },
+  "FJ3292_MIDDLE_PHALANX_OF_RIGHT_RING_FINGER": {
+    "atlasId": "FJ3292",
+    "label": "Middle phalanx of right ring finger",
+    "kind": "bone",
+    "attachment": "R_ring_finger_middle",
+    "originalTriangles": 2682,
+    "referenceFit": true
+  },
+  "FJ3197_DISTAL_PHALANX_OF_RIGHT_RING_FINGER": {
+    "atlasId": "FJ3197",
+    "label": "Distal phalanx of right ring finger",
+    "kind": "bone",
+    "attachment": "R_ring_finger_distal",
+    "originalTriangles": 1126,
+    "referenceFit": true
+  },
+  "FJ3323_PROXIMAL_PHALANX_OF_RIGHT_LITTLE_FINGER": {
+    "atlasId": "FJ3323",
+    "label": "Proximal phalanx of right little finger",
+    "kind": "bone",
+    "attachment": "R_little_finger_proximal",
+    "originalTriangles": 3544,
+    "referenceFit": true
+  },
+  "FJ3304_MIDDLE_PHALANX_OF_RIGHT_LITTLE_FINGER": {
+    "atlasId": "FJ3304",
+    "label": "Middle phalanx of right little finger",
+    "kind": "bone",
+    "attachment": "R_little_finger_middle",
+    "originalTriangles": 2034,
+    "referenceFit": true
+  },
+  "FJ3194_DISTAL_PHALANX_OF_RIGHT_LITTLE_FINGER": {
+    "atlasId": "FJ3194",
+    "label": "Distal phalanx of right little finger",
+    "kind": "bone",
+    "attachment": "R_little_finger_distal",
+    "originalTriangles": 1130,
+    "referenceFit": true
+  },
+  "FJ3310_PROXIMAL_PHALANX_OF_RIGHT_BIG_TOE": {
+    "atlasId": "FJ3310",
+    "label": "Proximal phalanx of right big toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 2950,
+    "referenceFit": true
+  },
+  "FJ3192_DISTAL_PHALANX_OF_RIGHT_BIG_TOE": {
+    "atlasId": "FJ3192",
+    "label": "Distal phalanx of right big toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 1718,
+    "referenceFit": true
+  },
+  "FJ3319_PROXIMAL_PHALANX_OF_RIGHT_SECOND_TOE": {
+    "atlasId": "FJ3319",
+    "label": "Proximal phalanx of right second toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 1544,
+    "referenceFit": true
+  },
+  "FJ3300_MIDDLE_PHALANX_OF_RIGHT_SECOND_TOE": {
+    "atlasId": "FJ3300",
+    "label": "Middle phalanx of right second toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 806,
+    "referenceFit": true
+  },
+  "FJ3189_DISTAL_PHALANX_OF_RIGHT_SECOND_TOE": {
+    "atlasId": "FJ3189",
+    "label": "Distal phalanx of right second toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 592,
+    "referenceFit": true
+  },
+  "FJ3320_PROXIMAL_PHALANX_OF_RIGHT_THIRD_TOE": {
+    "atlasId": "FJ3320",
+    "label": "Proximal phalanx of right third toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 1426,
+    "referenceFit": true
+  },
+  "FJ3301_MIDDLE_PHALANX_OF_RIGHT_THIRD_TOE": {
+    "atlasId": "FJ3301",
+    "label": "Middle phalanx of right third toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 742,
+    "referenceFit": true
+  },
+  "FJ3190_DISTAL_PHALANX_OF_RIGHT_THIRD_TOE": {
+    "atlasId": "FJ3190",
+    "label": "Distal phalanx of right third toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 466,
+    "referenceFit": true
+  },
+  "FJ3321_PROXIMAL_PHALANX_OF_RIGHT_FOURTH_TOE": {
+    "atlasId": "FJ3321",
+    "label": "Proximal phalanx of right fourth toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 1342,
+    "referenceFit": true
+  },
+  "FJ3302_MIDDLE_PHALANX_OF_RIGHT_FOURTH_TOE": {
+    "atlasId": "FJ3302",
+    "label": "Middle phalanx of right fourth toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 712,
+    "referenceFit": true
+  },
+  "FJ3191_DISTAL_PHALANX_OF_RIGHT_FOURTH_TOE": {
+    "atlasId": "FJ3191",
+    "label": "Distal phalanx of right fourth toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 474,
+    "referenceFit": true
+  },
+  "FJ3324_PROXIMAL_PHALANX_OF_RIGHT_LITTLE_TOE": {
+    "atlasId": "FJ3324",
+    "label": "Proximal phalanx of right little toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 1406,
+    "referenceFit": true
+  },
+  "FJ3305_MIDDLE_PHALANX_OF_RIGHT_LITTLE_TOE": {
+    "atlasId": "FJ3305",
+    "label": "Middle phalanx of right little toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 358,
+    "referenceFit": true
+  },
+  "FJ3195_DISTAL_PHALANX_OF_RIGHT_LITTLE_TOE": {
+    "atlasId": "FJ3195",
+    "label": "Distal phalanx of right little toe",
+    "kind": "bone",
+    "attachment": "R_toes",
+    "originalTriangles": 350,
+    "referenceFit": true
+  },
+  "FJ3239_LEFT_FIRST_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3239",
+    "label": "Left first costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T1",
+    "originalTriangles": 3544,
+    "referenceFit": true
+  },
+  "FJ3242_LEFT_SECOND_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3242",
+    "label": "Left second costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T2",
+    "originalTriangles": 3208,
+    "referenceFit": true
+  },
+  "FJ3245_LEFT_THIRD_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3245",
+    "label": "Left third costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T3",
+    "originalTriangles": 3050,
+    "referenceFit": true
+  },
+  "FJ3248_LEFT_FOURTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3248",
+    "label": "Left fourth costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T4",
+    "originalTriangles": 3656,
+    "referenceFit": true
+  },
+  "FJ3251_LEFT_FIFTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3251",
+    "label": "Left fifth costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T5",
+    "originalTriangles": 5896,
+    "referenceFit": true
+  },
+  "FJ3254_LEFT_SIXTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3254",
+    "label": "Left sixth costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T6",
+    "originalTriangles": 8308,
+    "referenceFit": true
+  },
+  "FJ3255_LEFT_SEVENTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3255",
+    "label": "Left seventh costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T7",
+    "originalTriangles": 12748,
+    "referenceFit": true
+  },
+  "FJ3333_RIGHT_FIRST_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3333",
+    "label": "Right first costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T1",
+    "originalTriangles": 3482,
+    "referenceFit": true
+  },
+  "FJ3335_RIGHT_SECOND_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3335",
+    "label": "Right second costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T2",
+    "originalTriangles": 3184,
+    "referenceFit": true
+  },
+  "FJ3337_RIGHT_THIRD_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3337",
+    "label": "Right third costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T3",
+    "originalTriangles": 3020,
+    "referenceFit": true
+  },
+  "FJ3339_RIGHT_FOURTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3339",
+    "label": "Right fourth costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T4",
+    "originalTriangles": 3600,
+    "referenceFit": true
+  },
+  "FJ3341_RIGHT_FIFTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3341",
+    "label": "Right fifth costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T5",
+    "originalTriangles": 5558,
+    "referenceFit": true
+  },
+  "FJ3343_RIGHT_SIXTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3343",
+    "label": "Right sixth costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T6",
+    "originalTriangles": 7278,
+    "referenceFit": true
+  },
+  "FJ3345_RIGHT_SEVENTH_COSTAL_CARTILAGE": {
+    "atlasId": "FJ3345",
+    "label": "Right seventh costal cartilage",
+    "kind": "cartilage",
+    "attachment": "T7",
+    "originalTriangles": 11556,
+    "referenceFit": true
+  },
+  "FJ3202_INTERVERTEBRAL_DISK_OF_AXIS": {
+    "atlasId": "FJ3202",
+    "label": "Intervertebral disk of axis",
+    "kind": "cartilage",
+    "attachment": "C2",
+    "originalTriangles": 2750,
+    "referenceFit": true
+  },
+  "FJ3213_INTERVERTEBRAL_DISK_OF_THIRD_CERVICAL_VERTEBRA": {
+    "atlasId": "FJ3213",
+    "label": "Intervertebral disk of third cervical vertebra",
+    "kind": "cartilage",
+    "attachment": "C3",
+    "originalTriangles": 1992,
+    "referenceFit": true
+  },
+  "FJ3218_INTERVERTEBRAL_DISK_OF_FOURTH_CERVICAL_VERTEBRA": {
+    "atlasId": "FJ3218",
+    "label": "Intervertebral disk of fourth cervical vertebra",
+    "kind": "cartilage",
+    "attachment": "C4",
+    "originalTriangles": 2426,
+    "referenceFit": true
+  },
+  "FJ3219_INTERVERTEBRAL_DISK_OF_FIFTH_CERVICAL_VERTEBRA": {
+    "atlasId": "FJ3219",
+    "label": "Intervertebral disk of fifth cervical vertebra",
+    "kind": "cartilage",
+    "attachment": "C5",
+    "originalTriangles": 2616,
+    "referenceFit": true
+  },
+  "FJ3220_INTERVERTEBRAL_DISK_OF_SIXTH_CERVICAL_VERTEBRA": {
+    "atlasId": "FJ3220",
+    "label": "Intervertebral disk of sixth cervical vertebra",
+    "kind": "cartilage",
+    "attachment": "C6",
+    "originalTriangles": 2344,
+    "referenceFit": true
+  },
+  "FJ3221_INTERVERTEBRAL_DISK_OF_SEVENTH_CERVICAL_VERTEBRA": {
+    "atlasId": "FJ3221",
+    "label": "Intervertebral disk of seventh cervical vertebra",
+    "kind": "cartilage",
+    "attachment": "C7",
+    "originalTriangles": 3084,
+    "referenceFit": true
+  },
+  "FJ3222_INTERVERTEBRAL_DISK_OF_FIRST_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3222",
+    "label": "Intervertebral disk of first thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T1",
+    "originalTriangles": 3464,
+    "referenceFit": true
+  },
+  "FJ3223_INTERVERTEBRAL_DISK_OF_SECOND_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3223",
+    "label": "Intervertebral disk of second thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T2",
+    "originalTriangles": 3706,
+    "referenceFit": true
+  },
+  "FJ3224_INTERVERTEBRAL_DISK_OF_THIRD_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3224",
+    "label": "Intervertebral disk of third thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T3",
+    "originalTriangles": 3878,
+    "referenceFit": true
+  },
+  "FJ3203_INTERVERTEBRAL_DISK_OF_FOURTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3203",
+    "label": "Intervertebral disk of fourth thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T4",
+    "originalTriangles": 4064,
+    "referenceFit": true
+  },
+  "FJ3204_INTERVERTEBRAL_DISK_OF_FIFTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3204",
+    "label": "Intervertebral disk of fifth thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T5",
+    "originalTriangles": 4514,
+    "referenceFit": true
+  },
+  "FJ3205_INTERVERTEBRAL_DISK_OF_SIXTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3205",
+    "label": "Intervertebral disk of sixth thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T6",
+    "originalTriangles": 6242,
+    "referenceFit": true
+  },
+  "FJ3206_INTERVERTEBRAL_DISK_OF_SEVENTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3206",
+    "label": "Intervertebral disk of seventh thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T7",
+    "originalTriangles": 6342,
+    "referenceFit": true
+  },
+  "FJ3207_INTERVERTEBRAL_DISK_OF_EIGHTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3207",
+    "label": "Intervertebral disk of eighth thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T8",
+    "originalTriangles": 6784,
+    "referenceFit": true
+  },
+  "FJ3208_INTERVERTEBRAL_DISK_OF_NINTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3208",
+    "label": "Intervertebral disk of ninth thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T9",
+    "originalTriangles": 6568,
+    "referenceFit": true
+  },
+  "FJ3209_INTERVERTEBRAL_DISK_OF_TENTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3209",
+    "label": "Intervertebral disk of tenth thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T10",
+    "originalTriangles": 7064,
+    "referenceFit": true
+  },
+  "FJ3210_INTERVERTEBRAL_DISK_OF_ELEVENTH_THORACIC_VERTEBRA": {
+    "atlasId": "FJ3210",
+    "label": "Intervertebral disk of eleventh thoracic vertebra",
+    "kind": "cartilage",
+    "attachment": "T11",
+    "originalTriangles": 7364,
+    "referenceFit": true
+  },
+  "FJ3212_INTERVERTEBRAL_DISK_OF_FIRST_LUMBAR_VERTEBRA": {
+    "atlasId": "FJ3212",
+    "label": "Intervertebral disk of first lumbar vertebra",
+    "kind": "cartilage",
+    "attachment": "L1",
+    "originalTriangles": 7592,
+    "referenceFit": true
+  },
+  "FJ3214_INTERVERTEBRAL_DISK_OF_SECOND_LUMBAR_VERTEBRA": {
+    "atlasId": "FJ3214",
+    "label": "Intervertebral disk of second lumbar vertebra",
+    "kind": "cartilage",
+    "attachment": "L2",
+    "originalTriangles": 7752,
+    "referenceFit": true
+  },
+  "FJ3215_INTERVERTEBRAL_DISK_OF_THIRD_LUMBAR_VERTEBRA": {
+    "atlasId": "FJ3215",
+    "label": "Intervertebral disk of third lumbar vertebra",
+    "kind": "cartilage",
+    "attachment": "L3",
+    "originalTriangles": 7522,
+    "referenceFit": true
+  },
+  "FJ3216_INTERVERTEBRAL_DISK_OF_FOURTH_LUMBAR_VERTEBRA": {
+    "atlasId": "FJ3216",
+    "label": "Intervertebral disk of fourth lumbar vertebra",
+    "kind": "cartilage",
+    "attachment": "L4",
+    "originalTriangles": 8864,
+    "referenceFit": true
+  },
+  "FJ3217_INTERVERTEBRAL_DISK_OF_FIFTH_LUMBAR_VERTEBRA": {
+    "atlasId": "FJ3217",
+    "label": "Intervertebral disk of fifth lumbar vertebra",
+    "kind": "cartilage",
+    "attachment": "L5",
+    "originalTriangles": 8882,
+    "referenceFit": true
+  },
+  "FITTED_DISK_T12": {
+    "atlasId": "FJ3210",
+    "label": "Fitted intervertebral disc T12",
+    "kind": "cartilage",
+    "attachment": "T11",
+    "originalTriangles": 7364,
+    "referenceFit": true
+  },
+  "FITTED_DISK_L6": {
+    "atlasId": "FJ3217",
+    "label": "Fitted intervertebral disc L6",
+    "kind": "cartilage",
+    "attachment": "L5",
+    "originalTriangles": 8882,
+    "referenceFit": true
+  }
+}

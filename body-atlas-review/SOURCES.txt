@@ -1,0 +1,11 @@
+标本外表面体素化试样 / Voxelized anatomical reference specimens
+单位 mm。三个参考标本独立等比配准到角色左侧，部分镜像。0.25 mm 各向同性实心包络，内部无骨小梁标注。
+NPZ: r 每行整数为 x 起点、x 连续长度、y、z。格心为 (索引+0.5)*0.25 mm，LPS 空间。p 是平滑显示面顶点(mm)，t 为从零开始的三角形索引，n 为顶点法线×127。 
+scapula  5,486,920 voxels
+femur  37,045,706 voxels
+scaphoid  218,725 voxels
+scapula.npz and femur.npz: Based on scans distributed by the Institute of Anatomy, Faculty of Medicine, Comenius University Bratislava. Authors: Vitovič, Laurovičová, Tvrdoň, Hlinicová (femur also Tamane). Scaled, registered, voxelized and meshed. CC BY-NC 4.0, non-commercial use. https://creativecommons.org/licenses/by-nc/4.0/
+https://printanatomy.eu/model/scapula
+https://printanatomy.eu/model/femur
+scaphoid.npz: Based on Quintiens, Coudyzer, Bevers, Vereecke and van Lenthe, specimen 3. Segmented and downsampled from micro-CT, aligned and voxelized. Adaptation under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+https://doi.org/10.48804/DWF4RG
