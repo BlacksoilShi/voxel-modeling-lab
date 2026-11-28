@@ -1,0 +1,167 @@
+import * as T from 'three';
+
+// Follow the long axis and moving cross-section centre of each muscle belly.
+// This is an illustrative fibre field anchored in rest space.
+function muscleCoordinates(geometry) {
+  if (geometry.hasAttribute('fiberCoord')) return;
+  const xyz=geometry.attributes.position, n=xyz.count, mean=new T.Vector3(), point=new T.Vector3();
+  for(let i=0;i<n;i++) mean.add(point.fromBufferAttribute(xyz,i));
+  mean.divideScalar(n);
+  const covariance=new T.Matrix3().set(0,0,0,0,0,0,0,0,0),e=covariance.elements;
+  for(let i=0;i<n;i++){
+    const {x,y,z}=point.fromBufferAttribute(xyz,i).sub(mean);
+    e[0]+=x*x;e[1]+=x*y;e[2]+=x*z;e[4]+=y*y;e[5]+=y*z;e[8]+=z*z;
+  }
+  e[3]=e[1];e[6]=e[2];e[7]=e[5];
+  const axis=new T.Vector3(.31,.52,.79);
+  for(let i=0;i<10;i++)axis.applyMatrix3(covariance).normalize();
+  const u=new T.Vector3(1,0,0);if(Math.abs(axis.x)>.9)u.set(0,1,0);
+  u.cross(axis).normalize();const v=new T.Vector3().crossVectors(axis,u);
+  const values=new Float32Array(n*3);let lo=Infinity,hi=-Infinity;
+  for(let i=0;i<n;i++){
+    point.fromBufferAttribute(xyz,i).sub(mean);
+    const t=point.dot(axis);lo=Math.min(t,lo);hi=Math.max(t,hi);
+    values.set([point.dot(u),point.dot(v),t],3*i);
+  }
+  const bins=Array.from({length:14},()=>[0,0,0]);
+  const at=t=>Math.max(0,Math.min(13,13*(t-lo)/Math.max(.001,hi-lo)));
+  for(let i=0;i<n;i++){
+    const bin=bins[Math.round(at(values[i*3+2]))];
+    bin[0]+=values[i*3];bin[1]+=values[i*3+1];bin[2]++;
+  }
+  const centers=bins.map((_,i)=>{
+    let x=0,y=0,weight=0;bins.forEach(([sx,sy,k],j)=>{
+      const w=Math.exp(-.6*(i-j)**2);x+=w*sx;y+=w*sy;weight+=w*k;
+    });return [x/weight,y/weight];
+  });
+  for(let i=0;i<n;i++){
+    const t=at(values[3*i+2]),j=Math.floor(t),k=Math.min(13,j+1);
+    for(let c=0;c<2;c++)values[3*i+c]-=T.MathUtils.lerp(centers[j][c],centers[k][c],t-j);
+  }
+  geometry.setAttribute('fiberCoord',new T.BufferAttribute(values,3));
+}
+
+const shared=new Map();
+let lipMask,lipRequest;
+export function loadLipMask(){
+  return lipRequest??=new T.TextureLoader().loadAsync('../data/outer-lip-mask.png').then(texture=>{
+    texture.flipY=false;lipMask=texture;return texture;
+  }).catch(e=>{lipRequest=null;throw e;});
+}
+const noise=`
+float hash2(vec2 p){
+  vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33);
+  return fract((q.x+q.y)*q.z);
+}
+float grain(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash2(i),hash2(i+vec2(1,0)),f.x),
+             mix(hash2(i+vec2(0,1)),hash2(i+1.),f.x),f.y);
+}
+float filteredWave(float phase){
+  return cos(phase)*(1.-smoothstep(1.,3.1,fwidth(phase)));
+}
+float pores(vec2 p){
+  vec2 cell=floor(p),uv=fract(p)-.5;
+  uv-=(vec2(hash2(cell),hash2(cell+29.7))-.5)*.47;
+  float d=dot(uv,uv);
+  return exp(-d*48.)*(1.-smoothstep(.22,.85,length(fwidth(p))));
+}
+`;
+const skin=`
+vec3 weights=pow(abs(normalize(tissueN)),vec3(4.));weights/=max(.0001,dot(weights,vec3(1)));
+vec3 mm=tissueP;
+vec2 drift=vec2(grain(mm.xy*.53),grain(mm.yz*.61));
+float pore=dot(weights,vec3(pores(mm.yz*3.4+drift),pores(mm.xz*3.4+drift),pores(mm.xy*3.4+drift)));
+float tone=grain(mm.xy*.26+mm.z*.11)-.5;
+float skinline=filteredWave(mm.x*14.+mm.y*12.+mm.z*7.+drift.x*5.);
+detailHeight=-.022*pore+.002*skinline;
+diffuseColor.rgb*=vec3(1.+.035*tone,1.+.078*tone,1.+.084*tone)*(1.-.095*pore);
+`;
+const muscle=`
+float angle=atan(tissueF.y,tissueF.x);
+float len=tissueF.z,r=length(tissueF.xy);
+float sweep=angle+.085*sin(len*.026+angle*2.)+.032*sin(len*.084-angle);
+float bundle=filteredWave(24.*sweep+1.8*sin(7.*sweep));
+float fine=filteredWave(105.*sweep+2.2*sin(24.*sweep)+.6*sin(len*.19));
+float variation=grain(vec2(tissueF.x*.14+tissueF.y*.09,len*.026))-.5;
+float ridges=.5+.5*bundle;
+diffuseColor.rgb*=.90+.19*ridges+.073*fine+.14*variation;
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.58,.32,.25),.17*pow(ridges,6.));
+detailHeight=min(r*.009,.13)*bundle+min(r*.003,.026)*fine;
+`;
+function finish(shader,kind){
+  const fiber=kind==='muscle';
+  shader.vertexShader=(fiber?'attribute vec3 fiberCoord;varying vec3 tissueF;':'')+'varying vec3 tissueP,tissueN;\n'+shader.vertexShader;
+  shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\ntissueP=position;tissueN=normal;'+(fiber?'tissueF=fiberCoord;':''));
+  if(kind==='outerSkin')shader.uniforms.lipMask={value:lipMask};
+  shader.fragmentShader=(kind==='outerSkin'?'uniform sampler2D lipMask;':'')+(fiber?'varying vec3 tissueF;':'')+'varying vec3 tissueP,tissueN;\n'+noise+shader.fragmentShader;
+  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat detailHeight=0.;'+(fiber?muscle:skin)+(kind==='outerSkin'?`
+    vec2 uvLip=(tissueP.xz-vec2(-27.,1448.))/vec2(53.,18.);
+    float lip=(1.-smoothstep(-173.,-166.,tissueP.y))*texture2D(lipMask,uvLip).r;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.86,.56,.60),lip);
+    detailHeight+=.004*lip*filteredWave(tissueP.x*12.+tissueP.z*.7);
+  `:''));
+  shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    vec3 ax=dFdx(-vViewPosition),ay=dFdy(-vViewPosition);
+    vec3 sx=cross(ay,normal),sy=cross(normal,ax);float det=dot(ax,sx);
+    normal=normalize(normal-sign(det)*(dFdx(detailHeight)*sx+dFdy(detailHeight)*sy)/max(abs(det),1e-10));`);
+}
+export function surfaceMaterial(kind,tint,geometry){
+  if(kind==='muscle')muscleCoordinates(geometry);
+  const key=kind+tint;
+  if(!shared.has(key)){
+    const m=new T.MeshStandardMaterial({color:tint,side:T.DoubleSide,roughness:kind==='muscle'?.54:.76});
+    m.onBeforeCompile=s=>finish(s,kind);m.customProgramCacheKey=()=>kind;
+    shared.set(key,m);
+  }
+  return shared.get(key);
+}
+export function outerMaterial(p,geometry){
+  if(p.id==='FJ2814')return pickOnlyMaterial;
+  if(p.group==='skin')return surfaceMaterial('outerSkin','#d2a78a',geometry);
+  if(p.group!=='sensory')return null;
+  const name=p.name.toLowerCase();
+  if(/tarsal plate|anterior chamber/.test(name))return pickOnlyMaterial;
+  if(name.includes('cornea')){
+    if(!shared.has('cornea'))shared.set('cornea',new T.MeshPhongMaterial({color:0,specular:0xffffff,shininess:105,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.40}));
+    return shared.get('cornea');
+  }
+  let tint='#cf9d87',opacity=1,roughness=.64;
+  if(/cornea|anterior chamber|vitreous/.test(name)){tint='#e5edf2';opacity=name.includes('cornea')?.06:.014;roughness=.14;}
+  else if(name.includes('sclera'))tint='#e4dbcd';
+  else if(name.includes('iris')){tint='#543924';roughness=.42;}
+  else if(/lens|choroid|retina/.test(name))tint='#211e1b';
+  const key=tint+opacity;
+  if(!shared.has(key)){
+    const material=new T.MeshStandardMaterial({color:tint,roughness,transparent:opacity<1,opacity,depthWrite:opacity===1});
+    if(name.includes('iris')){
+      material.onBeforeCompile=shader=>{
+        shader.vertexShader='varying vec3 eyePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\neyePos=position;');
+        shader.fragmentShader='varying vec3 eyePos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+          vec2 iris=vec2(abs(eyePos.x+.6)-30.35,eyePos.z-1517.75);
+          float r=length(iris),a=atan(iris.y,iris.x);
+          float ray=.12*cos(49.*a+1.5*sin(11.*a)+1.2*r)+.08*sin(101.*a-.8*r);
+          diffuseColor.rgb*=1.15+ray-.58*smoothstep(5.1,6.35,r);
+        `);
+      };material.customProgramCacheKey=()=>'outer-iris';
+    }
+    shared.set(key,material);
+  }
+  return shared.get(key);
+}
+
+export async function loadOuterSurface(id){
+  const r=await fetch('../data/outer-'+id+'.gz');
+  if(!r.ok)throw Error('外皮特写加载失败 '+r.status);
+  const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const [n,f]=new Uint32Array(bytes,0,2),origin=new Float32Array(bytes,8,3),q=new Uint16Array(bytes,20,3*n),pos=new Float32Array(n*3);
+  for(let i=0;i<pos.length;i++)pos[i]=q[i]/32+origin[i%3];
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
+  g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bytes,20+6*n,3*n),3,true));
+  const indices=bytes.slice(20+9*n);
+  g.setIndex(new T.BufferAttribute(n<65536?new Uint16Array(indices,0,f*3):new Uint32Array(indices,0,f*3),1));
+  return g;
+}
+export const pickOnlyMaterial=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});

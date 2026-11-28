@@ -38,6 +38,16 @@ const output = require('node:path').resolve(__dirname, '../previews');
       await page.locator('#patch').click();
       await page.waitForFunction(()=>document.querySelector('#legend').textContent.includes('取样窗'));
     }
+    for(const [key,region] of [['body','chest'],['outer','brow'],['outer','hand'],['hairMicro','roots'],['hairMicro','shaft']]){
+      await page.locator('[data-key="'+key+'"]').click();await ready();
+      await page.locator('[data-region="'+region+'"]').click();await ready();
+      assert.equal(await page.locator('[data-region="'+region+'"]').getAttribute('aria-pressed'),'true');
+      await page.locator('#scale').waitFor({state:'visible'});
+      if(key!=='hairMicro'){
+        await page.locator('#quality').click();await ready();
+        await page.locator('#quality').click();await ready();
+      }
+    }
     assert.deepEqual(errors,[]);console.log('11 views, measured playback, 2 different posed voxel sections, local solid cells, and structure search verified.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

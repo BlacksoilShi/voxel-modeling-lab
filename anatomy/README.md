@@ -23,7 +23,7 @@ mesh 文件为 gzip 包，每个部件依次编码顶点位置、法线及三角
 
 ## 从源数据重建
 
-需 Python 3.10+、NumPy、SciPy、scikit-image、fast-simplification、C++17 编译器及 Node.js。查看器随附编译产物。JavaScript 源码使用 three 0.160.0 兼容接口及 esbuild。先在 anatomy 目录安装本地构建依赖，然后从仓库根目录运行。
+需 Python 3.10+、NumPy、SciPy、scikit-image、Pillow、fast-simplification、C++17 编译器及 Node.js。查看器随附编译产物。JavaScript 源码使用 three 0.160.0 兼容接口及 esbuild。先在 anatomy 目录安装本地构建依赖，然后从仓库根目录运行。
 
 ```sh
 npm install --prefix anatomy --no-save --package-lock=false three@0.160.0 esbuild
@@ -38,6 +38,8 @@ python3 anatomy/build/rig.py /tmp/anatomy-inputs/isa.zip
 python3 anatomy/build/posed.py /tmp/anatomy-work
 python3 anatomy/build/circulation.py
 python3 anatomy/build/hair.py /tmp/anatomy-inputs/isa.zip
+python3 anatomy/build/groom.py
+python3 anatomy/build/outer-surface.py
 python3 anatomy/build/relations.py
 python3 anatomy/build/thorax.py
 python3 anatomy/build/verify.py
@@ -95,3 +97,12 @@ python3 anatomy/build/audit-detail.py
 - [高清资源逐件校验](data/detail-audit.json)
 - [男女标本骨骼的来源与原始间距](../paired-skeletons-full-hd/README.md)
 - [实机近看对照](previews/hd-audit.jpg)
+
+
+### 肌骨、外皮与发丝近看
+
+「全身肌骨」可直接定位肩胸、前臂或膝周。肌肉表面按各部件的长轴和分段中心生成随肌腹转向的束纹，用于辨读走向。束纹和皮肤毛孔均为程序材质。关闭「高清细节」可在原相机位置查看图谱基准面。
+
+「外皮毛发」从面部进入，可切回全身或定位眉发际、手背。近景会按需载入 21,000 根头发与 2,400 根眉毛的显示几何。眉毛贴合外皮，头发沿图谱发团走向生成。皮肤特写保留原顶点，并在边中点作限幅曲面插值，量化前最大校正 0.30 mm。唇色取自嘴唇标签在面部的投影。单丝位置、毛孔、肤色和虹膜纹理为显示示意。图谱体素切片继续读取各自的解剖标签。
+
+「发丝微区」从 121 个图谱皮肤锚点生成独立发丝。每格 8 µm，直径按根部半径和末端渐细系数生成。表面由实心格横截面提取，原始占用在 hair-micro.gz 中。整束、发根、单根三个镜头共用同一份几何。单根视图隔离一个连续索引段，比例尺按相机目标平面的毫米尺寸显示。场景按设备像素比绘制，最高 3 倍和 1000 万像素。

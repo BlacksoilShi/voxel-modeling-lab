@@ -2,3 +2,5 @@
 .jointLinks{display:grid;gap:4px}.jointLinks a{padding:5px 8px;border-left:3px solid #587c6e;background:#e0e7de;text-decoration:none}
 
 #hdJump{max-width:100%;width:100%;font:inherit;color:inherit;padding:5px 2px;border:1px solid #aebeb5;border-radius:4px;background:#f8f9f5}#pump label{white-space:nowrap}
+
+#stage{height:clamp(440px,72vh,1050px)}#regions{gap:4px}#regions button{font-size:13px;padding:3px 10px}#scale{position:absolute;right:15px;bottom:14px;color:#f4f5ed;border:solid currentColor;border-width:0 1px 2px;text-align:center;font:12px/1.5 system-ui;white-space:nowrap;text-shadow:0 1px 3px #182629;pointer-events:none}#legend{max-width:calc(100% - 115px)}@media(max-width:750px){#stage{height:56vh;min-height:310px}}
