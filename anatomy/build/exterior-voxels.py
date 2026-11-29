@@ -18,10 +18,11 @@ PART={p['id']:(i,p) for i,p in enumerate(parts)}
 LABELS=[('FJ2810',1),('FJ2811',4),('FJ1317',3),('FJ1368',3),('FJ1331',3),('FJ1382',3),
         ('FJ1289',3),('FJ1340',3),('FJ2814',6),('FJ2813',2),('FJ2815',2),('FJ2812',5)]
 
-def baseline(z,origin,shape,scale):
+def baseline(z,origin,shape,scale,include_brows=True):
     h,w=shape
     result=np.zeros((h,w),'u1')
     for key,label in LABELS:
+        if label==5 and not include_brows:continue
         i,p=PART[key]
         if not p['bounds'][0][2]-.2<=z<=p['bounds'][1][2]+.2:continue
         s=p['scale'];ratio=s//scale
@@ -90,6 +91,21 @@ def make_lids(origin,scale,depth):
                     layers[iz].append((a,b,np.array([0.,-1.,0.]),r,r))
     return layers
 
+def make_brows(origin,scale,depth):
+    # Aggregate sub-voxel hairs to cell coverage along the actual portrait guides.
+    raw=gzip.decompress((DATA/'groom-FJ2812.gz').read_bytes())
+    count,steps,*lo=struct.unpack_from('<II3f',raw)
+    curves=np.frombuffer(raw,'<u2',count*steps*3,20).reshape(count,steps,3)/128+lo
+    slices=[[] for _ in range(depth)]
+    for curve in curves:
+        for j,(a,b) in enumerate(zip(curve[:-1],curve[1:])):
+            r=(.82-.36*j/(steps-1))/scale
+            low=int(np.floor((min(a[2],b[2])-r-origin[2])*scale))
+            high=int(np.ceil((max(a[2],b[2])+r-origin[2])*scale))
+            for iz in range(max(0,low),min(depth,high+1)):
+                slices[iz].append((a,b,np.array([0.,-1.,0.]),r,r))
+    return slices
+
 def make_locks(origin,scale,depth):
     slices=[[] for _ in range(depth)]
     count=0
@@ -135,10 +151,11 @@ class Pack:
         return dict(origin=origin.tolist(),size=shape,scale=s,occupied=self.cells,mixed=self.mixed)
 
 def build(zone):
-    if zone=='head':origin=np.array([-96,-216,1412]);shape=[768,1032,1024];s=4
+    if zone=='head':origin=np.array([-96,-216,1412]);shape=[768,1032,1048];s=4
     else:origin=np.array([-340,-252,-80]);shape=[1360,608,2984];s=2
     w,h,depth=shape;old=Pack();new=Pack();locks,count=make_locks(origin,s,depth) if zone=='head' else (None,0)
     lids=make_lids(origin,s,depth) if zone=='head' else None
+    brows=make_brows(origin,s,depth) if zone=='head' else None
     adds=drops=0;bands={}
     for start in range(0,depth,8):
         slabs=[];original=[]
@@ -147,7 +164,10 @@ def build(zone):
             a=baseline(z,origin,(h,w),s)
             if zone=='head':
                 ref=a.copy();original.append(ref)
+                if np.any(a==5):
+                    a=baseline(z,origin,(h,w),s,include_brows=False)
                 sculpt_face(a,z,origin,s);stamp(a,z,origin,s,lids[iz],1);stamp(a,z,origin,s,locks[iz])
+                stamp(a,z,origin,s,brows[iz],5)
                 added=int(np.count_nonzero((a>0)&(ref==0)));removed=int(np.count_nonzero((a==0)&(ref>0)))
                 adds+=added;drops+=removed
                 if added or removed:

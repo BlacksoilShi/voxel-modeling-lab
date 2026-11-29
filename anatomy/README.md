@@ -58,6 +58,12 @@ anatomy/node_modules/.bin/esbuild anatomy/viewer/app.js --bundle --minify --outf
 
 可选的界面回归检查使用 Playwright 和本机 Chrome。启动查看器后运行 `node anatomy/build/check-viewer.cjs`；该脚本会重新生成 previews 下的实机截图。
 
+### 角色头部造型参考
+
+这一版采用偏分后梳短发。鼻梁、鼻翼、眼睑折痕、眉形和主要发束同步烘入头部 0.25 mm 实体格。外皮近景另用细丝、眼睑湿缘和角膜反光表现格距以下的细节。可以在 [同机位实机对照](previews/portrait-reference-study.jpg) 中比较改动前后的正面、侧面和后脑。
+
+造型参考包括 [MetaHuman《Blue Dot》男性数字替身](https://www.metahuman.com/spotlights/behind-the-scenes-on-blue-dot-metahuman-animator-brings-stunning-fidelity-to-cinematics)、[Unity《The Heretic》Gawain 制作分解](https://unity.com/blog/technology/making-of-the-heretic-digital-human-character-gawain) 与 [Epic Digital Humans 的眼角和毛发近景](https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27)。头部形变与发型沿用当前图谱角色坐标。
+
 ### 附着区近看
 
 在全身查看器中选择「附着与联动近看」，可切换左肘和二尖瓣。左肘使用相互独立的屈伸与旋前参数，二尖瓣读取同一循环模型的左房、左室压力。三维视图驱动几何表面，小窗以 0.125 mm 间距对当前姿态作实体横切。两套近看模型与全身查看器共用图谱坐标。
@@ -111,7 +117,7 @@ python3 anatomy/build/audit-detail.py
 
 「全身肌骨」可直接定位肩胸、前臂或膝周。肌肉表面按各部件的长轴和分段中心生成随肌腹转向的束纹，用于辨读走向。束纹和皮肤毛孔均为程序材质。关闭「高清细节」可在原相机位置查看图谱基准面。
 
-「外皮毛发」提供面部、侧脸、后脑、鼻唇、眉发际与手背近看。高清外观将 Lee Perry-Smith 的头部扫描肤色和皮纹配准到当前图谱，重新塑造鼻唇深度与睑缘，按原眼裂布置 286 根睫毛。全身皮肤叠加取自额部的微纹。底层发团覆盖 3,957 束三维发束，近景沿发束实例化 94,968 根细丝，另含 21,000 根底层发丝、17,471 根散发与 2,800 根眉毛。皮肤和毛发的来源、归属及改作说明见 [来源页](sources.html)。高清着色用于静态外观，原始标签横切保留图谱数据。「全身体素原形」的无纹理头部读取细化后的 0.25 mm 占用格。
+「外皮毛发」提供面部、侧脸、后脑、鼻唇、眉发际与手背近看。高清外观将 Lee Perry-Smith 的头部扫描肤色和皮纹配准到当前图谱，重新塑造鼻唇深度与睑缘，按原眼裂布置 248 根睫毛。全身皮肤叠加取自额部的微纹。底层发团覆盖 3,999 束三维发束，近景沿发束实例化 95,976 根细丝，另含 21,000 根底层发丝、22,497 根散发与 2,360 根眉毛。皮肤和毛发的来源、归属及改作说明见 [来源页](sources.html)。高清着色用于静态外观，原始标签横切保留图谱数据。「全身体素原形」的无纹理头部读取细化后的 0.25 mm 占用格。
 
 「发丝微区」从 121 个图谱皮肤锚点生成独立发丝。每格 8 µm，直径按根部半径和末端渐细系数生成。表面由实心格横截面提取，原始占用在 hair-micro.gz 中。整束、发根、单根三个镜头共用同一份几何。单根视图隔离一个连续索引段，比例尺按相机目标平面的毫米尺寸显示。场景按设备像素比绘制，最高 3 倍和 1000 万像素。
 

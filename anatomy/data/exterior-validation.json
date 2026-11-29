@@ -1,26 +1,26 @@
 {
   "bodyCells": 25526069,
-  "headCells": 57713541,
-  "added": 14949091,
-  "removed": 718211,
-  "changedProfileSilhouettePixels": 38516,
-  "changedFrontSilhouettePixels": 31292,
-  "posteriorRaysWithAirGapAtLeastHalfMm": 353728,
+  "headCells": 61456184,
+  "added": 18757962,
+  "removed": 784439,
+  "changedProfileSilhouettePixels": 72690,
+  "changedFrontSilhouettePixels": 66865,
+  "posteriorRaysWithAirGapAtLeastHalfMm": 369128,
   "orthographicDepthChanges": {
     "noseLipsFront": {
       "rays": 36288,
-      "p95Mm": 3.0,
-      "maxMm": 4.75
+      "p95Mm": 3.25,
+      "maxMm": 9.5
     },
     "earSide": {
-      "rays": 14971,
+      "rays": 14928,
       "p95Mm": 2.5,
       "maxMm": 7.25
     },
     "hairRear": {
-      "rays": 416015,
-      "p95Mm": 14.75,
-      "maxMm": 33.0
+      "rays": 382373,
+      "p95Mm": 25.75,
+      "maxMm": 43.5
     }
   }
 }

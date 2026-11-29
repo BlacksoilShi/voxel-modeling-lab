@@ -116,9 +116,9 @@ function finish(shader,kind){
     vec3 complexion=scan.rgb*vec3(1.05,.99,.96);
     diffuseColor.rgb=mix(diffuseColor.rgb,complexion,fade*.85);
     detailHeight+=fade*(scan.a-.5)*.18*mix(1.,smoothstep(1.15,2.15,length(orbit)),front);
-    vec2 nostril=vec2((faceX-8.1)/3.55,(tissueP.z-1481.-.10*faceX)/1.75);
+    vec2 nostril=vec2((faceX-8.8)/3.15,(tissueP.z-1481.8-.18*(faceX-8.5))/1.65);
     float cavity=exp(-.57*dot(nostril,nostril))*front;
-    diffuseColor.rgb*=1.-.57*cavity;
+    diffuseColor.rgb*=1.-.74*cavity;
     float mouthZ=1457.15-.045*faceX+.35*cos(faceX*.21);
     float crease=exp(-.5*pow((tissueP.z-mouthZ)/.73,2.))*(1.-smoothstep(16.,25.,faceX))*front;
     diffuseColor.rgb*=1.-.09*crease;
@@ -184,9 +184,10 @@ export function outerMaterial(p,geometry){
           vec3 key=normalize(vec3(-1.25,-2.6,1.4));
           vec3 right=normalize(cross(key,vec3(0.,0.,1.)));
           vec3 up=cross(right,key);
-          vec2 panel=vec2(dot(ray,right)/.14,dot(ray,up)/.17);
-          float reflection=(1.-smoothstep(.55,1.35,length(panel)))*max(dot(ray,key),0.);
-          gl_FragColor=vec4(1.,.96,.88,.84*reflection);
+          vec2 panel=abs(vec2(dot(ray,right)/.23,dot(ray,up)/.15));
+          float reflection=(1.-smoothstep(.57,1.28,max(panel.x,panel.y)))*max(dot(ray,key),0.);
+          float sky=.043*smoothstep(.05,.82,ray.z);
+          gl_FragColor=vec4(mix(vec3(.68,.77,.82),vec3(1.,.96,.89),reflection),.74*reflection+sky);
           #include <colorspace_fragment>
         }`
     }));
@@ -205,20 +206,32 @@ export function outerMaterial(p,geometry){
         shader.vertexShader='varying vec3 eyePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\neyePos=position;');
         shader.fragmentShader='varying vec3 eyePos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
           float corner=smoothstep(6.,12.,abs(abs(eyePos.x+.65)-30.35));
-          float lidShade=smoothstep(1516.,1522.,eyePos.z+.022*pow(abs(eyePos.x+.65)-30.35,2.));
-          diffuseColor.rgb*=mix(vec3(.98),vec3(.91,.77,.74),corner)*(1.-.23*lidShade);`);
+          float dx=abs(eyePos.x+.65)-30.35;
+          float lidShade=smoothstep(1516.,1522.,eyePos.z+.022*dx*dx);
+          float vein=eyePos.z-1518.-.24*sin(dx*1.3)-.53*sin(dx*.58+eyePos.x*.23);
+          float trace=exp(-14.*vein*vein)*corner*smoothstep(5.,10.,abs(dx));
+          diffuseColor.rgb*=vec3(1.,1.-.12*trace,1.-.11*trace);
+          diffuseColor.rgb*=mix(vec3(.98),vec3(.86,.65,.61),corner)*(1.-.32*lidShade);`);
       };material.customProgramCacheKey=()=>'outer-sclera';
     }
     if(name.includes('iris')){
       material.onBeforeCompile=shader=>{
         shader.vertexShader='varying vec3 eyePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\neyePos=position;');
-        shader.fragmentShader='varying vec3 eyePos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+        shader.fragmentShader='varying vec3 eyePos;\n'+noise+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
           vec2 iris=vec2(abs(eyePos.x+.6)-30.35,eyePos.z-1517.75);
           float r=length(iris),a=atan(iris.y,iris.x);
-          float ray=.12*cos(49.*a+1.5*sin(11.*a)+1.2*r)+.08*sin(101.*a-.8*r);
-          float limbus=smoothstep(4.9,6.2,r);
-          float collarette=exp(-.5*pow((r-3.-.22*sin(15.*a))/.58,2.));
-          diffuseColor.rgb*=(1.17+ray-.55*limbus)*mix(vec3(1.),vec3(1.15,1.06,.92),collarette);
+          float warp=2.1*sin(9.*a+.55*r)+.9*sin(21.*a-r*.8);
+          float ray=.18*cos(51.*a+warp+.83*r)+.13*sin(88.*a+warp-.68*r);
+          ray*=1.-smoothstep(.7,2.8,fwidth(a)*60.);
+          ray+=.17*sin(19.*a+.48*r+sin(7.*a))+.12*cos(12.*a-.81*r);
+          float limbus=smoothstep(4.8,6.3,r);
+          vec2 radial=iris/max(.01,r);
+          float crypt=grain(radial*15.+vec2(r*.31,-r*.23));
+          float fiber=grain(radial*56.+vec2(warp*.32,r*.47));
+          ray+=(crypt-.5)*.65+(fiber-.5)*.44*(1.-smoothstep(.4,1.3,fwidth(a)*35.));
+          float ring=(r-3.35-.29*sin(15.*a)-.20*crypt)/.56;
+          float collarette=exp(-.5*ring*ring);
+          diffuseColor.rgb*=(1.15+ray-.40*limbus)*mix(vec3(1.),vec3(1.15,1.06,.92),collarette);
           diffuseColor.rgb*=1.-.27*smoothstep(-1.5,4.8,iris.y+.018*iris.x*iris.x);
           diffuseColor.rgb=mix(vec3(.004,.0025,.0018),diffuseColor.rgb,smoothstep(2.15,2.55,r));
         `);
@@ -227,6 +240,22 @@ export function outerMaterial(p,geometry){
     shared.set(key,material);
   }
   return shared.get(key);
+}
+
+export async function loadLidMargin(){
+  const geo=await loadOuterSurface('lid-margin');
+  const mat=new T.MeshPhysicalMaterial({color:0xc08d83,roughness:.40,clearcoat:.58,clearcoatRoughness:.14,side:T.DoubleSide,transparent:true,depthWrite:false});
+  mat.onBeforeCompile=s=>{
+    s.vertexShader='attribute vec2 lidContact;varying vec2 rimContact;varying vec3 rimP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrimP=position;rimContact=lidContact;');
+    s.fragmentShader='varying vec2 rimContact;varying vec3 rimP;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float lateral=abs(rimP.x+.65);
+      float wet=smoothstep(18.,22.,lateral)*(1.-smoothstep(40.,44.,lateral));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.42,.38),.34*wet);
+      float towardGlobe=smoothstep(.04,1.,rimContact.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.63,.51,.45),towardGlobe*.70);
+      diffuseColor.a=mix(.74,1.-towardGlobe,rimContact.x);`);
+  };
+  return new T.Mesh(geo,mat);
 }
 
 export async function loadOuterSurface(id){
@@ -239,6 +268,10 @@ export async function loadOuterSurface(id){
   g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bytes,20+6*n,3*n),3,true));
   const indices=bytes.slice(20+9*n);
   g.setIndex(new T.BufferAttribute(n<65536?new Uint16Array(indices,0,f*3):new Uint32Array(indices,0,f*3),1));
+  if(id==='lid-margin'){
+    const tail=20+9*n+3*f*(n<65536?2:4);
+    g.setAttribute('lidContact',new T.BufferAttribute(new Uint8Array(bytes,tail,2*n),2,true));
+  }
   return g;
 }
 export const pickOnlyMaterial=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});

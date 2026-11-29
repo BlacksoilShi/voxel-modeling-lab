@@ -74,7 +74,7 @@ export async function loadLocks(coarse=false){
       const light=tone*(.52+.48*t)*(.52+.70*rand);
       for(let h=0;h<cols;h++){
         const x=h-1,i=k*cols+h;
-        const spread=x*w*1.28;
+        const spread=x*w*(coarse?1.18:1.06);
         const rise=w*(.30+(.12+.1*rand)*(1-x*x))+.28*t*rand;
         v.copy(center).addScaledVector(across,spread).addScaledVector(normal,rise-(coarse?0:.75))
           .addScaledVector(axis,(rand-.5)*4.8*t*t);
@@ -97,13 +97,19 @@ export async function loadLocks(coarse=false){
   g.setAttribute('lockAxis',new T.BufferAttribute(tangents,3,true));
   g.setAttribute('color',new T.BufferAttribute(colors,3,true));g.setAttribute('uv',new T.BufferAttribute(uv,2));
   g.setIndex(new T.BufferAttribute(index,1));g.setAttribute('normal',new T.BufferAttribute(surfaceNormals,3,true));
-  const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.76});
+  const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72,alphaToCoverage:true,alphaTest:.05});
   mat.onBeforeCompile=s=>{
     s.vertexShader='attribute vec3 lockAxis; varying vec3 hairAxis; varying vec2 lockUV;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nlockUV=uv;hairAxis=mat3(modelViewMatrix)*lockAxis;');
     s.fragmentShader='varying vec3 hairAxis; varying vec2 lockUV;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float phase=lockUV.x*22.+2.*sin(lockUV.y*5.+lockUV.x*3.);
       float fibers=sin(phase)*(1.-smoothstep(.5,3.,fwidth(phase)));
       diffuseColor.rgb*=.90+.34*fibers+.15*lockUV.y;`);
+    // Break up the opaque support ribbon as it tapers into separately drawn fibers.
+    s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+      float edge=smoothstep(.54,1.04,abs(lockUV.x));
+      float tip=smoothstep(.59,.99,lockUV.y);
+      float strand=.5+.5*sin(47.*lockUV.x+1.4*sin(lockUV.y*9.));
+      diffuseColor.a*=1.-clamp(.57*edge+tip*(.42+.57*strand),0.,1.);`);
     s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 strandDir=normalize(hairAxis);
       vec3 h=normalize(normalize(vViewPosition)+normalize(mat3(viewMatrix)*vec3(-1.25,-2.6,1.4)));

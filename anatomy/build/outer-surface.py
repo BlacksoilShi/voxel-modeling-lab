@@ -78,6 +78,68 @@ def refine(part):
     (DATA/f"outer-{part['id']}.gz").write_bytes(gzip.compress(raw,6,mtime=0))
     print(part['id'],len(f),round(np.linalg.norm(offset,axis=1).max(),3),'mm maximum before quantization')
 
+def lid_margin():
+    vertices=[];normals=[];indices=[];contact=[]
+    for side,upper,curve in lid_margins():
+        x,y,z=curve.T
+        u=(side*x-np.min(side*x))/np.ptp(x)
+        # Exposed lower meniscus and the small fleshy medial corner follow the
+        # recipient's opening. The tissue blends into the rim at either end.
+        corner=np.exp(-.5*((u-.054)/.066)**2)
+        width=(.115 if upper else .20)+(.14 if upper else .31)*corner
+        width*=np.sin(np.pi*u)**.38
+        cz=z+drape_lid(side,upper,curve)+( -1 if upper else 1)*width*.68
+        cy=y-face_depth(x,z)-.55-.18*corner
+        base=len(vertices)
+        for j in range(len(x)):
+            for k in range(8):
+                angle=k*np.pi/4
+                vertices.append([x[j],cy[j]+.60*width[j]*np.cos(angle),cz[j]+width[j]*np.sin(angle)])
+                normals.append([0,np.cos(angle),.60*np.sin(angle)])
+                contact.append([0.,0.])
+                if j+1<len(x):
+                    a=base+j*8+k;b=base+j*8+(k+1)%8
+                    indices.extend([a,b,a+8,b,b+8,a+8])
+    # Bridge the gaps at each canthus. The contact patch rolls behind the
+    # sclera, so its termination follows the globe from oblique views too.
+    curves=list(lid_margins())
+    for side in (-1,1):
+        lower,upper=[c.copy() for sign,_,c in curves if sign==side]
+        for curve,is_upper in ((lower,False),(upper,True)):
+            curve[:,1]-=face_depth(curve[:,0],curve[:,2])+.65
+            curve[:,2]+=drape_lid(side,is_upper,curve)
+        for medial in (True,False):
+            sign=side if medial else -side
+            x0=lower[:,0].min() if sign>0 else lower[:,0].max()
+            base=len(vertices);cols=7
+            for j,t in enumerate(np.linspace(0,1,17)):
+                for k,w in enumerate(np.linspace(0,1,cols)):
+                    span=(3.4 if medial else 2.75)*(.6+.40*np.sin(np.pi*w))
+                    x=x0+sign*span*t
+                    yl,zl=[np.interp(x,lower[:,0],v) for v in lower.T[1:]]
+                    yu,zu=[np.interp(x,upper[:,0],v) for v in upper.T[1:]]
+                    z=zl+(zu-zl)*w
+                    bulge=np.sin(np.pi*w)
+                    globe=-152.-np.sqrt(max(0.,12.8**2-(x-(29.16 if side>0 else -30.47))**2-(z-1518.07)**2))
+                    y=yl+(yu-yl)*w-.6*bulge
+                    blend=t*t*(3.-2.*t)
+                    y+=blend*(globe+.85-y)
+                    vertices.append([x,y,z]);normals.append([-.30*sign*t,-1.,(w-.5)*.45])
+                    contact.append([1.,t])
+                    if k+1<cols and j<16:
+                        a=base+j*cols+k
+                        indices.extend([a,a+1,a+cols,a+1,a+cols+1,a+cols])
+    v=np.asarray(vertices);f=np.array(indices,dtype='<u2').reshape(-1,3)
+    # Both nasal corners, as well as left/right cylinder strips, face the camera.
+    tri=v[f];geometric=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+    flipped=(geometric*np.asarray(normals)[f].mean(1)).sum(1)<0
+    f[flipped]=f[flipped,::-1]
+    lo=np.floor(v.min(0));q=np.rint((v-lo)*32).astype('<u2')
+    data=struct.pack('<II3f',len(v),len(f),*lo)+q.tobytes()+np.rint(unit(np.array(normals))*127).astype('i1').tobytes()+f.tobytes()
+    data+=np.rint(np.asarray(contact)*255).astype('u1').tobytes()
+    (DATA/'outer-lid-margin.gz').write_bytes(gzip.compress(data,6,mtime=0))
+
 if __name__=='__main__':
+    lid_margin()
     for p in json.loads((DATA/'anatomy.json').read_text())['parts']:
         if p['id'] in ('FJ2810','FJ2811','FJ2813','FJ2814'):refine(p)

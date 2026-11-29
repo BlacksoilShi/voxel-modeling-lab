@@ -35,13 +35,19 @@ def hairline_strands(rng,steps):
     edge=1350.031+np.argmax(surface,axis=0)
     edge=gaussian_filter1d(edge,1.1,mode='wrap')
     t=np.linspace(0,1,steps)
-    for _ in range(3500):
-        theta=rng.uniform(0,360);z0=edge[int(theta)]+rng.uniform(.3,4.2)
-        z=z0-t*rng.uniform(3.8,10.)
-        angles=(theta+(np.sin(np.radians(theta+60))*2.6+rng.normal()*.6)*t)%360
-        r0=radial['sample'](skin,z,angles)
-        hair=radial['sample'](cap,z,angles)
-        radius=r0+.35+(np.maximum(0,hair-r0)+.3)*(1-t)**1.4+1.05*np.sin(np.pi*t)
+    # Tapered transitional hairs start below the continuous cap and comb up
+    # into the main style. Vary the boundary by meridian so roots do not form a line.
+    for _ in range(8400):
+        theta=rng.uniform(0,360);a=np.radians(theta)
+        front=max(0.,-np.sin(a))
+        inclination=np.cos(a)*.8+.3
+        feather=1.8*np.sin(11*a+.4)+.75*np.sin(29*a)
+        z0=edge[int(theta)]+feather+rng.triangular(-8.,-1.2,4.0)
+        z=z0+t*rng.uniform(4.2,11.)*(.62+.38*front)
+        angles=(theta+inclination*t*rng.uniform(1.5,4.1))%360
+        base=radial['sample'](skin,z,angles)
+        outer=radial['sample'](cap,z,angles)
+        radius=np.maximum(base,outer)+.24+.70*np.sin(np.pi*t)
         rad=np.radians(angles)
         yield np.c_[radius*np.cos(rad)-1,radius*np.sin(rad)-83,z]
     # Short overlapping spiral hairs fill the crown between larger guide roots.

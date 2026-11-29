@@ -41,17 +41,19 @@ def portrait_brows(part):
         hi=zs[-1]-np.argmax(mask[::-1,idx],axis=0)*.25
         xx=side*xs[idx];order=np.argsort(xx);xx=xx[order]
         lo=gaussian_filter1d(lo[order],3);hi=gaussian_filter1d(hi[order],3)
-        n=1400;t=np.linspace(0,1,8)
-        fraction=rng.beta(1.72,1.84,n)
+        n=1180;t=np.linspace(0,1,8)
+        fraction=rng.beta(1.48,1.76,n)
         x=xx.min()+fraction*np.ptp(xx)+rng.normal(0,.72,n)
         x=np.clip(x,xx.min()-.8,xx.max())
         cross=rng.beta(1.4,1.6,n);z=np.interp(x,xx,lo)*(1-cross)+np.interp(x,xx,hi)*cross
         # A resting brow descends toward its medial end and arches over the outer iris.
-        z-=2.35+2.1*(1-fraction)**2-1.1*np.sin(np.pi*fraction)
-        z+=.45*side*(1-fraction)+rng.normal(0,.40,n)
+        z-=3.75+2.25*(1-fraction)**2-1.1*np.sin(np.pi*fraction)
+        z+=.75*side*(1-fraction)+rng.normal(0,.46,n)
+        z+=1.1*np.exp(-.5*((fraction-.68)/.17)**2)-1.35*(1-fraction)**3
+        # The lower row grows out and up; the upper row overlaps it toward the tail.
         length=rng.uniform(2.8,6.0,n)*(.70+.30*np.sin(np.pi*fraction)**.65)
-        rise=(.86*np.exp(-5*fraction)+.64-.98*fraction-.68*cross+rng.normal(0,.17,n))
-        xt=x[:,None]+length[:,None]*(.38+.65*fraction[:,None]+.14*t)*t
+        rise=(1.36*np.exp(-5*fraction)+.79-.96*fraction-1.12*cross+rng.normal(0,.17,n))
+        xt=x[:,None]+length[:,None]*(.25+.98*fraction[:,None]+.25*t)*t
         zt=z[:,None]+length[:,None]*((rise[:,None]+.20)*t-.28*t*t)
         xt*=side
         yt=map_coordinates(skin,[(zt-zs[0])*4,(xt-xs[0])*4],order=1,mode='nearest')
