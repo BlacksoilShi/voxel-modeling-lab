@@ -4,6 +4,18 @@
 
 角色来自 Blender Studio 开放电影《Charge》的 Einar v1。使用原作三维网格和毛发曲线在参考姿态下直接采样，可旋转观察，全身、侧脸、后脑和机械手有独立镜头。勾选「全身使用精细格距」可以关闭远景的 2.5 mm 简化。单件下拉框可以隔离衣领、机械手指、单块骨或一组毛发。[原作、下载和授权](https://studio.blender.org/characters/einar/v1/)
 
+## 体素表面抗锯齿
+
+[打开侧脸对照](./index.html?view=profile) · [同机位像素放大图](./previews/surface-aa.png)
+
+「表面抗锯齿」默认开启。皮肤、布料和机械件的体素附有源三角面在格内的法线与偏移。片元 shader 求视线、方块及局部表面的交点，再写入相应深度。「显示方块棱面」可观察原始外形。毛发保留沿发丝方向的光照，单独处理覆盖率。碰撞回放仍读取各自的距离场。
+
+在支持的画幅下，每个输出像素使用 2 × 2 个独立深度样本，在线性颜色空间按覆盖率合成。镜头转动与静止使用同一组采样位置。离屏目标超过 1,200 万像素或设备尺寸上限时，改用原分辨率的边缘滤波。表面参数每格 3 字节，远景和近景随各自的层级加载。
+
+在 Chrome、838 × 760 像素画布上，独立显示针织帽，沿相同轨迹取五个角度，与同机位的四采样网格透明度比较。平均轮廓覆盖误差从 1,559 降至 975 等效像素。相邻帧的覆盖变化扣除网格自身运动后，平均残差从 924 降至 672 等效像素。完整脸部镜头在 Apple M4 上各取 8 次 GPU 计时，整帧渲染中位数为关闭 48.5 ms、开启 50.7 ms。
+
+`voxel-surface.js` 包含体素求交、材质光照和采样合成 shader。基于仓库内已有数据重建局部表面参数，运行 `python build/surface-planes.py` 即可。用 `node build/check-surface-aa.cjs 输出目录` 录制开关对照，再用 `python build/measure-surface-aa.py 输出目录` 计算上述两项轮廓误差。
+
 ## 近景细化
 
 ![旧版与新版同机位，及新版侧脸](previews/detail-comparison.jpg)
@@ -53,6 +65,7 @@
 blender -b --disable-autoexec "$WORK/source/einar_release_v1.blend" -P build/extract.py -- "$WORK"
 python build/bake.py "$WORK"
 python build/lod.py
+python build/surface-planes.py
 python build/bindings.py "$WORK"
 python build/contact.py "$WORK"
 python build/check_data.py "$WORK"

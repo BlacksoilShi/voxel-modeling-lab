@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {vertex, fragment, lighting, resolveFragment} from './voxel-surface.js';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('canvas'),status=$('#status');
 const labels={skin:'原作皮肤与口腔',eyes:'眼球与眼角',strands:'头发眉毛胡须',lashes:'睫毛',hat:'帽子',jacket:'外套与护肩',sweater:'毛衣',pants:'裤子与护膝',boots:'靴子',glove:'手套',satchel:'挎包与工具',mechanical:'机械左臂',underbody:'衣下补建皮肤',bone:'配准骨架',hairbase:'毛发预览壳'};
@@ -12,33 +13,15 @@ const sun=new T.DirectionalLight(0xffe9cb,2);sun.position.set(-1100,-1800,2400);
 const rim=new T.DirectionalLight(0xc9e8ff,1);rim.position.set(800,900,1200);scene.add(rim);
 let model,tests,mode='voxel',base=2000,serial=0,motion,playing=false,frame=0,scheduled=false,lastLod='',testSerial=0;
 const viewport=new T.Vector2(),camRot=new T.Matrix3();
-const vertex=`uniform float pitch;uniform vec2 viewport;attribute vec3 ink;attribute vec3 surface;varying vec3 rgb;varying vec3 normalW;varying vec3 centerView;varying vec2 pixelCenter;
-void main(){centerView=(viewMatrix*vec4((position+.5)*pitch,1.)).xyz; gl_Position=projectionMatrix*vec4(centerView,1.);pixelCenter=(.5*gl_Position.xy+.5)*viewport;gl_PointSize=max(2.,ceil(1.733*pitch*projectionMatrix[1][1]*viewport.y*.5)+2.);rgb=ink;normalW=surface;}`;
-const lighting=`vec3 key=normalize(vec3(-.52,-.78,.85));float k=max(0.,dot(n,key));float sky=.22*(n.z*.5+.5);float rim=.32*max(0.,dot(n,normalize(vec3(.6,.8,.55))));vec3 halfDir=normalize(key+camRot[2]);float spec=pow(max(0.,dot(n,halfDir)),44.);gl_FragColor=vec4(rgb*pow(vec3(.31+sky+.98*k+rim),vec3(.45))+gloss*spec,1.);`;
-const fragment=`uniform float pitch;uniform float block;uniform float fiber;uniform float gloss;uniform vec2 viewport;uniform mat3 camRot;uniform mat4 proj;varying vec3 rgb;varying vec3 normalW;varying vec3 centerView;varying vec2 pixelCenter;
-void main(){vec2 scale=2./(vec2(proj[0][0],proj[1][1])*viewport);vec3 origin=camRot*vec3((gl_FragCoord.xy-pixelCenter)*scale,0.);vec3 ray=-camRot[2];vec3 inv=1./(ray+vec3(1.e-8));vec3 a=(-vec3(pitch*.5)-origin)*inv,b=(vec3(pitch*.5)-origin)*inv;vec3 lo=min(a,b),hi=max(a,b);float t=max(lo.x,max(lo.y,lo.z));if(t>min(hi.x,min(hi.y,hi.z)))discard;vec4 clip=proj*vec4(centerView.xy,centerView.z-t,1.);gl_FragDepth=.5*clip.z+.5;
-vec3 cube=lo.x>max(lo.y,lo.z)?vec3(-sign(ray.x),0,0):(lo.y>lo.z?vec3(0,-sign(ray.y),0):vec3(0,0,-sign(ray.z)));vec3 strand=normalize(normalW+vec3(.0001));vec3 n=normalize(mix(strand,cube,block));
-if(fiber>.5 && block<.99){
- vec3 v=camRot[2];vec3 radial=normalize(v-strand*dot(strand,v)+vec3(.0001));
- vec3 keyDir=normalize(vec3(-.52,-.78,.85));float highlights=pow(max(0.,1.-abs(dot(strand,normalize(keyDir+v)))),10.);
- gl_FragColor=vec4(rgb*(.66+.42*max(0.,dot(radial,keyDir)))+vec3(.085)*highlights,1.);return;
-}${lighting}}`;
 // A depth-only contact shadow makes the shirt collar, beard and overlapping
 // hardware read at game scale. The neighbouring depths are in millimetres.
-const surfaceTarget=new T.WebGLRenderTarget(1,1,{depthBuffer:true});
+const surfaceTarget=new T.WebGLRenderTarget(1,1,{depthBuffer:true,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
 surfaceTarget.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
 const screen=new T.Scene(),screenCamera=new T.Camera();
 const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,transparent:true,
- uniforms:{frame:{value:surfaceTarget.texture},depth:{value:surfaceTarget.depthTexture},viewport:{value:viewport},mmPerPixel:{value:1}},
+ uniforms:{frame:{value:surfaceTarget.texture},depth:{value:surfaceTarget.depthTexture},viewport:{value:viewport},mmPerPixel:{value:1},aaMode:{value:0}},
  vertexShader:`varying vec2 tc;void main(){tc=uv;gl_Position=vec4(position.xy,0.,1.);}`,
- fragmentShader:`uniform sampler2D frame;uniform sampler2D depth;uniform vec2 viewport;uniform float mmPerPixel;varying vec2 tc;
- void main(){vec4 c=texture2D(frame,tc);if(c.a<.01){gl_FragColor=c;return;}float z=texture2D(depth,tc).r;float occ=0.;
- for(int i=0;i<8;i++){float angle=(float(i)+.25)*.785398;vec2 dir=vec2(cos(angle),sin(angle));
- for(int j=0;j<3;j++){float radius=3.*pow(2.7,float(j));vec2 offset=dir*max(1.,radius/mmPerPixel)/viewport;
- float a=(z-texture2D(depth,tc+offset).r)*14999.;float b=(z-texture2D(depth,tc-offset).r)*14999.;
- float horizon=max(a,0.)-max(-b,0.);
- occ+=smoothstep(radius*.08,radius*.9,horizon)*(1.-smoothstep(radius*2.,radius*6.,a));}}
- gl_FragColor=vec4(c.rgb*(1.-.68*occ/24.),c.a);}`});
+ fragmentShader:resolveFragment});
 screen.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
 function render(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{
  scheduled=false;camera.updateMatrixWorld();camRot.setFromMatrix4(camera.matrixWorld);
@@ -46,7 +29,23 @@ function render(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{
  post.uniforms.mmPerPixel.value=base/(camera.zoom*viewport.y);
  renderer.setRenderTarget(surfaceTarget);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(screen,screenCamera);
 });}
-function size(){let w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);renderer.getDrawingBufferSize(viewport);surfaceTarget.setSize(viewport.x,viewport.y);camera.left=-base*w/h/2;camera.right=-camera.left;camera.top=base/2;camera.bottom=-base/2;camera.updateProjectionMatrix();render();}
+const displaySize=new T.Vector2();
+const gl=renderer.getContext();
+const targetLimit=Math.min(renderer.capabilities.maxTextureSize,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
+function size(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ if(!w||!h)return;
+ renderer.setSize(w,h,false);
+ renderer.getDrawingBufferSize(displaySize);
+ const enabled=$('#aa').checked;
+ const fourSamples=enabled && 4*displaySize.width*displaySize.height<=12000000 &&
+                   2*Math.max(displaySize.width,displaySize.height)<=targetLimit;
+ viewport.copy(displaySize).multiplyScalar(fourSamples?2:1);
+ surfaceTarget.setSize(viewport.x,viewport.y);
+ post.uniforms.aaMode.value=fourSamples?2:enabled?1:0;
+ camera.left=-base*w/h/2;camera.right=-camera.left;camera.top=base/2;camera.bottom=-base/2;
+ camera.updateProjectionMatrix();render();
+}
 function cameraAt(center,span,direction){base=span;camera.zoom=1;control.target.fromArray(center);camera.position.copy(control.target).add(new T.Vector3(...direction).normalize().multiplyScalar(4300));size();control.update();}
 function setView(v){const presets={body:[[180,0,920],2020,[.18,-1,.10]],face:[[0,-45,1660],370,[.32,-1,.08]],profile:[[0,-42,1660],370,[1,.06,.03]],nape:[[0,-40,1650],390,[.32,1,.1]],back:[[180,0,920],2020,[-.24,1,.13]],hand:[[820,-5,1490],420,[.45,-1,.53]]};cameraAt(...presets[v]);}
 function lod(){return !$('#fine').checked && base/camera.zoom>690?'lod':'fine';}
@@ -63,7 +62,13 @@ async function object(group,level,source){
  const v=new Int16Array(n*3),c=new Uint8Array(n*3),norm=new Int8Array(n*3);
  for(let i=0;i<n;i++)for(let j=0;j<3;j++){v[3*i+j]=dv.getInt16(12*i+2*j,true);c[3*i+j]=dv.getUint8(12*i+6+j);norm[3*i+j]=dv.getInt8(12*i+9+j);}
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(v,3));geo.setAttribute('ink',new T.BufferAttribute(c,3,true));geo.setAttribute('surface',new T.BufferAttribute(norm,3,true));
- const mat=new T.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{pitch:{value:pitch},camRot:{value:camRot},viewport:{value:viewport},proj:{value:camera.projectionMatrix},block:{value:.025},fiber:{value:['strands','lashes'].includes(group)?1:0},gloss:{value:group==='eyes'?.80:group==='mechanical'?.21:.025}}});
+ const hasPlane=parts.every(p=>'meshOffset' in p);
+ if(hasPlane){
+   const codes=new Int8Array(await bytes(group+(coarse?'-lod':'')+'-planes'));
+   if(codes.length!==3*n)throw Error('表面数据与体素数量不符 '+group);
+   geo.setAttribute('planeCode',new T.BufferAttribute(codes,3));
+ }
+ const mat=new T.ShaderMaterial({defines:hasPlane?{LOCAL_PLANE:1}:{},vertexShader:vertex,fragmentShader:fragment,uniforms:{reconstruct:{value:$('#aa').checked},pitch:{value:pitch},camRot:{value:camRot},viewport:{value:viewport},proj:{value:camera.projectionMatrix},block:{value:.025},fiber:{value:['strands','lashes'].includes(group)?1:0},gloss:{value:group==='eyes'?.80:group==='mechanical'?.21:.025}}});
  obj=new T.Points(geo,mat);obj.userData.ranges=Object.fromEntries(parts.map(p=>[p.id,[coarse?p.lodOffset:p.offset,coarse?p.lodCount:p.count]]));
  }else{
  const buf=await bytes('mesh'),dv=new DataView(buf),nv=parts.reduce((n,p)=>n+p.vertices,0),nf=parts.reduce((n,p)=>n+p.triangles,0);
@@ -85,7 +90,7 @@ async function refresh(){
  try{const id=$('#part').value,part=model.parts.find(p=>p.id===id),groups=part?[part.group]:Array.from(selected);
  const objs=await Promise.all(groups.map(g=>object(g,level,mode==='mesh'&&!['strands','lashes','bone','underbody'].includes(g))));
  if(ticket!==serial)return;for(const o of scene.children)if(o.userData.group)o.visible=false;
- let count=0;for(const o of objs){o.visible=true;const range=id?o.userData.ranges[id]:[0,Infinity];o.geometry.setDrawRange(...range);if(o.material.uniforms?.block)o.material.uniforms.block.value=$('#block').checked?1:.025;
+ let count=0;for(const o of objs){o.visible=true;const range=id?o.userData.ranges[id]:[0,Infinity];o.geometry.setDrawRange(...range);if(o.material.uniforms?.block){o.material.uniforms.block.value=$('#block').checked?1:.025;o.material.uniforms.reconstruct.value=$('#aa').checked;}
  if(o.isPoints)count+=id?range[1]:o.geometry.attributes.position.count;}
  status.textContent=(mode==='mesh'?'源网格 · 毛发曲线与图谱层沿用体素':(level==='lod'?'全身体素 · 2.5 mm 预览':'精细体素 · 按部位 0.22–2.5 mm'))+'　'+(count?(count/10000).toFixed(1)+' 万格　':'')+'拖动旋转 · 滚轮缩放';render();}catch(e){status.textContent='载入失败 '+e.message;console.error(e);}
 }
@@ -136,7 +141,7 @@ $('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'暂停'
 $('#grid').onchange=()=>drawFrame(frame);$('#frame').oninput=e=>drawFrame(+e.target.value);$('#test').onchange=switchTest;
 $('#views').onclick=e=>{if(e.target.dataset.view){leave();setView(e.target.dataset.view);refresh();}};
 $('#mode').onclick=e=>{if(e.target.dataset.mode){leave();setMode(e.target.dataset.mode);}};
-$('#fine').onchange=refresh;$('#block').onchange=refresh;$('#part').onchange=()=>{leave();refresh();};$('#reset').onclick=reset;
+$('#aa').onchange=()=>{size();refresh();};$('#fine').onchange=refresh;$('#block').onchange=refresh;$('#part').onchange=()=>{leave();refresh();};$('#reset').onclick=reset;
 $('#bones').onclick=()=>{leave();selected.clear();selected.add('bone');checkLayers();$('#part').value='';setView('body');refresh();};
 async function init(){[model,tests]=await Promise.all([json('model'),json('contacts')]);for(const [g,label] of Object.entries(labels)){
  const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.value=g;b.checked=selected.has(g);b.onchange=()=>{leave();b.checked?selected.add(g):selected.delete(g);$('#part').value='';refresh();};l.append(b,label);$('#layers').append(l);
