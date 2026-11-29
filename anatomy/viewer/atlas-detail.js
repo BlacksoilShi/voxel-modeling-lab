@@ -2,7 +2,7 @@ import * as T from 'three';
 
 const shards=new Map();
 async function member(kind,p,hd,specimen=null){
-  const [shard,offset,length]=hd[kind],key=specimen?'specimen-'+(kind==='grid'?'grid-':'')+specimen+'-'+shard:kind+'-'+p.group+'-'+shard;
+  const [shard,offset,length]=hd[kind],key=specimen?'specimen-'+(kind==='grid'?'grid-':'')+specimen+'-'+shard:kind+'-'+(p.storageGroup||p.group)+'-'+shard;
   if(!shards.has(key)){
     const pending=(async()=>{
       const response=await fetch('../data/hd-'+key+'.gz');

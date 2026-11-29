@@ -12,7 +12,8 @@ const $=id=>document.getElementById(id);
 const themes={skeletal:['骨','#e4d6b4'],muscular:['肌肉','#ad6358'],connective:['结缔组织','#e6c8a3'],brain:['脑与脑室','#daaba9'],cord:['脊髓','#ddc9a4'],nerve:['周围神经','#e9be65'],arterial:['动脉','#cb625b'],venous:['静脉','#6889aa'],cardiac:['心脏','#b64c53'],respiratory:['呼吸','#dfab9e'],digestive:['消化','#bd9168'],urinary:['泌尿','#a27a87'],endocrine:['内分泌','#d9a565'],reproductive:['生殖','#bd8d8a'],lymphatic:['淋巴','#91a781'],sensory:['感觉器官','#a7c5c4'],skin:['皮肤','#ddb196'],hair:['毛发','#4c413a']};
 const presets={body:['全身肌骨',['skeletal','muscular','connective']],solid:['全身体素原形',['skin','hair','sensory']],hairMicro:['发丝微区',[]],outer:['外皮毛发',['skin','hair','sensory']],brain:['颅脑',['brain','cord','nerve','sensory']],organs:['胸腹内脏',['cardiac','respiratory','digestive','urinary','endocrine','reproductive']],nerve:['神经',['brain','nerve','cord']],vessels:['血管',['arterial','venous','cardiac']],arm:['左肘联动',['skeletal','muscular','nerve','arterial']],neck:['头颈联动',['skeletal','brain','cord','nerve','hair']],breath:['呼吸联动',['respiratory','cardiac','digestive','muscular']],heart:['心动循环',['cardiac','arterial','venous']]};
 const bookmarks={body:[[0,-85,785],1900,[.20,-1,.02]],outer:[[0,-85,785],1900,[.16,-1,.02]],brain:[[0,-96,1493],285,[.8,-1,.2]],organs:[[0,-105,941],905,[.13,-1,.07]],nerve:[[0,-75,795],1840,[.1,-1,.03]],vessels:[[0,-85,785],1850,[.12,-1,.02]],arm:[[204,-94,1075],625,[.8,-1,.16]],neck:[[0,-90,1457],395,[.7,-1,.15]],breath:[[0,-96,1173],410,[.3,-1,.08]],heart:[[12,-128,1237],215,[.33,-1,.18]]};
-const organNames={'肩胛':'scapula','肱二头肌':'biceps brachii','肱三头肌':'triceps brachii','肱骨':'humerus','桡骨':'radius','尺骨':'ulna','尺神经':'ulnar nerve','正中神经':'median nerve','坐骨神经':'sciatic nerve','头发':'hair of head','皮肤':'skin','小脑':'cerebellum','脊髓':'spinal cord','心室':'ventricle','主动脉':'aorta','肾':'kidney','肝':'hepato','肺':'pulmonary','横膈':'diaphragm'};
+const tissueCorrections={FJ1423:'connective',FJ1423M:'connective',FJ1438:'muscular',FJ1438M:'muscular'};
+const organNames={'髂胫束':'iliotibial tract','阔筋膜张肌':'tensor fasciae latae','肩胛':'scapula','肱二头肌':'biceps brachii','肱三头肌':'triceps brachii','肱骨':'humerus','桡骨':'radius','尺骨':'ulna','尺神经':'ulnar nerve','正中神经':'median nerve','坐骨神经':'sciatic nerve','头发':'hair of head','皮肤':'skin','小脑':'cerebellum','脊髓':'spinal cord','心室':'ventricle','主动脉':'aorta','肾':'kidney','肝':'hepato','肺':'pulmonary','横膈':'diaphragm'};
 const $status=$('loading'),canvas=$('scene'),stage=$('stage'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setClearColor(0x203036);renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,1,9000);camera.up.set(0,0,1);
 const ctl=new OrbitControls(camera,canvas);ctl.enableDamping=false;ctl.minDistance=2;ctl.maxDistance=7000;
@@ -42,7 +43,7 @@ function yawTo(rad){
 ctl.addEventListener('start',()=>spinState(false));
 const regionViews={
  solid:{full:['全身',[0,-90,785],1850,[.2,-1,.02]],face:['正面',[0,-91,1530],285,[0,-1,0]],side:['侧面',[0,-91,1530],285,[1,0,0]],back:['背面',[0,-91,1530],285,[0,1,0]],nose:['鼻唇',[0,-184,1475],92,[.7,-1,.04]],ear:['耳廓',[73,-85,1510],86,[1,.22,.02]],locks:['后脑发束',[18,15,1550],94,[.4,1,.18]],hand:['手部',[270,-128,735],185,[.66,.85,.09]]},
- body:{full:['全身',...bookmarks.body],chest:['肩胸',[0,-94,1273],372,[.22,-1,.12]],abdomen:['腹部正中',[0,-164,984],459,[0,-1,0]],arm:['前臂',[211,-84,988],210,[.75,-1,.17]],leg:['膝周',[101,-66,401],225,[.45,-1,.06]]},
+ body:{full:['全身',...bookmarks.body],chest:['肩胸',[0,-94,1273],372,[.22,-1,.12]],abdomen:['腹部正中',[0,-164,984],459,[0,-1,0]],arm:['前臂',[211,-84,988],210,[.75,-1,.17]],thigh:['大腿外侧',[-124,-75,638],690,[-1,-.06,.015]],leg:['膝周',[101,-66,401],225,[.45,-1,.06]]},
  outer:{full:['全身',...bookmarks.outer],face:['面部',[0,-144,1510],228,[.24,-1,.08]],brow:['眉发际',[22,-160,1553],82,[.23,-1,.16]],hand:['手背',[270,-128,737],185,[.66,.85,.09]]},
  hairMicro:{bundle:['整束'],roots:['发根'],shaft:['单根']}
 };
@@ -88,7 +89,7 @@ function coronary(p){
  return (p.group==='arterial'||p.group==='venous')&&id>=2631&&id<=2737;
 }
 function color(p){let c=themes[p.group][1];if(coronary(p))c=p.group==='arterial'?'#d96d49':'#536f99';if(p.group==='digestive'&&/hepatovenous segment|liver/i.test(p.name))c='#97594f';if(p.group==='brain'&&/white matter|callosum/i.test(p.name))c='#e3d2ba';if(p.group==='cardiac'&&/Cavity/.test(p.name))c=/right/.test(p.name)?'#6786a3':'#dc7d7c';if(p.group==='cardiac'&&/leaflet|cusp/i.test(p.name))c='#dfcda5';return c}
-async function loadShard(p){const key=p.group+'-'+p.mesh[0];if(!shards.has(key))shards.set(key,(async()=>{const r=await fetch('../data/mesh-'+key+'.gz');if(!r.ok)throw Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()})());return shards.get(key)}
+async function loadShard(p){const key=p.storageGroup+'-'+p.mesh[0];if(!shards.has(key))shards.set(key,(async()=>{const r=await fetch('../data/mesh-'+key+'.gz');if(!r.ok)throw Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()})());return shards.get(key)}
 async function loadPart(p){
  if(meshes.has(p.id))return meshes.get(p.id);
  if(parsed.has(p.id))return parsed.get(p.id);
@@ -170,6 +171,7 @@ ctl.addEventListener('end',()=>{
  if(hdOn()&&!focused&&display==='surface'&&mode!=='solid'&&mode!=='hairMicro'&&lastScale&&(Math.abs(Math.log(distance/lastScale))>.35||ctl.target.distanceTo(lastTarget)>distance*.12))refresh().catch(fail);
 });
 function explain(p){const specimen=focused&&hdOn()&&donor&&varieties(p)[donor];let text=specimen?themes[p.group][0]+' · '+specimen.cells.toLocaleString()+' 个标本占用格':themes[p.group][0]+' · 图谱基准 '+p.voxels.toLocaleString()+' 个占用格 · '+(1/p.scale)+' mm · '+(p.source.startsWith('4.')?'BodyParts3D ':'')+p.source;
+ if(p.id==='FJ1423'||p.id==='FJ1423M')text+='。髂胫束是大腿外侧的筋膜增厚带，从髋旁沿股外侧肌表面向下，附着于胫骨近端外侧。';
  if(rig.muscles[p.id]){const m=rig.muscles[p.id];text+='。起点 '+m.origin[1]+' → 止点 '+m.insertion[1]+'；位置由图谱端部拟合。';}
  else if(p.group==='nerve')text+='。肘区以软组织形变和纵向滑动近似。';
  else if(p.group==='hair')text+='。保存毛发群的外形和体积。';
@@ -200,7 +202,7 @@ async function refresh(){
  await Promise.all([...groomParts.map(id=>groomLoads.get(id)),...refine.map(p=>outerLoads.get(p.id)),...(mode==='outer'&&hdOn()&&active.has('skin')?[loadLipMask()]:[])]);
  if(gen!==loadGen)return;
  for(const id of groomParts)groomMeshes.get(id).visible=true;for(const m of meshes.values())m.visible=false;
- $status.hidden=false;$status.textContent='加载 '+visible.length+' 个结构…';const keys=[...new Map(visible.map(p=>[p.group+p.mesh[0],p])).values()];await Promise.all(keys.map(loadShard));
+ $status.hidden=false;$status.textContent='加载 '+visible.length+' 个结构…';const keys=[...new Map(visible.map(p=>[p.storageGroup+p.mesh[0],p])).values()];await Promise.all(keys.map(loadShard));
  if(gen!==loadGen)return;for(let i=0;i<visible.length;i+=60){await Promise.all(visible.slice(i,i+60).map(loadPart));if(gen!==loadGen)return}
  const quality=hdOn()&&display==='surface',near=quality?nearParts(visible):new Set();
  const enriched=quality?visible.filter(p=>focused?focusedHD(p):detailIndex.parts[p.id]):[];
@@ -278,7 +280,7 @@ async function section(){let gen=++sliceGen;const snap=mode==='arm'?$('snap').va
    if(r.length)rows.push({p:{...focused,scale:donor?4:8},r});
  }else{
    if(hd)sectionTitle='图谱实心格横切 · 高清来源边缘未闭合';
-   const r=await fetch('/slice?z='+height+'&pose='+snap+'&groups='+[...active].join(','));const buf=await r.arrayBuffer();if(gen!==sliceGen||display!=='slice')return;
+   const r=await fetch('/slice?z='+height+'&pose='+snap+'&groups='+[...new Set(parts.filter(allowed).map(p=>p.storageGroup))].join(','));const buf=await r.arrayBuffer();if(gen!==sliceGen||display!=='slice')return;
  const dv=new DataView(buf);for(let a=0;a<buf.byteLength;){const i=dv.getUint32(a,true),n=dv.getUint32(a+4,true);a+=8;const p=parts[i];if(allowed(p))rows.push({p,r:new Int16Array(buf,a,4*n)});a+=8*n;}
  }
  // Draw broad tissue first; retain independent thin vessel and nerve labels.
@@ -408,7 +410,7 @@ let elapsed=0,pumpTime=0,previous=0;function tick(now){requestAnimationFrame(tic
    scale.style.width=Math.round(length/mmPerPx)+'px';scale.textContent=length<1?Math.round(length*1000)+' µm':length+' mm';
   }
   renderer.render(scene,camera);dirty=false}}
-async function boot(){const [meta,r,h,edges,coupling,superficial,hd,spec,audit]=await Promise.all(['anatomy','rig','circulation','relations','coupling','neck-surface-fit','detail','specimens','detail-audit'].map(n=>fetch('../data/'+n+'.json').then(x=>x.json())));for(const e of edges){if(!relations.has(e.source))relations.set(e.source,[]);relations.get(e.source).push(e)}parts=meta.parts;concepts=meta.concepts;parts.forEach((p,i)=>p.i=i);rig=r;rig.armLabelSet=new Set(rig.armLabels||[]);rig.skinMaskBytes=rig.skinArmMask?Uint8Array.from(atob(rig.skinArmMask),c=>c.charCodeAt(0)):null;pump=h;detailIndex=hd;specimens=spec;irregularEdges=audit.registeredMeshesWithIrregularEdges;couplingFrames=coupling.frames;noseFit=coupling.nose;nerveFit=superficial;tipOffsets=coupling.tipOffsets;
+async function boot(){const [meta,r,h,edges,coupling,superficial,hd,spec,audit]=await Promise.all(['anatomy','rig','circulation','relations','coupling','neck-surface-fit','detail','specimens','detail-audit'].map(n=>fetch('../data/'+n+'.json').then(x=>x.json())));for(const e of edges){if(!relations.has(e.source))relations.set(e.source,[]);relations.get(e.source).push(e)}parts=meta.parts;concepts=meta.concepts;parts.forEach((p,i)=>{p.i=i;p.storageGroup=p.group;p.group=tissueCorrections[p.id]||p.group;});rig=r;rig.armLabelSet=new Set(rig.armLabels||[]);rig.skinMaskBytes=rig.skinArmMask?Uint8Array.from(atob(rig.skinArmMask),c=>c.charCodeAt(0)):null;pump=h;detailIndex=hd;specimens=spec;irregularEdges=audit.registeredMeshesWithIrregularEdges;couplingFrames=coupling.frames;noseFit=coupling.nose;nerveFit=superficial;tipOffsets=coupling.tipOffsets;
  buildFlows();for(const [id,v] of Object.entries(rig.vessels)){const len=new T.CatmullRomCurve3(v.path.map(toV)).getLength(),a=v.area.reduce((s,x)=>s+x,0)/v.area.length;let s=0;distances[id]=pump.trace.map(row=>{let t=s;s+=v.fraction*row[17+v.flow]*1000/a*pump.period/200/len;return t});distances[id].cycle=s}
  const count=parts.reduce((s,p)=>s+p.voxels,0);$('density').textContent=parts.length.toLocaleString()+' 个图谱部件 · '+(count/1e8).toFixed(2)+' 亿标签体素';
  $('neckSource').onchange=()=>{driving=false;coupledTime=0;setCoupled($('neckSource').value==='capture'?rig.headYaw[0]:0);viewControls();};$('drive').onclick=()=>{if(!driving&&mode==='neck'&&$('neckSource').value==='sweep')coupledTime=Math.asin(cl(pose.yaw.value/(Math.PI/4),-1,1))*4/Math.PI;driving=!driving;viewControls()};$('driveRange').oninput=()=>{driving=false;setCoupled(+$('driveRange').value);viewControls()};wire();route();window.addEventListener('hashchange',route);requestAnimationFrame(tick);window.atlasReady=true;}
