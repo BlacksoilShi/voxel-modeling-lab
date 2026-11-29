@@ -16,6 +16,14 @@
 
 `voxel-surface.js` 包含体素求交、材质光照和采样合成 shader。基于仓库内已有数据重建局部表面参数，运行 `python build/surface-planes.py` 即可。用 `node build/check-surface-aa.cjs 输出目录` 录制开关对照，再用 `python build/measure-surface-aa.py 输出目录` 计算上述两项轮廓误差。
 
+### 机械臂曲面近景
+
+[液压杆近景](./index.html?view=hydraulics) · [上版、本次与源网格同机位对照](./previews/hydraulic-comparison.png)
+
+机械件的精细格距为 1.15 mm。烘焙时查询格子八个角到所属零件表面的有符号距离，并从顶点法线和颜色计算格内梯度。渲染时在光线穿过格子的区间内求曲面交点，在交点处计算颜色和高光。角点对应的面朝向差异过大时，改用已有的局部平面。锐边、薄壁以及小于格距的齿尖仍会有缺口。机械件新增数据每格 32 字节，精细档与远景档的压缩文件分别为 14.54 MiB 和 3.56 MiB。
+
+在 Chrome 的 900 × 660 像素画布上固定光照，先取「液压杆近景」再连续旋转两次。以同机位源网格为参照，比较包含背景的整幅截图，三个角度的 8 位 RGB 通道平均绝对误差分别从 3.554、3.610、3.664 降至 0.799、0.894、0.957。此次对照使用查看器内的顶点色网格。运行 `node build/check-hydraulics.cjs 输出目录` 可重新拍摄三个角度并计算当前误差。
+
 ## 近景细化
 
 ![旧版与新版同机位，及新版侧脸](previews/detail-comparison.jpg)
@@ -66,6 +74,7 @@ blender -b --disable-autoexec "$WORK/source/einar_release_v1.blend" -P build/ext
 python build/bake.py "$WORK"
 python build/lod.py
 python build/surface-planes.py
+python build/mechanical-field.py
 python build/bindings.py "$WORK"
 python build/contact.py "$WORK"
 python build/check_data.py "$WORK"

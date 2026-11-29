@@ -47,7 +47,7 @@ function size(){
  camera.updateProjectionMatrix();render();
 }
 function cameraAt(center,span,direction){base=span;camera.zoom=1;control.target.fromArray(center);camera.position.copy(control.target).add(new T.Vector3(...direction).normalize().multiplyScalar(4300));size();control.update();}
-function setView(v){const presets={body:[[180,0,920],2020,[.18,-1,.10]],face:[[0,-45,1660],370,[.32,-1,.08]],profile:[[0,-42,1660],370,[1,.06,.03]],nape:[[0,-40,1650],390,[.32,1,.1]],back:[[180,0,920],2020,[-.24,1,.13]],hand:[[820,-5,1490],420,[.45,-1,.53]]};cameraAt(...presets[v]);}
+function setView(v){const presets={body:[[180,0,920],2020,[.18,-1,.10]],face:[[0,-45,1660],370,[.32,-1,.08]],profile:[[0,-42,1660],370,[1,.06,.03]],nape:[[0,-40,1650],390,[.32,1,.1]],back:[[180,0,920],2020,[-.24,1,.13]],hydraulics:[[510,-15,1497],177,[-.08,-1,.38]],hand:[[820,-5,1490],420,[.45,-1,.53]]};cameraAt(...presets[v]);}
 function lod(){return !$('#fine').checked && base/camera.zoom>690?'lod':'fine';}
 control.addEventListener('change',()=>{render();if(model&&!motion&&!$('#test').value&&lastLod!==lod())refresh();});
 new ResizeObserver(size).observe(stage);
@@ -68,7 +68,18 @@ async function object(group,level,source){
    if(codes.length!==3*n)throw Error('表面数据与体素数量不符 '+group);
    geo.setAttribute('planeCode',new T.BufferAttribute(codes,3));
  }
- const mat=new T.ShaderMaterial({defines:hasPlane?{LOCAL_PLANE:1}:{},vertexShader:vertex,fragmentShader:fragment,uniforms:{reconstruct:{value:$('#aa').checked},pitch:{value:pitch},camRot:{value:camRot},viewport:{value:viewport},proj:{value:camera.projectionMatrix},block:{value:.025},fiber:{value:['strands','lashes'].includes(group)?1:0},gloss:{value:group==='eyes'?.80:group==='mechanical'?.21:.025}}});
+ const defines=hasPlane?{LOCAL_PLANE:1}:{};
+ if(group==='mechanical'){
+   const fields=new Int8Array(await bytes('mechanical'+(coarse?'-lod':'')+'-field'));
+   if(fields.length!==32*n)throw Error('机械表面数据与体素数量不符');
+   const packed=new T.InterleavedBuffer(fields,32);
+   const styles=[['distanceLower',4,0],['distanceUpper',4,4],['fieldNormal',3,8],
+                 ['normalDx',3,11],['normalDy',3,14],['normalDz',3,17],['fieldColour',3,20],
+                 ['colourDx',3,23],['colourDy',3,26],['colourDz',3,29]];
+   for(const [name,width,offset] of styles)geo.setAttribute(name,new T.InterleavedBufferAttribute(packed,width,offset,false));
+   defines.MECHANICAL_FIELD=1;
+ }
+ const mat=new T.ShaderMaterial({defines,vertexShader:vertex,fragmentShader:fragment,uniforms:{reconstruct:{value:$('#aa').checked},pitch:{value:pitch},camRot:{value:camRot},viewport:{value:viewport},proj:{value:camera.projectionMatrix},block:{value:.025},fiber:{value:['strands','lashes'].includes(group)?1:0},gloss:{value:group==='eyes'?.80:group==='mechanical'?.21:.025}}});
  obj=new T.Points(geo,mat);obj.userData.ranges=Object.fromEntries(parts.map(p=>[p.id,[coarse?p.lodOffset:p.offset,coarse?p.lodCount:p.count]]));
  }else{
  const buf=await bytes('mesh'),dv=new DataView(buf),nv=parts.reduce((n,p)=>n+p.vertices,0),nf=parts.reduce((n,p)=>n+p.triangles,0);
@@ -80,7 +91,7 @@ async function object(group,level,source){
  const material=new T.ShaderMaterial({side:T.DoubleSide,vertexColors:true,
   uniforms:{camRot:{value:camRot},gloss:{value:group==='eyes'?.80:group==='mechanical'?.21:.025}},
   vertexShader:`varying vec3 rgb;varying vec3 norm;void main(){rgb=color;norm=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform mat3 camRot;uniform float gloss;varying vec3 rgb;varying vec3 norm;void main(){vec3 n=normalize(norm);${lighting}}`});
+  fragmentShader:`uniform mat3 camRot;uniform float gloss;varying vec3 rgb;varying vec3 norm;void main(){vec3 n=normalize(norm);vec3 albedo=rgb;${lighting}}`});
  obj=new T.Mesh(geo,material);obj.userData.ranges=ranges;
  }
  obj.visible=false;obj.frustumCulled=false;obj.userData.group=group;scene.add(obj);return obj;})();cache.set(key,promise);return promise;
@@ -147,7 +158,7 @@ async function init(){[model,tests]=await Promise.all([json('model'),json('conta
  const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.value=g;b.checked=selected.has(g);b.onchange=()=>{leave();b.checked?selected.add(g):selected.delete(g);$('#part').value='';refresh();};l.append(b,label);$('#layers').append(l);
  const opt=document.createElement('optgroup');opt.label=label;for(const p of model.parts.filter(p=>p.group===g)){opt.append(new Option(p.name.replace(/^GEO-(einar_)?/,''),p.id));}$('#part').append(opt);}
  for(const c of tests.cases)$('#test').add(new Option(c.name,c.id));
- const q=new URLSearchParams(location.search);setView(['face','profile','nape','back','hand'].includes(q.get('view'))?q.get('view'):'body');setMode('voxel');
+ const q=new URLSearchParams(location.search);setView(['face','profile','nape','back','hand','hydraulics'].includes(q.get('view'))?q.get('view'):'body');setMode('voxel');
  if(q.get('view')==='bones')$('#bones').click();if(tests.cases.some(c=>c.id===q.get('test'))){$('#test').value=q.get('test');await switchTest();}
 }
 init().catch(e=>{status.textContent='无法载入 '+e.message;console.error(e);});

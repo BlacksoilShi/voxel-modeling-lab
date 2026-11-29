@@ -9,6 +9,22 @@ attribute vec3 surface;
 attribute vec3 planeCode;
 varying vec4 plane;
 #endif
+#ifdef MECHANICAL_FIELD
+attribute vec4 distanceLower;
+attribute vec4 distanceUpper;
+attribute vec3 fieldNormal;
+attribute vec3 normalDx;
+attribute vec3 normalDy;
+attribute vec3 normalDz;
+attribute vec3 fieldColour;
+attribute vec3 colourDx;
+attribute vec3 colourDy;
+attribute vec3 colourDz;
+varying vec4 bottom, top;
+varying mat3 normalGradient, colourGradient;
+uniform bool reconstruct;
+uniform float block;
+#endif
 varying vec3 rgb;
 varying vec3 normalW;
 varying vec3 centerView;
@@ -21,6 +37,16 @@ void main() {
     gl_PointSize = max(2., ceil(1.733 * pitch * projectionMatrix[1][1] * viewport.y * .5) + 2.);
     rgb = ink;
     normalW = surface;
+#ifdef MECHANICAL_FIELD
+    bottom = distanceLower / 64.;
+    top = distanceUpper / 64.;
+    normalGradient = mat3(normalDx,normalDy,normalDz) / 127.;
+    colourGradient = mat3(colourDx,colourDy,colourDz) / 127.;
+    if (reconstruct && block < .99) {
+        normalW = fieldNormal / 127.;
+        rgb = (fieldColour + 128.) / 255.;
+    }
+#endif
 #ifdef LOCAL_PLANE
     vec2 xy = planeCode.xy / 127.;
     vec3 n = vec3(xy, 1. - abs(xy.x) - abs(xy.y));
@@ -35,7 +61,7 @@ float k = max(0., dot(n,key));
 float sky = .22 * (n.z * .5 + .5);
 float rim = .32 * max(0., dot(n, normalize(vec3(.6,.8,.55))));
 float spec = pow(max(0., dot(n, normalize(key+camRot[2]))), 44.);
-gl_FragColor = vec4(rgb * pow(vec3(.31+sky+.98*k+rim), vec3(.45)) + gloss*spec, 1.);`;
+gl_FragColor = vec4(albedo * pow(vec3(.31+sky+.98*k+rim), vec3(.45)) + gloss*spec, 1.);`;
 
 export const fragment = `
 uniform float pitch;
@@ -54,6 +80,38 @@ varying vec2 pixelCenter;
 varying vec4 plane;
 #endif
 
+#ifdef MECHANICAL_FIELD
+varying vec4 bottom, top;
+varying mat3 normalGradient, colourGradient;
+
+float distanceAt(vec3 p) {
+    vec3 u = clamp(p + .5, 0., 1.);
+    vec4 sides = mix(bottom,top,u.z);
+    return mix(mix(sides.x,sides.y,u.x),mix(sides.z,sides.w,u.x),u.y);
+}
+
+// Restrict the root search to the portion of this ray inside the occupied cell.
+// The middle sample also catches rays entering and leaving on the same side.
+bool surfaceHit(vec3 p, vec3 dir, float span, out float hit) {
+    float a=0., b=span;
+    float fa=distanceAt(p), fb=distanceAt(p+dir*b);
+    if (fa*fb>0.) {
+        float mid=.5*b, fm=distanceAt(p+dir*mid);
+        if (fa*fm>0.) return false;
+        b=mid;
+        fb=fm;
+    }
+    for(int i=0;i<3;i++){
+        float width=fa-fb;
+        hit=mix(a,b,abs(width)>.000001?clamp(fa/width,0.,1.):.5);
+        float value=distanceAt(p+dir*hit);
+        if (abs(value)<.0001) break;
+        if(fa*value<=0.) {b=hit;fb=value;} else {a=hit;fa=value;}
+    }
+    return true;
+}
+#endif
+
 void main() {
     vec2 mmPerSample = 2. / (vec2(proj[0][0], proj[1][1]) * viewport);
     vec3 origin = camRot * vec3((gl_FragCoord.xy - pixelCenter) * mmPerSample, 0.);
@@ -67,10 +125,25 @@ void main() {
     if (enter > leave) discard;
 
 #ifdef LOCAL_PLANE
-    if (reconstruct && block < .99 && plane.w >= -1.) {
+    bool usePlane = reconstruct && block < .99 && plane.w >= -1.;
+#ifdef MECHANICAL_FIELD
+    if (reconstruct && block < .99 && plane.w < -1.) discard;
+    if (reconstruct && block < .99 && bottom.x > -2.) {
+        // Cast in cell-local units to avoid loss of precision near grazing angles.
+        float hit;
+        vec3 entryPoint=(origin+ray*enter)/pitch;
+        if (!surfaceHit(entryPoint,ray,(leave-enter)/pitch,hit)) discard;
+        enter+=hit*pitch;
+        usePlane=false;
+    }
+#endif
+    if (usePlane) {
         // The narrow band stays inside the occupied box. Half a sample of
         // tolerance avoids cracks where adjacent fitted planes meet.
         float halfWidth = min(.35*pitch, .11*pitch + .5*mmPerSample.y);
+#ifdef MECHANICAL_FIELD
+        halfWidth = min(.15*pitch,.025*pitch+.2*mmPerSample.y);
+#endif
         float slope = dot(ray, plane.xyz);
         float distance = dot(origin, plane.xyz) - plane.w*pitch;
         if (abs(slope) < .00001) {
@@ -89,6 +162,14 @@ void main() {
                 (lo.y>lo.z ? vec3(0,-sign(ray.y),0) : vec3(0,0,-sign(ray.z)));
     vec3 strand = normalize(normalW+vec3(.0001));
     vec3 n = normalize(mix(strand,cube,block));
+    vec3 albedo=rgb;
+#ifdef MECHANICAL_FIELD
+    if (reconstruct && block < .99) {
+        vec3 local=clamp((origin+ray*enter)/pitch,vec3(-.5),vec3(.5));
+        n=normalize(normalW+normalGradient*local+vec3(.000001));
+        albedo=clamp(rgb+colourGradient*local,0.,1.);
+    }
+#endif
     if (fiber>.5 && block<.99) {
         vec3 v = camRot[2];
         vec3 radial = normalize(v-strand*dot(strand,v)+vec3(.0001));
