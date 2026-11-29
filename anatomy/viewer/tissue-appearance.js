@@ -42,10 +42,13 @@ function muscleCoordinates(geometry) {
 }
 
 const shared=new Map();
-let lipMask,lipRequest;
+let lipMask,portraitSkin,bodyGrain,lipRequest;
 export function loadLipMask(){
-  return lipRequest??=new T.TextureLoader().loadAsync('../data/outer-lip-mask.png').then(texture=>{
-    texture.flipY=false;lipMask=texture;return texture;
+  const loader=new T.TextureLoader();
+  return lipRequest??=Promise.all(['outer-lip-mask.png','portrait-skin.webp','portrait-grain.webp'].map(name=>loader.loadAsync('../data/'+name))).then(([mask,portrait,grainTile])=>{
+    mask.flipY=portrait.flipY=false;portrait.colorSpace=T.SRGBColorSpace;portrait.anisotropy=8;
+    grainTile.wrapS=grainTile.wrapT=T.RepeatWrapping;grainTile.anisotropy=4;
+    lipMask=mask;portraitSkin=portrait;bodyGrain=grainTile;return mask;
   }).catch(e=>{lipRequest=null;throw e;});
 }
 const noise=`
@@ -95,17 +98,51 @@ function finish(shader,kind){
   shader.vertexShader=(fiber?'attribute vec3 fiberCoord;varying vec3 tissueF;':'')+'varying vec3 tissueP,tissueN;\n'+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\ntissueP=position;tissueN=normal;'+(fiber?'tissueF=fiberCoord;':''));
-  if(kind==='outerSkin')shader.uniforms.lipMask={value:lipMask};
-  shader.fragmentShader=(kind==='outerSkin'?'uniform sampler2D lipMask;':'')+(fiber?'varying vec3 tissueF;':'')+'varying vec3 tissueP,tissueN;\n'+noise+shader.fragmentShader;
+  if(kind==='outerSkin'){shader.uniforms.lipMask={value:lipMask};shader.uniforms.portraitSkin={value:portraitSkin};shader.uniforms.bodyGrain={value:bodyGrain};}
+  shader.fragmentShader=(kind==='outerSkin'?'uniform sampler2D lipMask,portraitSkin,bodyGrain;':'')+(fiber?'varying vec3 tissueF;':'')+'varying vec3 tissueP,tissueN;\n'+noise+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat detailHeight=0.;'+(fiber?muscle:skin)+(kind==='outerSkin'?`
+    float angle=atan(tissueP.x+.65,-tissueP.y-84.);
+    vec2 headUV=vec2(.5+angle/6.2831853,(1660.-tissueP.z)/300.);
+    vec4 scan=texture2D(portraitSkin,headUV);
+    float fade=smoothstep(1388.,1441.,tissueP.z)*(1.-smoothstep(2.02,2.56,abs(angle)));
+    float faceX=abs(tissueP.x+.65);
+    // Leave the recipient's lid openings, eyebrows and lip boundary in their own positions.
+    vec2 orbit=vec2((faceX-30.)/18.,(tissueP.z-1518.)/8.5);
+    vec2 brow=vec2((faceX-30.)/24.,(tissueP.z-1537.)/6.);
+    float front=1.-smoothstep(-151.,-125.,tissueP.y);
+    fade*=mix(1.,smoothstep(.8,1.42,length(orbit))*smoothstep(.74,1.30,length(brow)),front);
+    vec2 lips=vec2((tissueP.x+.65)/28.,(tissueP.z-1457.)/12.);
+    fade*=mix(1.,.80+.20*smoothstep(.83,1.2,length(lips)),front);
+    vec3 complexion=scan.rgb*vec3(1.05,.99,.96);
+    diffuseColor.rgb=mix(diffuseColor.rgb,complexion,fade*.85);
+    detailHeight+=fade*(scan.a-.5)*.64;
+    vec2 nostril=vec2((faceX-8.1)/3.55,(tissueP.z-1481.-.10*faceX)/1.75);
+    float cavity=exp(-.57*dot(nostril,nostril))*front;
+    diffuseColor.rgb*=1.-.57*cavity;
+    float mouthZ=1457.15-.045*faceX+.35*cos(faceX*.21);
+    float crease=exp(-.5*pow((tissueP.z-mouthZ)/.73,2.))*(1.-smoothstep(16.,25.,faceX))*front;
+    diffuseColor.rgb*=1.-.19*crease;
+    // Subtle broken pigmentation and relief on the neck, torso and limbs.
+    vec3 texP=tissueP*.053;
+    vec2 shift=.11*drift;
+    vec3 bodyDetail=texture2D(bodyGrain,texP.yz+shift).rgb*weights.x+
+                    texture2D(bodyGrain,texP.xz+shift).rgb*weights.y+
+                    texture2D(bodyGrain,texP.xy+shift).rgb*weights.z;
+    detailHeight+=(bodyDetail.g-.5)*.11;
+    diffuseColor.rgb*=1.+(bodyDetail.rbr-.5)*vec3(.030,.041,.045);
+    float mottling=grain(tissueP.xz*.041+grain(tissueP.yz*.063))-.5;
+    diffuseColor.rgb*=1.+vec3(.052,.088,.099)*mottling*(1.-fade);
     vec2 uvLip=(tissueP.xz-vec2(-27.,1448.))/vec2(53.,18.);
     // Clamp-to-edge sampling repeats tinted border texels beyond the lip rectangle.
     vec2 edgeMm=min(uvLip,1.-uvLip)*vec2(53.,18.);
     float footprint=smoothstep(0.,.5,min(edgeMm.x,edgeMm.y));
     float lip=footprint*(1.-smoothstep(-173.,-166.,tissueP.y))*texture2D(lipMask,uvLip).r;
-    diffuseColor.rgb*=mix(vec3(1.),vec3(.86,.56,.60),lip);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.96,.82,.84),lip);
     detailHeight+=.004*lip*filteredWave(tissueP.x*12.+tissueP.z*.7);
   `:''));
+  if(kind==='outerSkin')shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    float tZone=exp(-.5*pow((tissueP.x+.65)/23.,2.)-.5*pow((tissueP.z-1510.)/58.,2.))*front;
+    roughnessFactor=clamp(.67-.19*tZone-.11*lip+.065*bodyDetail.g,.40,.79);`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     vec3 ax=dFdx(-vViewPosition),ay=dFdy(-vViewPosition);
     vec3 sx=cross(ay,normal),sy=cross(normal,ax);float det=dot(ax,sx);
@@ -123,19 +160,23 @@ export function surfaceMaterial(kind,tint,geometry){
 }
 export function outerMaterial(p,geometry){
   if(p.id==='FJ2814')return pickOnlyMaterial;
-  if(p.group==='skin')return surfaceMaterial('outerSkin','#d2a78a',geometry);
+  if(p.group==='skin'||p.id==='FJ2811')return surfaceMaterial('outerSkin','#d2a78a',geometry);
+  if(p.id==='FJ2813'){
+    if(!shared.has('hairCap'))shared.set('hairCap',new T.MeshStandardMaterial({color:'#352b26',roughness:.68}));
+    return shared.get('hairCap');
+  }
   if(p.group!=='sensory')return null;
   const name=p.name.toLowerCase();
   if(/tarsal plate|anterior chamber/.test(name))return pickOnlyMaterial;
   if(name.includes('cornea')){
-    if(!shared.has('cornea'))shared.set('cornea',new T.MeshPhongMaterial({color:0,specular:0xffffff,shininess:105,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.40}));
+    if(!shared.has('cornea'))shared.set('cornea',new T.MeshPhongMaterial({color:0,specular:0xffffff,shininess:240,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.22}));
     return shared.get('cornea');
   }
   let tint='#cf9d87',opacity=1,roughness=.64;
   if(/cornea|anterior chamber|vitreous/.test(name)){tint='#e5edf2';opacity=name.includes('cornea')?.06:.014;roughness=.14;}
   else if(name.includes('sclera'))tint='#e4dbcd';
-  else if(name.includes('iris')){tint='#543924';roughness=.42;}
-  else if(/lens|choroid|retina/.test(name))tint='#211e1b';
+  else if(name.includes('iris')){tint='#654732';roughness=.82;}
+  else if(/lens|choroid|retina/.test(name)){tint='#0e0d0c';roughness=.94;}
   const key=tint+opacity;
   if(!shared.has(key)){
     const material=new T.MeshStandardMaterial({color:tint,roughness,transparent:opacity<1,opacity,depthWrite:opacity===1});
@@ -146,7 +187,9 @@ export function outerMaterial(p,geometry){
           vec2 iris=vec2(abs(eyePos.x+.6)-30.35,eyePos.z-1517.75);
           float r=length(iris),a=atan(iris.y,iris.x);
           float ray=.12*cos(49.*a+1.5*sin(11.*a)+1.2*r)+.08*sin(101.*a-.8*r);
-          diffuseColor.rgb*=1.15+ray-.58*smoothstep(5.1,6.35,r);
+          float limbus=smoothstep(4.9,6.2,r);
+          diffuseColor.rgb*=1.25+ray-.72*limbus;
+          diffuseColor.rgb=mix(vec3(.004,.0025,.0018),diffuseColor.rgb,smoothstep(2.15,2.55,r));
         `);
       };material.customProgramCacheKey=()=>'outer-iris';
     }

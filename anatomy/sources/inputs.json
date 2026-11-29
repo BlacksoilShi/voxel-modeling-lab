@@ -1750,5 +1750,23 @@
     "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA52748.stl",
     "sha256": "e0321ce797a06e8e14fea22261084262cf28099172224e22f44a60d66c42a888",
     "bytes": 1082984
+  },
+  {
+    "path": "portrait/LeePerrySmith.glb",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/models/gltf/LeePerrySmith/LeePerrySmith.glb",
+    "sha256": "402b8a8ac9f03232e6d64b5962929703a069daf99d3c49ac8eb0e48bedc9c576",
+    "bytes": 404976
+  },
+  {
+    "path": "portrait/Map-COL.jpg",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/models/gltf/LeePerrySmith/Map-COL.jpg",
+    "sha256": "e976d73b31407f8d0967412bf468019ed26a5d5a32cf5811aabff7e816458a65",
+    "bytes": 148269
+  },
+  {
+    "path": "portrait/Infinite-Level_02_Disp_NoSmoothUV-4096.jpg",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/models/gltf/LeePerrySmith/Infinite-Level_02_Disp_NoSmoothUV-4096.jpg",
+    "sha256": "937dea3ab1adea4624c9743ea0653fcb022235e6dcdebfb6e739b93f9d2a5cef",
+    "bytes": 752389
   }
 ]

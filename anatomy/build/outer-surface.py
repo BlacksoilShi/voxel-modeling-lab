@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from portrait_geometry import face_depth, lid_margins, drape_lid
 
 DATA=Path(__file__).resolve().parents[1]/'data'
 
@@ -41,6 +42,37 @@ def refine(part):
     normals=np.vstack((normal,unit(normal[a]+normal[b])))
     u,w,y=(inverse.reshape(-1,3)+len(pos)).T;a,b,c=faces.T
     f=np.stack((a,u,y,u,b,w,y,w,c,u,w,y),axis=1).reshape(-1,3)
+    if part['id']=='FJ2810':
+        x,y,z=v.T.copy()
+        front=np.clip((-143-y)/12,0,1)
+        region=(z>1424)&(z<1551)&(front>0)
+        v[region,1]-=front[region]*face_depth(x[region],z[region])
+        # Restore modeled lid rolls along the actual aperture, preserving its corners.
+        for side,upper,curve in lid_margins():
+            xx,yy,zz=curve.T
+            sel=(x>=xx.min())&(x<=xx.max())&(abs(z-1518)<20)&(y<-140)
+            xc=x[sel];zc=np.interp(xc,xx,zz);yc=np.interp(xc,xx,yy)
+            weight=np.exp(-.5*((y[sel]-yc)/4.5)**2)*np.sin(np.pi*(xc-xx.min())/np.ptp(xx))**.7
+            dz=z[sel]-zc
+            rim=np.exp(-.5*(dz/3.1)**2)*np.exp(-.5*((y[sel]-yc)/5.5)**2)
+            v[sel,2]+=rim*np.interp(xc,xx,drape_lid(side,upper,curve))
+            v[sel,1]-=weight*(1.05*np.exp(-.5*((dz-(1.2 if upper else -.5))/1.55)**2)-.88*np.exp(-.5*((dz-(4.5 if upper else -4.1))/1.12)**2))
+        # Recompute local lighting normals from the sculpted face, including shared edges.
+        tri=v[f];fn=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+        local=np.zeros_like(v)
+        for col in f.T:np.add.at(local,col,fn)
+        normals[region]=unit(local[region])
+    if part['id']=='FJ2811':
+        x,y,z=v.T.copy()
+        u=(y+84.7+.16*(z-1507.5))/15.7;h=(z-1508)/25.5
+        ring=np.hypot(u,h)
+        relief=2.65*np.exp(-.5*((ring-.86)/.095)**2)-2.25*np.exp(-.5*((ring-.49)/.24)**2)
+        relief+=1.9*np.exp(-.5*((u-.1-.27*h)/.12)**2-.5*((h+.02)/.64)**2)
+        outward=np.clip((normals[:,0]*np.sign(x)+.1)/.8,0,1)
+        v[:,0]+=.36*np.sign(x)*relief*outward*np.clip(1.6-ring,0,1)
+        tri=v[f];fn=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);local=np.zeros_like(v)
+        for col in f.T:np.add.at(local,col,fn)
+        normals=unit(local)
     lo=np.floor(v.min(0));q=np.rint((v-lo)*32);assert q.max()<65536
     raw=struct.pack('<II3f',len(v),len(f),*lo)+q.astype('<u2').tobytes()+np.rint(normals*127).astype('i1').tobytes()+f.astype('<u4' if len(v)>=65536 else '<u2').tobytes()
     (DATA/f"outer-{part['id']}.gz").write_bytes(gzip.compress(raw,6,mtime=0))
@@ -48,4 +80,4 @@ def refine(part):
 
 if __name__=='__main__':
     for p in json.loads((DATA/'anatomy.json').read_text())['parts']:
-        if p['id'] in ('FJ2810','FJ2813','FJ2814'):refine(p)
+        if p['id'] in ('FJ2810','FJ2811','FJ2813','FJ2814'):refine(p)

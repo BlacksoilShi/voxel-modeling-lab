@@ -2,7 +2,7 @@ import * as T from 'three';
 import {contactDetail,detailNormals,sourceGeometry,voxelPatch,surfacePlane,specimenRows,nativePlane,nativePatch} from './atlas-detail.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {surfaceMaterial,outerMaterial,loadOuterSurface,loadLipMask,pickOnlyMaterial} from './tissue-appearance.js';
-import {loadGroom} from './groom.js';
+import {loadGroom,loadLocks} from './groom.js';
 import {Exterior,solidLabels} from './exterior-grid.js';
 import {makeHair} from './hair.js';
 import {createLatticeView} from './lattice-material.js';
@@ -44,7 +44,7 @@ ctl.addEventListener('start',()=>spinState(false));
 const regionViews={
  solid:{full:['全身',[0,-90,785],1850,[.2,-1,.02]],face:['正面',[0,-91,1530],285,[0,-1,0]],side:['侧面',[0,-91,1530],285,[1,0,0]],back:['背面',[0,-91,1530],285,[0,1,0]],nose:['鼻唇',[0,-184,1475],92,[.7,-1,.04]],ear:['耳廓',[73,-85,1510],86,[1,.22,.02]],locks:['后脑发束',[18,15,1550],94,[.4,1,.18]],hand:['手部',[270,-128,735],185,[.66,.85,.09]]},
  body:{full:['全身',...bookmarks.body],face:['面肌正面',[0,-116,1518],245,[0,-1,0]],faceSide:['面肌侧面',[0,-109,1518],245,[1,-.12,0]],chest:['肩胸',[0,-94,1273],372,[.22,-1,.12]],abdomen:['腹部正中',[0,-164,984],459,[0,-1,0]],arm:['前臂',[211,-84,988],210,[.75,-1,.17]],thigh:['大腿外侧',[-124,-75,638],690,[-1,-.06,.015]],leg:['膝周',[101,-66,401],225,[.45,-1,.06]]},
- outer:{full:['全身',...bookmarks.outer],face:['面部',[0,-144,1510],228,[.24,-1,.08]],brow:['眉发际',[22,-160,1553],82,[.23,-1,.16]],hand:['手背',[270,-128,737],185,[.66,.85,.09]]},
+ outer:{full:['全身',...bookmarks.outer],face:['面部',[0,-120,1523],257,[.24,-1,.06]],side:['侧脸',[0,-90,1525],260,[1,-.045,.015]],back:['后脑',[0,-80,1530],260,[.15,1,.06]],mouth:['鼻唇',[0,-180,1476],94,[.27,-1,-.03]],brow:['眉发际',[22,-160,1553],82,[.23,-1,.16]],hand:['手背',[270,-128,737],185,[.66,.85,.09]]},
  hairMicro:{bundle:['整束'],roots:['发根'],shaft:['单根']}
 };
 const groomMeshes=new Map(),groomLoads=new Map(),outerSurfaces=new Map(),outerLoads=new Map();
@@ -219,16 +219,17 @@ async function refresh(){
  }
  const gen=++loadGen,visible=parts.filter(allowed);
  for(const m of groomMeshes.values())m.visible=false;
- const groomParts=mode==='outer'&&!focused&&hdOn()&&display==='surface'&&active.has('hair')&&camera.position.distanceTo(ctl.target)<1450?['FJ2813','FJ2812']:[];
+ const outerView=mode==='outer'&&!focused&&hdOn()&&display==='surface';
+ const exterior=outerView&&camera.position.distanceTo(ctl.target)<1450;
+ const groomParts=outerView&&active.has('hair')?(exterior?['FJ2813','FJ2812','locks','loose','lashes']:['farLocks']):[];
  for(const id of groomParts){
-   if(!groomLoads.has(id))groomLoads.set(id,loadGroom(id).then(g=>{g.visible=false;scene.add(g);groomMeshes.set(id,g);}).catch(e=>{groomLoads.delete(id);throw e;}));
+   if(!groomLoads.has(id))groomLoads.set(id,(id==='locks'||id==='farLocks'?loadLocks(id==='farLocks'):loadGroom(id)).then(g=>{g.visible=false;scene.add(g);groomMeshes.set(id,g);}).catch(e=>{groomLoads.delete(id);throw e;}));
  }
- const exterior=mode==='outer'&&!focused&&hdOn()&&display==='surface'&&camera.position.distanceTo(ctl.target)<1450;
- const refine=exterior?visible.filter(p=>['FJ2810','FJ2813'].includes(p.id)):[];
+ const refine=exterior?visible.filter(p=>['FJ2810','FJ2811','FJ2813'].includes(p.id)):[];
  for(const p of refine){
    if(!outerLoads.has(p.id))outerLoads.set(p.id,loadOuterSurface(p.id).then(g=>outerSurfaces.set(p.id,g)).catch(e=>{outerLoads.delete(p.id);throw e;}));
  }
- await Promise.all([...(mode==='body'&&!focused&&display==='surface'?[loadBodyFit()]:[]),...groomParts.map(id=>groomLoads.get(id)),...refine.map(p=>outerLoads.get(p.id)),...(mode==='outer'&&hdOn()&&active.has('skin')?[loadLipMask()]:[])]);
+ await Promise.all([...(mode==='body'&&!focused&&display==='surface'?[loadBodyFit()]:[]),...groomParts.map(id=>groomLoads.get(id)),...refine.map(p=>outerLoads.get(p.id)),...(mode==='outer'&&hdOn()&&(active.has('skin')||active.has('sensory'))?[loadLipMask()]:[])]);
  if(gen!==loadGen)return;
  for(const id of groomParts)groomMeshes.get(id).visible=true;for(const m of meshes.values())m.visible=false;
  $status.hidden=false;$status.textContent='加载 '+visible.length+' 个结构…';const keys=[...new Map(visible.map(p=>[p.storageGroup+p.mesh[0],p])).values()];await Promise.all(keys.map(loadShard));
@@ -252,7 +253,7 @@ async function refresh(){
  if(display==='surface'&&quality&&enriched.length)$('legend').textContent=focused?(donor?(donor==='female'?'女性':'男性')+'标本 · 0.25 mm 重建':'配准高清原面')+' · '+focusedHD(focused).triangles.toLocaleString()+' 个三角面':'接触轮廓保持 · '+enriched.length+' 个部件使用高清表面法线 · 点击结构可近看原面';
  if(!focused&&display==='surface'&&quality){
   if(mode==='body'&&active.has('muscular'))$('legend').textContent='图谱肌骨 · 肌束纹理为程序示意';
-  if(mode==='outer')$('legend').textContent=groomParts.length?'图谱皮肤 · 程序毛孔、头发与眉毛单丝':'图谱外皮 · 选择面部或眉发际可看单丝';
+  if(mode==='outer')$('legend').textContent=exterior&&groomParts.length?'扫描皮纹 · 三维发束与睫毛':'图谱外皮 · 选择面部或眉发际可看单丝';
  }
  if(display==='slice')await section();
 }
@@ -262,7 +263,7 @@ let micro=null,microPromise=null;async function preset(k,subject=null,sample=nul
  for(const m of groomMeshes.values())m.visible=false;
  ctl.zoomToCursor=!subject&&!!regionViews[k];ctl.minDistance=k==='hairMicro'?.16:2;renderer.shadowMap.enabled=k==='hairMicro';
  const keyLight=studioLights[0];keyLight.castShadow=k==='hairMicro';
- if(k!=='hairMicro'){keyLight.position.set(-1,-2,3);keyLight.target.position.set(0,0,0);keyLight.target.updateMatrixWorld();}
+ if(k!=='hairMicro'){if(k==='outer')keyLight.position.set(-1.25,-2.6,1.4);else keyLight.position.set(-1,-2,3);keyLight.target.position.set(0,0,0);keyLight.target.updateMatrixWorld();}
  if(micro)micro.group.visible=false;patchGen++;if(patch){scene.remove(patch);patch.geometry.dispose();patch.material.dispose();patch=null}mode=k;$('snap').value='rest';active=new Set(k==='body'&&allLayers?Object.keys(themes):presets[k][1]);focused=selected=subject;lastHit=null;if(subject)active=new Set([subject.group]);$('inspect').hidden=true;display='surface';playing=beating=driving=false;pose.yaw.value=pose.breath.value=0;setAngle(0);pumpTime=0;pumpBeats=0;if(k==='neck')lattice('neck').update(0);phase(0);buttons();viewControls();if(k==='hairMicro'){++loadGen;for(const m of meshes.values())m.visible=false;$status.hidden=false;$status.textContent='加载头皮微区…';if(!microPromise)microPromise=makeHair();micro=await microPromise;if(mode!==k)return;if(!micro.group.parent)scene.add(micro.group);micro.group.visible=true;useRegion();
  const origin=toV(micro.center);keyLight.position.copy(origin).add(toV([-10,-15,18]));keyLight.target.position.copy(origin);keyLight.target.updateMatrixWorld();
  keyLight.shadow.mapSize.set(2048,2048);Object.assign(keyLight.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:8,far:45});keyLight.shadow.camera.updateProjectionMatrix();keyLight.shadow.normalBias=.008;keyLight.shadow.bias=-.00007;renderer.shadowMap.needsUpdate=true;
@@ -275,8 +276,8 @@ let driving=false;function viewControls(){
  $('quality').hidden=mode==='solid';
  for(const el of $('layers').querySelectorAll('input'))el.disabled=mode==='solid'&&!['hair','skin','sensory'].includes(el.value);
  const close=(!!focused||['body','outer','hairMicro'].includes(mode))&&display==='surface';
- skyLight.intensity=close?.73:1.45;
- [studioLights[0].intensity,studioLights[1].intensity,studioLights[2].intensity]=close?[2,.38,.92]:[2.5,.8,1.15];
+ skyLight.intensity=mode==='outer'?1.08:close?.73:1.45;
+ [studioLights[0].intensity,studioLights[1].intensity,studioLights[2].intensity]=mode==='outer'?[1.72,.54,.70]:close?[2,.38,.92]:[2.5,.8,1.15];
  $('donorWrap').hidden=!focused||!Object.keys(varieties(focused)).length||display!=='surface';
  if(focused){for(const o of $('donor').options)o.disabled=o.value!=='atlas'&&!varieties(focused)[o.value];$('donor').value=donor||'atlas';}
  $('quality').disabled=mode==='hairMicro'||display!=='surface';for(const k of ['surface','slice','patch'])$(k).disabled=mode==='hairMicro';const isNeck=mode==='neck';$('neckSource').hidden=!isNeck;$('views').hidden=!['neck','heart'].includes(mode)||display!=='surface';$('coupled').hidden=!['neck','breath'].includes(mode)||display!=='surface';$('drive').textContent=driving?'暂停':isNeck?'播放转头':'播放呼吸';$('driveLabel').textContent=isNeck?'头颈转角':'吸气幅度';$('driveRange').min=isNeck?-45:0;$('driveRange').max=isNeck?45:100;$('driveRange').value=isNeck?pose.yaw.value*180/Math.PI:pose.breath.value*100;$('driveValue').textContent=(+$('driveRange').value).toFixed(1)+(isNeck?'°':'%');for(const k of ['surface','slice','patch'])$(k).setAttribute('aria-pressed',k===display);$('section').hidden=display!=='slice';canvas.hidden=display==='slice';$('motion').hidden=mode!=='arm'||display!=='surface';$('pump').hidden=mode!=='heart'||display!=='surface';$('sectionControls').hidden=display!=='slice';$('play').textContent=playing?'暂停动捕':'播放实测屈肘';$('beat').textContent=beating?'暂停心动':'播放心动';dirty=true}

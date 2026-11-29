@@ -1,0 +1,96 @@
+"""Shared millimetre-space shapes for the textured exterior and solid voxel head."""
+from functools import lru_cache
+import gzip
+import struct
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.ndimage import gaussian_filter1d
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from serve import parts,plane
+
+DATA=ROOT/'data'
+PART={p['id']:(i,p) for i,p in enumerate(parts)}
+
+def bell(x,mid,width):
+    return np.exp(-.5*((x-mid)/width)**2)
+
+@lru_cache(maxsize=1)
+def scanned_relief():
+    return np.load(DATA/'portrait-face-relief.npy',allow_pickle=False)/512
+
+def scan_depth(x,z):
+    field=scanned_relief()
+    u=np.clip((x+48)*2,0,field.shape[1]-1.001);v=np.clip((z-1424)*2,0,field.shape[0]-1.001)
+    a=u.astype(int);b=v.astype(int);u=u-a;v=v-b
+    return (1-v)*((1-u)*field[b,a]+u*field[b,a+1])+v*((1-u)*field[b+1,a]+u*field[b+1,a+1])
+
+def face_depth(x,z):
+    ax=np.abs(x+.7);delta=np.zeros_like(x)
+    mouth=1457.5+.7*np.cos(ax*.18)-.06*ax
+    delta+=bell(x,-.7,15)*(2.65*bell(z,mouth-2.45,1.4)-2.1*bell(z,mouth,1.0))
+    delta+=2.95*bell(ax,6.3,5.8)*bell(z,mouth+2.7,1.55)
+    delta+=1.2*bell(ax,3.6,1.6)*bell(z,1468.5,4.8)
+    delta-=1.35*bell(ax,23,2.8)*bell(z,mouth,2.0)
+    delta+=3.1*bell(ax,1.,6.1)*bell(z,1487.5,4.1)
+    delta+=2.9*bell(ax,12.7,3.3)*bell(z,1483.0,3.6)
+    delta-=4.8*bell(ax,8.4,2.4)*bell(z,1481.1+.12*ax,1.7)
+    delta-=1.65*bell(ax,16.8,1.45)*bell(z,1486.,4.0)
+    delta+=1.65*bell(ax,32,10)*bell(z,1500,5.8)
+    delta+=.85*bell(ax,30,12)*bell(z,1535.5,5.6)
+    delta+=2.2*bell(ax,30,15)*bell(z,1528.4,3.8)
+    delta+=1.55*bell(x,-.7,13)*bell(z,1436,4.1)
+    delta-=.9*bell(ax,22.+(1478-z)*.36,1.8)*bell(z,1466,13)
+    # Blend the measured lip and alar relief into the existing sculpt.
+    transfer=np.maximum(bell(ax,0,20)*bell(z,1457,9),bell(ax,0,15)*bell(z,1485,8))
+    return delta*(1-.86*transfer)+scan_depth(x,z)*.96
+
+def drape_lid(side,upper,curve):
+    xx=curve[:,0]
+    weight=np.sin(np.pi*(xx-xx.min())/np.ptp(xx))**.75
+    return weight*(-1.8 if upper else .45)
+
+def lid_margins():
+    # Locate the opening between the atlas eyelids in anterior skin, independently
+    # on both sides; trace the upper and lower margins as additional solid rims.
+    i,p=PART['FJ2810'];s=p['scale']
+    xs=np.arange(-46,46,.25)+.125;zs=np.arange(1507,1529,.25)+.125
+    surface=np.full((len(zs),len(xs)),np.nan)
+    for j,z in enumerate(zs):
+        rows=np.frombuffer(plane(i,z),'i2').reshape(-1,4)/s
+        for x,length,y,_ in rows[rows[:,2]<-145]:
+            use=(xs>=x)&(xs<x+length)&np.isnan(surface[j])
+            surface[j,use]=y
+    for side in (-1,1):
+        for upper in (False,True):
+            pts=[]
+            for j,x in enumerate(xs):
+                if not 15<side*x<45:continue
+                gap=np.flatnonzero(np.isnan(surface[:,j]))
+                if len(gap)<3 or gap[0]==0 or gap[-1]==len(zs)-1:continue
+                k=gap[-1]+1 if upper else gap[0]-1
+                pts.append([x,surface[k,j]-.55,zs[k]+(-.20 if upper else .15)])
+            pts=gaussian_filter1d(np.asarray(pts),2.2,axis=0)
+            yield side,upper,pts
+
+def hair_locks():
+    raw=gzip.decompress((DATA/'groom-FJ2813.gz').read_bytes());n,steps,*lo=struct.unpack_from('<II3f',raw)
+    guides=np.frombuffer(raw,'<u2',n*steps*3,20).reshape(n,steps,3)/128+lo
+    rng=np.random.default_rng(731);used=set()
+    for idx in rng.permutation(n):
+        g=guides[idx];key=tuple(np.floor(g[0]/5).astype(int))
+        if key in used or np.linalg.norm(g[-1]-g[0])<5:continue
+        used.add(key)
+        t=np.linspace(0,1,steps);nrm=g-np.array([-.7,-70,1544]);nrm[:,2]*=.82;nrm/=np.linalg.norm(nrm,axis=1)[:,None]
+        width=rng.uniform(.85,2.25);lift=rng.uniform(1.3,4.3);tip=rng.uniform(2.2,7.)
+        d=g[-1]-g[-4];d/=max(np.linalg.norm(d),.001)
+        c=g+nrm*(lift*np.sin(t*np.pi*.85)-.65*(1-t))[:,None]+d*(tip*t**3)[:,None]
+        crown=np.clip((g[0,2]-1532)/92,0,1)
+        front=np.clip((-g[0,1]-45)/100,0,1)
+        sweep=np.array([.9,-.32,.12]);tangent=sweep-nrm*(nrm@sweep)[:,None]
+        c+=crown*(.45+.55*front)*(tangent*(12*t**1.45)[:,None]+nrm*(2.8*np.sin(np.pi*t))[:,None])
+        taper=np.maximum(.14,np.sin((.12+t*.88)*np.pi)**.65)
+        yield c,nrm,width*taper

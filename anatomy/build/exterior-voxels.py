@@ -7,7 +7,7 @@ import struct
 import sys
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from portrait_geometry import bell, face_depth, lid_margins, drape_lid, hair_locks
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -42,25 +42,12 @@ def baseline(z,origin,shape,scale):
         result[mask]=label
     return result
 
-def bell(x,mid,width):return np.exp(-.5*((x-mid)/width)**2)
 def sculpt_face(vol,z,origin,scale):
     xs=origin[0]+(np.arange(vol.shape[1])+.5)/scale
     # Move the anterior skin/lip columns. Keep the inner and outer walls connected.
     if 1430<z<1547:
         end=int((-143-origin[1])*scale);front=vol[:end]
-        x=xs;ax=np.abs(x+.7);delta=np.zeros_like(x)
-        mouth=1457.5+.7*np.cos(ax*.18)-.06*ax
-        delta+=bell(x,-.7,15)*(2.65*bell(z,mouth-2.45,1.4)-2.1*bell(z,mouth,1.0))
-        delta+=2.95*bell(ax,6.3,5.8)*bell(z,mouth+2.7,1.55)
-        delta+=1.2*bell(ax,3.6,1.6)*bell(z,1468.5,4.8)
-        delta-=1.35*bell(ax,23,2.8)*bell(z,mouth,2.0)
-        delta+=3.1*bell(ax,1.,6.1)*bell(z,1487.5,4.1)
-        delta+=2.9*bell(ax,12.7,3.3)*bell(z,1483.0,3.6)
-        delta-=4.8*bell(ax,8.4,2.4)*bell(z,1481.1+.12*ax,1.7)
-        delta-=1.65*bell(ax,16.8,1.45)*bell(z,1486.,4.0)
-        delta+=1.65*bell(ax,32,10)*bell(z,1500,5.8)
-        delta+=1.8*bell(ax,30,12)*bell(z,1534.9,4.8)
-        delta+=1.55*bell(x,-.7,13)*bell(z,1436,4.1)
+        delta=face_depth(xs,z)
         # Only shift the local anterior layer. Preserve posterior anatomy.
         for offset in np.unique(np.rint(delta*scale).astype(int)):
             if offset==0:continue
@@ -90,48 +77,26 @@ def sculpt_face(vol,z,origin,scale):
                     line=vol[j,lo:hi];line[line==4]=0
 
 def make_lids(origin,scale,depth):
-    # Locate the opening between the atlas eyelids in anterior skin, independently
-    # on both sides; trace the upper and lower margins as additional solid rims.
-    i,p=PART['FJ2810'];s=p['scale']
-    xs=np.arange(-46,46,.25)+.125;zs=np.arange(1507,1529,.25)+.125
-    surface=np.full((len(zs),len(xs)),np.nan)
-    for j,z in enumerate(zs):
-        rows=np.frombuffer(plane(i,z),'i2').reshape(-1,4)/s
-        for x,length,y,_ in rows[rows[:,2]<-145]:
-            use=(xs>=x)&(xs<x+length)&np.isnan(surface[j])
-            surface[j,use]=y
     layers=[[] for _ in range(depth)]
-    for side in (-1,1):
-        for upper in (False,True):
-            pts=[]
-            for j,x in enumerate(xs):
-                if not 15<side*x<45:continue
-                gap=np.flatnonzero(np.isnan(surface[:,j]))
-                if len(gap)<3 or gap[0]==0 or gap[-1]==len(zs)-1:continue
-                k=gap[-1]+1 if upper else gap[0]-1
-                pts.append([x,surface[k,j]-.55,zs[k]+(-.20 if upper else .15)])
-            pts=gaussian_filter1d(np.asarray(pts),2.2,axis=0)
-            for a,b in zip(pts[::3],pts[3::3]):
+    for side,upper,pts in lid_margins():
+        pts[:,1]-=face_depth(pts[:,0],pts[:,2])
+        drift=drape_lid(side,upper,pts)
+        for fraction in (0.,.5,1.):
+            strip=pts.copy()
+            strip[:,2]+=drift*fraction
+            for a,b in zip(strip[::3],strip[3::3]):
                 r=1.05 if upper else .82
                 for iz in range(int((min(a[2],b[2])-r-origin[2])*scale),int((max(a[2],b[2])+r-origin[2])*scale)+1):
                     layers[iz].append((a,b,np.array([0.,-1.,0.]),r,r))
     return layers
 
 def make_locks(origin,scale,depth):
-    raw=gzip.decompress((DATA/'groom-FJ2813.gz').read_bytes());n,steps,*lo=struct.unpack_from('<II3f',raw)
-    guides=np.frombuffer(raw,'<u2',n*steps*3,20).reshape(n,steps,3)/128+lo
-    rng=np.random.default_rng(731);slices=[[] for _ in range(depth)];used=set();count=0
-    for idx in rng.permutation(n):
-        g=guides[idx];key=tuple(np.floor(g[0]/5).astype(int))
-        if key in used or np.linalg.norm(g[-1]-g[0])<5:continue
-        used.add(key);count+=1
-        t=np.linspace(0,1,steps);nrm=g-np.array([-.7,-70,1544]);nrm[:,2]*=.82;nrm/=np.linalg.norm(nrm,axis=1)[:,None]
-        width=rng.uniform(.85,2.25);lift=rng.uniform(1.3,4.3);tip=rng.uniform(2.2,7.)
-        d=g[-1]-g[-4];d/=max(np.linalg.norm(d),.001)
-        c=g+nrm*(lift*np.sin(t*np.pi*.85)-.65*(1-t))[:,None]+d*(tip*t**3)[:,None]
-        taper=np.maximum(.14,np.sin((.12+t*.88)*np.pi)**.65)
-        for k in range(steps-1):
-            a,b=c[k],c[k+1];normal=nrm[k];rad=width*taper[k];thick=.53*rad+.14
+    slices=[[] for _ in range(depth)]
+    count=0
+    for c,nrm,widths in hair_locks():
+        count+=1
+        for k in range(len(c)-1):
+            a,b=c[k],c[k+1];normal=nrm[k];rad=widths[k];thick=.53*rad+.14
             zmin=int(np.floor((min(a[2],b[2])-rad-.3-origin[2])*scale));zmax=int(np.ceil((max(a[2],b[2])+rad+.3-origin[2])*scale))
             for iz in range(max(0,zmin),min(depth,zmax+1)):slices[iz].append((a,b,normal,rad,thick))
     return slices,count
@@ -170,7 +135,7 @@ class Pack:
         return dict(origin=origin.tolist(),size=shape,scale=s,occupied=self.cells,mixed=self.mixed)
 
 def build(zone):
-    if zone=='head':origin=np.array([-96,-216,1412]);shape=[768,1032,992];s=4
+    if zone=='head':origin=np.array([-96,-216,1412]);shape=[768,1032,1024];s=4
     else:origin=np.array([-340,-252,-80]);shape=[1360,608,2984];s=2
     w,h,depth=shape;old=Pack();new=Pack();locks,count=make_locks(origin,s,depth) if zone=='head' else (None,0)
     lids=make_lids(origin,s,depth) if zone=='head' else None
