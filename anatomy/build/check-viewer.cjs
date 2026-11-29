@@ -48,6 +48,16 @@ const output = require('node:path').resolve(__dirname, '../previews');
         await page.locator('#quality').click();await ready();
       }
     }
-    assert.deepEqual(errors,[]);console.log('11 views, measured playback, 2 different posed voxel sections, local solid cells, and structure search verified.');
+    await page.locator('[data-key="solid"]').click();await ready();
+    await page.locator('[data-region="back"]').click();await ready();
+    const capture={style:'#legend,#scale{visibility:hidden}'};
+    const edited=await page.locator('#scene').screenshot(capture);
+    await page.locator('#solidBaseline').check();await ready();
+    const reference=await page.locator('#scene').screenshot(capture);assert(!edited.equals(reference));
+    await page.locator('#solidBaseline').uncheck();await ready();
+    await page.locator('#patch').click();await page.waitForFunction(()=>document.querySelector('#legend').textContent.includes('48³'));
+    await page.locator('#surface').click();await ready();await page.locator('#slice').click();
+    await page.waitForFunction(()=>document.querySelector('#legend').textContent.includes('截面格'));
+    assert.deepEqual(errors,[]);console.log('12 views, measured playback, 2 different posed voxel sections, local solid cells, and structure search verified.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

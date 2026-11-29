@@ -3,13 +3,14 @@ import {contactDetail,detailNormals,sourceGeometry,voxelPatch,surfacePlane,speci
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {surfaceMaterial,outerMaterial,loadOuterSurface,loadLipMask,pickOnlyMaterial} from './tissue-appearance.js';
 import {loadGroom} from './groom.js';
+import {Exterior,solidLabels} from './exterior-grid.js';
 import {makeHair} from './hair.js';
 import {createLatticeView} from './lattice-material.js';
 import {bindPoint,interpolate} from './motion-lattice.js';
 import {bindMaterial,pose} from './deform.js';
 const $=id=>document.getElementById(id);
 const themes={skeletal:['骨','#e4d6b4'],muscular:['肌肉','#ad6358'],connective:['结缔组织','#e6c8a3'],brain:['脑与脑室','#daaba9'],cord:['脊髓','#ddc9a4'],nerve:['周围神经','#e9be65'],arterial:['动脉','#cb625b'],venous:['静脉','#6889aa'],cardiac:['心脏','#b64c53'],respiratory:['呼吸','#dfab9e'],digestive:['消化','#bd9168'],urinary:['泌尿','#a27a87'],endocrine:['内分泌','#d9a565'],reproductive:['生殖','#bd8d8a'],lymphatic:['淋巴','#91a781'],sensory:['感觉器官','#a7c5c4'],skin:['皮肤','#ddb196'],hair:['毛发','#4c413a']};
-const presets={body:['全身肌骨',['skeletal','muscular']],hairMicro:['发丝微区',[]],outer:['外皮毛发',['skin','hair','sensory']],brain:['颅脑',['brain','cord','nerve','sensory']],organs:['胸腹内脏',['cardiac','respiratory','digestive','urinary','endocrine','reproductive']],nerve:['神经',['brain','nerve','cord']],vessels:['血管',['arterial','venous','cardiac']],arm:['左肘联动',['skeletal','muscular','nerve','arterial']],neck:['头颈联动',['skeletal','brain','cord','nerve','hair']],breath:['呼吸联动',['respiratory','cardiac','digestive','muscular']],heart:['心动循环',['cardiac','arterial','venous']]};
+const presets={body:['全身肌骨',['skeletal','muscular']],solid:['全身体素原形',['skin','hair','sensory']],hairMicro:['发丝微区',[]],outer:['外皮毛发',['skin','hair','sensory']],brain:['颅脑',['brain','cord','nerve','sensory']],organs:['胸腹内脏',['cardiac','respiratory','digestive','urinary','endocrine','reproductive']],nerve:['神经',['brain','nerve','cord']],vessels:['血管',['arterial','venous','cardiac']],arm:['左肘联动',['skeletal','muscular','nerve','arterial']],neck:['头颈联动',['skeletal','brain','cord','nerve','hair']],breath:['呼吸联动',['respiratory','cardiac','digestive','muscular']],heart:['心动循环',['cardiac','arterial','venous']]};
 const bookmarks={body:[[0,-85,785],1900,[.20,-1,.02]],outer:[[0,-85,785],1900,[.16,-1,.02]],brain:[[0,-96,1493],285,[.8,-1,.2]],organs:[[0,-105,941],905,[.13,-1,.07]],nerve:[[0,-75,795],1840,[.1,-1,.03]],vessels:[[0,-85,785],1850,[.12,-1,.02]],arm:[[204,-94,1075],625,[.8,-1,.16]],neck:[[0,-90,1457],395,[.7,-1,.15]],breath:[[0,-96,1173],410,[.3,-1,.08]],heart:[[12,-128,1237],215,[.33,-1,.18]]};
 const organNames={'肩胛':'scapula','肱二头肌':'biceps brachii','肱三头肌':'triceps brachii','肱骨':'humerus','桡骨':'radius','尺骨':'ulna','尺神经':'ulnar nerve','正中神经':'median nerve','坐骨神经':'sciatic nerve','头发':'hair of head','皮肤':'skin','小脑':'cerebellum','脊髓':'spinal cord','心室':'ventricle','主动脉':'aorta','肾':'kidney','肝':'hepato','肺':'pulmonary','横膈':'diaphragm'};
 const $status=$('loading'),canvas=$('scene'),stage=$('stage'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setClearColor(0x203036);renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -29,7 +30,18 @@ function resizeStage(){
 new ResizeObserver(resizeStage).observe(stage);
 const toV=a=>new T.Vector3(...a), cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 function cam(center,span,dir){const factor=Math.max(1,1/camera.aspect);ctl.target.copy(toV(center));camera.position.copy(toV(dir).normalize().multiplyScalar(span*1.88*factor).add(ctl.target));camera.near=.25;camera.updateProjectionMatrix();ctl.update();dirty=true}
+const solidModel=new Exterior(renderer.capabilities.maxTextureSize);scene.add(solidModel.group);
+let solidHit=null,solidSpin=false;
+function spinState(value){
+ solidSpin=value;$('solidSpin').setAttribute('aria-pressed',String(value));$('solidSpin').textContent=value?'暂停环绕':'播放环绕';
+}
+function yawTo(rad){
+ const delta=camera.position.clone().sub(ctl.target),length=Math.hypot(delta.x,delta.y);
+ delta.x=length*Math.sin(rad);delta.y=-length*Math.cos(rad);camera.position.copy(ctl.target).add(delta);ctl.update();dirty=true;
+}
+ctl.addEventListener('start',()=>spinState(false));
 const regionViews={
+ solid:{full:['全身',[0,-90,785],1850,[.2,-1,.02]],face:['正面',[0,-91,1530],285,[0,-1,0]],side:['侧面',[0,-91,1530],285,[1,0,0]],back:['背面',[0,-91,1530],285,[0,1,0]],nose:['鼻唇',[0,-184,1475],92,[.7,-1,.04]],ear:['耳廓',[73,-85,1510],86,[1,.22,.02]],locks:['后脑发束',[18,15,1550],94,[.4,1,.18]],hand:['手部',[270,-128,735],185,[.66,.85,.09]]},
  body:{full:['全身',...bookmarks.body],chest:['肩胸',[0,-94,1273],372,[.22,-1,.12]],arm:['前臂',[211,-84,988],210,[.75,-1,.17]],leg:['膝周',[101,-66,401],225,[.45,-1,.06]]},
  outer:{full:['全身',...bookmarks.outer],face:['面部',[0,-144,1510],228,[.24,-1,.08]],brow:['眉发际',[22,-160,1553],82,[.23,-1,.16]],hand:['手背',[270,-128,737],185,[.66,.85,.09]]},
  hairMicro:{bundle:['整束'],roots:['发根'],shaft:['单根']}
@@ -49,7 +61,7 @@ function regionControls(){
  if(box.hidden)return;
  for(const [id,[name]] of Object.entries(regionViews[mode])){
    const b=document.createElement('button');b.textContent=name;b.dataset.region=id;b.setAttribute('aria-pressed',id===region);
-   b.onclick=()=>{region=id;history.replaceState(null,'','#'+mode+'/'+id);useRegion();regionControls();if(mode!=='hairMicro')refresh().catch(fail);};
+   b.onclick=()=>{spinState(false);region=id;history.replaceState(null,'','#'+mode+'/'+id);useRegion();regionControls();if(mode!=='hairMicro')refresh().catch(fail);};
    box.append(b);
  }
 }
@@ -155,7 +167,7 @@ function nearParts(visible){
 let lastScale=0;const lastTarget=new T.Vector3();
 ctl.addEventListener('end',()=>{
  const distance=camera.position.distanceTo(ctl.target);
- if(hdOn()&&!focused&&display==='surface'&&mode!=='hairMicro'&&lastScale&&(Math.abs(Math.log(distance/lastScale))>.35||ctl.target.distanceTo(lastTarget)>distance*.12))refresh().catch(fail);
+ if(hdOn()&&!focused&&display==='surface'&&mode!=='solid'&&mode!=='hairMicro'&&lastScale&&(Math.abs(Math.log(distance/lastScale))>.35||ctl.target.distanceTo(lastTarget)>distance*.12))refresh().catch(fail);
 });
 function explain(p){const specimen=focused&&hdOn()&&donor&&varieties(p)[donor];let text=specimen?themes[p.group][0]+' · '+specimen.cells.toLocaleString()+' 个标本占用格':themes[p.group][0]+' · 图谱基准 '+p.voxels.toLocaleString()+' 个占用格 · '+(1/p.scale)+' mm · '+(p.source.startsWith('4.')?'BodyParts3D ':'')+p.source;
  if(rig.muscles[p.id]){const m=rig.muscles[p.id];text+='。起点 '+m.origin[1]+' → 止点 '+m.insertion[1]+'；位置由图谱端部拟合。';}
@@ -164,6 +176,16 @@ function explain(p){const specimen=focused&&hdOn()&&donor&&varieties(p)[donor];l
  const links=(relations.get(p.id)||[]).filter(e=>e.relation!=='part_of');const arrows={principally_innervated_by:'主要运动神经',origin_on:'起点骨',inserts_on:'止点骨',glides_within:'滑动环境',articulates_with:'关节相连',continues_or_branches_to:'血管下游'};if(links.length)text+='　'+links.map(e=>(arrows[e.relation]||e.relation)+' '+(parts.find(q=>q.id===e.target)?.name||e.target)).join('；');const hd=detailIndex.parts[p.id];$('inspect').hidden=(!hd&&!Object.keys(varieties(p)).length)||!!focused;if(hd&&!donor){text+='。图谱原面 '+p.faces.toLocaleString()+' 面，高清来源 '+hd.triangles.toLocaleString()+' 面。';if(focused)text+='配准双向表面距离 P95 为 '+hd.p95Mm+' mm。';}if(specimen){const s=specimen;text+='。'+(donor==='female'?'女性':'男性')+'标本重建 '+s.triangles.toLocaleString()+' 面，采集间距 '+specimens.spacing[donor].join(' × ')+' mm，重建格距 0.25 mm。';}const names=(p.partOf||[]).map(k=>concepts[k]).filter(s=>s&&s.toLowerCase()!==p.name.toLowerCase());$('selected').textContent=p.name+' · '+p.id;$('info').textContent=text+(names.length?'　解剖包含关系：'+names.slice(0,4).join(' / '):'');
 }
 async function refresh(){
+ if(mode==='solid'){
+   const gen=++loadGen;solidHit=null;
+   for(const m of meshes.values())m.visible=false;
+   $status.hidden=false;$status.textContent='读取实体体素…';
+   const grids=await solidModel.load($('solidBaseline').checked);if(gen!==loadGen||mode!=='solid')return;
+   solidModel.use(grids,active,$('solidFaces').checked);solidModel.group.visible=display!=='slice';
+   $status.hidden=true;dirty=true;
+   $('legend').textContent=($('solidBaseline').checked?'原始占用':'细化占用')+' · 同色无纹理 · 头部 0.25 mm / 身体 0.5 mm';
+   if(display==='slice')await section();return;
+ }
  const gen=++loadGen,visible=parts.filter(allowed);
  for(const m of groomMeshes.values())m.visible=false;
  const groomParts=mode==='outer'&&!focused&&hdOn()&&display==='surface'&&active.has('hair')&&camera.position.distanceTo(ctl.target)<1450?['FJ2813','FJ2812']:[];
@@ -204,8 +226,8 @@ async function refresh(){
  if(display==='slice')await section();
 }
 function buttons(){for(const b of $('presets').children)b.setAttribute('aria-pressed',b.dataset.key===mode);for(const el of $('layers').querySelectorAll('input'))el.checked=active.has(el.value);}
-let micro=null,microPromise=null;async function preset(k,subject=null,sample=null,framing=null){donor=sample;
- region=Object.hasOwn(regionViews[k]||{},framing)?framing:({body:'full',outer:'face',hairMicro:'bundle'}[k]||null);
+let micro=null,microPromise=null;async function preset(k,subject=null,sample=null,framing=null){donor=sample;spinState(false);solidHit=null;solidModel.group.visible=false;
+ region=Object.hasOwn(regionViews[k]||{},framing)?framing:({body:'full',solid:'face',outer:'face',hairMicro:'bundle'}[k]||null);
  for(const m of groomMeshes.values())m.visible=false;
  ctl.zoomToCursor=!subject&&!!regionViews[k];ctl.minDistance=k==='hairMicro'?.16:2;renderer.shadowMap.enabled=k==='hairMicro';
  const keyLight=studioLights[0];keyLight.castShadow=k==='hairMicro';
@@ -214,9 +236,13 @@ let micro=null,microPromise=null;async function preset(k,subject=null,sample=nul
  const origin=toV(micro.center);keyLight.position.copy(origin).add(toV([-10,-15,18]));keyLight.target.position.copy(origin);keyLight.target.updateMatrixWorld();
  keyLight.shadow.mapSize.set(2048,2048);Object.assign(keyLight.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:8,far:45});keyLight.shadow.camera.updateProjectionMatrix();keyLight.shadow.normalBias=.008;keyLight.shadow.bias=-.00007;renderer.shadowMap.needsUpdate=true;
  $status.hidden=true;$('selected').textContent='头顶 8 × 8 mm · 121 根发丝';$('info').textContent='发根位于 FJ2810 的外表面。单根发丝按 0.008 mm 格距建立，数量、直径和走向为程序设定，独立于全头发团图谱。';$('legend').textContent='图谱头皮 · 发丝由 8 微米占用格重建 · 皮纹为程序示意';dirty=true;return}reset();
- $('selected').textContent=presets[k][0];$('info').textContent=k==='arm'?'桡尺骨绕肘轴运动。七条肌肉路径按起止点变形，神经与血管随周围组织移动。':k==='neck'?'颅骨、上下颌、牙列和发根随头部转动，位移向颈根逐渐减小。拖动到 ±45° 可检查下牙与下颌的相对位置。':k==='breath'?'膈顶向足侧下降，肺底随动，肝脏位移单独计算。幅度参考健康志愿者超声；播放节律为示意。':k==='heart'?'心壁、瓣叶、乳头肌及大血管根部共用形变。冠脉分支随心壁运动，可单独开关。勾选透视可看心腔及管内示踪点。':'选中结构可查看原始图谱编号、体素格距和解剖归属。';if(subject)explain(subject);return refresh().catch(fail)}
+ $('selected').textContent=presets[k][0];$('info').textContent=k==='arm'?'桡尺骨绕肘轴运动。七条肌肉路径按起止点变形，神经与血管随周围组织移动。':k==='neck'?'颅骨、上下颌、牙列和发根随头部转动，位移向颈根逐渐减小。拖动到 ±45° 可检查下牙与下颌的相对位置。':k==='breath'?'膈顶向足侧下降，肺底随动，肝脏位移单独计算。幅度参考健康志愿者超声；播放节律为示意。':k==='heart'?'心壁、瓣叶、乳头肌及大血管根部共用形变。冠脉分支随心壁运动，可单独开关。勾选透视可看心腔及管内示踪点。':'选中结构可查看原始图谱编号、体素格距和解剖归属。';if(k==='solid')$('info').textContent='拖动可绕全身旋转。切换原始占用可保持机位比较；点击表面后，局部体素会放大命中的 48³ 个格子。';
+ if(subject)explain(subject);return refresh().catch(fail)}
 let driving=false;function viewControls(){
  regionControls();
+ $('solidControls').hidden=mode!=='solid';$('solidYaw').disabled=$('solidSpin').disabled=display!=='surface';if(display!=='surface')spinState(false);$('solidLaunch').hidden=mode!=='outer'||!!focused;
+ $('quality').hidden=mode==='solid';
+ for(const el of $('layers').querySelectorAll('input'))el.disabled=mode==='solid'&&!['hair','skin','sensory'].includes(el.value);
  const close=(!!focused||['body','outer','hairMicro'].includes(mode))&&display==='surface';
  skyLight.intensity=close?.73:1.45;
  [studioLights[0].intensity,studioLights[1].intensity,studioLights[2].intensity]=close?[2,.38,.92]:[2.5,.8,1.15];
@@ -233,7 +259,10 @@ function phase(i){if(!pump)return;frame=i;const r=pump.trace[i],activeHeart=mode
  if(activeHeart){const {domain,data}=lattice('heart').field;const delta=interpolate(bindPoint(domain,...d.m.position.toArray()),data);d.m.position.add(toV(delta));}
  d.m.visible=Math.abs(r[17+d.v.flow])>.5}dirty=true;if(mode==='heart')chart(i)}
 let distances={};function chart(i){const c=$('chart');c.width=Math.max(300,c.clientWidth);c.height=60;const g=c.getContext('2d');for(const [ix,col,max] of [[14,'#9a4353',160],[15,'#31576c',160],[22,'#287967',480]]){g.strokeStyle=col;g.beginPath();pump.trace.forEach((r,k)=>{const x=k/(pump.trace.length-1)*c.width,y=57-r[ix]/max*52;k?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}g.fillStyle='#3c4540';g.fillRect(i/199*c.width,0,1,60)}
-async function section(){let gen=++sliceGen;const snap=mode==='arm'?$('snap').value:'rest';$('snap').hidden=mode!=='arm';const height=Number($('height').value);$('zval').textContent=height.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' mm';if(!active.size){$('section').getContext('2d').clearRect(0,0,$('section').width,$('section').height);return}const rows=[];let sectionTitle='';
+async function section(){let gen=++sliceGen;const snap=mode==='arm'?$('snap').value:'rest';$('snap').hidden=mode!=='arm';const height=Number($('height').value);$('zval').textContent=height.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' mm';if(!active.size){$('legend').textContent='当前占用横切 · 0 个截面格';$('section').getContext('2d').clearRect(0,0,$('section').width,$('section').height);return}if(mode==='solid'){
+ const c=$('section');c.width=stage.clientWidth*1.4;c.height=stage.clientHeight*1.4;
+ const total=solidModel.section(c,height);$('legend').textContent='当前占用横切 · '+total.toLocaleString()+' 个截面格';return;
+ }const rows=[];let sectionTitle='';
  const hd=focused&&hdOn()&&focusedHD(focused);
  if(hd&&(donor||!irregularEdges[focused.id])){
    let r;
@@ -286,12 +315,25 @@ function cardiacHit(event){
 }
 let start;canvas.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);canvas.addEventListener('pointerup',e=>{
  if(mode==='hairMicro'||display!=='surface'||!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>4)return;
+ if(mode==='solid'){
+  const r=canvas.getBoundingClientRect();pick.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);
+  solidHit=solidModel.pick(pick.ray);
+  if(solidHit){$('selected').textContent=solidLabels[solidHit.label];$('info').textContent='命中格距 '+solidHit.grid.pitch+' mm · 图谱坐标 '+solidHit.point.toArray().map(v=>v.toFixed(2)).join('，')+' mm';}return;
+ }
  if(beating){$('info').textContent='暂停心动后可点选当前姿态的结构。';return;}
  if(Math.abs(pose.angle.value)+Math.abs(pose.yaw.value)+Math.abs(pose.breath.value)>.001){$('info').textContent='视角复位后可拾取原始图谱表面。屈肘帧可在体素横切中检查。';return;}
  const h=mode==='heart'?cardiacHit(e):hit(e);
  if(h){selected=h.object.userData.p;lastHit=h.point.clone();explain(selected);}
 });
-async function showPatch(){const gen=++patchGen;let p=selected||parts.find(p=>p.id===({arm:'FJ1486M',brain:'FJ1781',heart:'FJ2428',vessels:'FJ3413',nerve:'FJ4224',outer:'FJ2810',organs:'FJ3145'}[mode]||'FJ3262'));
+async function showPatch(){
+ if(mode==='solid'){
+   if(!solidHit){pick.setFromCamera(new T.Vector2(0,0),camera);solidHit=solidModel.pick(pick.ray);}
+   if(!solidHit){$('info').textContent='请在三维表面点选要放大的位置。';return;}
+   solidModel.crop(solidHit);solidModel.group.visible=true;display='patch';viewControls();
+   cam(solidHit.point.toArray(),solidHit.grid.pitch*76,camera.position.clone().sub(ctl.target).normalize().toArray());
+   $('legend').textContent=solidLabels[solidHit.label]+' · 原占用 48³ 取样窗 · 每格 '+solidHit.grid.pitch+' mm';dirty=true;return;
+ }
+ const gen=++patchGen;let p=selected||parts.find(p=>p.id===({arm:'FJ1486M',brain:'FJ1781',heart:'FJ2428',vessels:'FJ3413',nerve:'FJ4224',outer:'FJ2810',organs:'FJ3145'}[mode]||'FJ3262'));
  if(!p)return;const m=await loadPart(p);const hd=focused&&hdOn()&&focusedHD(p);
  const source=hd&&(donor||!irregularEdges[p.id])&&m.userData.sources?.[donor||'atlas'];
  const xyz=(source||m.userData.rest?.geometry||m.geometry).attributes.position;
@@ -319,6 +361,10 @@ function route(){
  const [view,framing]=hash.split('/');return p?preset('body',p,varieties(p)[sample]?sample:null):preset(Object.hasOwn(presets,view)?view:'body',null,null,framing);
 }
 function wire(){
+ $('solidSpin').onclick=()=>spinState(!solidSpin);
+ $('solidYaw').oninput=()=>{spinState(false);yawTo(Number($('solidYaw').value)*Math.PI/180);};
+ for(const id of ['solidBaseline','solidFaces'])$(id).onchange=()=>{if(display==='patch'){display='surface';reset();viewControls();}refresh().catch(fail);};
+
  $('donor').onchange=()=>{if(focused){$('quality').setAttribute('aria-pressed','true');openSubject(focused,$('donor').value==='atlas'?null:$('donor').value);}};
  $('quality').onclick=()=>{$('quality').setAttribute('aria-pressed',String(!hdOn()));lastHit=null;if(focused)explain(focused);refresh().catch(fail);};
  $('inspect').onclick=()=>{if(selected)openSubject(selected);};
@@ -341,10 +387,15 @@ function wire(){
  $('wallGlass').onchange=()=>refresh().catch(fail);for(const [key,t] of Object.entries(presets)){let e=document.createElement('button');e.textContent=t[0];e.dataset.key=key;e.onclick=()=>{history.replaceState(null,'','#'+key);preset(key);};$('presets').append(e)}
  for(const [k,[label,col]] of Object.entries(themes)){const e=document.createElement('label');e.innerHTML='<input type="checkbox" value="'+k+'"><i style="background:'+col+'"></i>'+label;e.firstChild.onchange=()=>{if(mode==='hairMicro'){preset('outer');return}focused=selected=donor=lastHit=null;viewControls();if(active.has(k))active.delete(k);else active.add(k);refresh().catch(fail)};$('layers').append(e)}
  $('search').oninput=()=>{const s=$('search').value.toLowerCase().trim(),q=organNames[s]||s;const box=$('matches');box.replaceChildren();if(!q)return;for(const p of parts.filter(p=>p.name.toLowerCase().includes(q)||p.id.toLowerCase()===q).slice(0,20)){const b=document.createElement('button');b.textContent=p.name+' · '+p.id;b.onclick=()=>openSubject(p);box.append(b)}};
- $('home').onclick=()=>preset(mode,focused,donor);$('surface').onclick=()=>{patchGen++;if(patch)patch.visible=false;display='surface';viewControls();reset();refresh().catch(fail)};$('slice').onclick=()=>{patchGen++;if(patch)patch.visible=false;display='slice';playing=beating=driving=false;setAngle(0);phase(0);$('height').value=focused?center(focused)[2]:bookmarks[mode][0][2];viewControls();refresh().catch(fail)};$('patch').onclick=failSafe(showPatch);$('snap').onchange=failSafe(section);$('height').oninput=failSafe(section);$('play').onclick=()=>{playing=!playing;viewControls()};$('beat').onclick=()=>{beating=!beating;viewControls()};$('angle').oninput=()=>{playing=false;setAngle(+$('angle').value);viewControls()};$('phase').oninput=()=>{beating=false;pumpTime=+$('phase').value*pump.period/pump.trace.length;phase(+$('phase').value);viewControls()};
+ $('home').onclick=()=>preset(mode,focused,donor);$('surface').onclick=()=>{patchGen++;if(patch)patch.visible=false;display='surface';viewControls();reset();refresh().catch(fail)};$('slice').onclick=()=>{patchGen++;if(patch)patch.visible=false;display='slice';playing=beating=driving=false;setAngle(0);phase(0);$('height').value=focused?center(focused)[2]:mode==='solid'?ctl.target.z:bookmarks[mode][0][2];viewControls();refresh().catch(fail)};$('patch').onclick=failSafe(showPatch);$('snap').onchange=failSafe(section);$('height').oninput=failSafe(section);$('play').onclick=()=>{playing=!playing;viewControls()};$('beat').onclick=()=>{beating=!beating;viewControls()};$('angle').oninput=()=>{playing=false;setAngle(+$('angle').value);viewControls()};$('phase').oninput=()=>{beating=false;pumpTime=+$('phase').value*pump.period/pump.trace.length;phase(+$('phase').value);viewControls()};
 }
 let pumpBeats=0,coupledTime=0;function setCoupled(v){if(mode==='neck'){pose.yaw.value=v*Math.PI/180;lattice('neck').update(pose.yaw.value);}else pose.breath.value=v/100;$('driveRange').value=v;$('driveValue').textContent=v.toFixed(1)+(mode==='neck'?'°':'%');dirty=true}
 let elapsed=0,pumpTime=0,previous=0;function tick(now){requestAnimationFrame(tick);if(devicePixelRatio!==screenRatio)resizeStage();const dt=Math.min(.15,(now-previous)/1000);previous=now;
+ if(mode==='solid'&&display==='surface'&&solidSpin){
+  const x=camera.position.x-ctl.target.x,y=camera.position.y-ctl.target.y;
+  yawTo(Math.atan2(x,-y)+dt*.52);
+ }
+ if(mode==='solid'&&dirty)$('solidYaw').value=(Math.round(Math.atan2(camera.position.x-ctl.target.x,ctl.target.y-camera.position.y)*180/Math.PI)+360)%360;
  if(driving){coupledTime+=dt;let v;if(mode==='neck'){if($('neckSource').value==='sweep')v=45*Math.sin(coupledTime*Math.PI/4);else{const j=coupledTime*rig.motion.hz%rig.headYaw.length,i=Math.floor(j);v=rig.headYaw[i]+(rig.headYaw[(i+1)%rig.headYaw.length]-rig.headYaw[i])*(j-i);}}else v=(1-Math.cos(coupledTime*2*Math.PI/4.5))*50;setCoupled(v)}
  if(playing){elapsed=(elapsed+dt)%(rig.motion.angles.length/rig.motion.hz);const x=elapsed*rig.motion.hz;const i=Math.floor(x),a=rig.motion.angles;setAngle(a[i]+(a[Math.min(i+1,a.length-1)]-a[i])*(x-i))}
  if(beating){if(pumpTime+dt>=pump.period)pumpBeats++;pumpTime=(pumpTime+dt)%pump.period;phase(Math.floor(pumpTime/pump.period*200))}pointsGroup.visible=mode==='heart'&&display==='surface'&&!focused&&$('wallGlass').checked;
