@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {vertex, fragment, lighting} from './voxel-surface.js';
+import {RangeSurface,surfaceCells} from './range-surface.js';
 import {RangeVolume} from './range-volume.js';
 
 const groups=['pants','sweater','jacket','satchel','glove','boots','mechanical','skin','eyes','hat','strands','lashes'];
@@ -7,22 +8,12 @@ async function bytes(name){
   const r=await fetch('data/'+name+'.gz'); if(!r.ok)throw Error(name+' '+r.status);
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
-const deform = `
-uniform sampler2D shifts;
-uniform vec3 gridSize,gridLo;
-uniform float damagePitch;
-float displacement(vec3 positionMM){
-  vec3 cell=floor(positionMM/damagePitch)-gridLo;
-  float id=cell.x+gridSize.x*(cell.y+gridSize.y*cell.z);
-  vec2 uv=(vec2(mod(id,1024.),floor(id/1024.))+.5)/vec2(1024.,ceil(gridSize.x*gridSize.y*gridSize.z/1024.));
-  return floor(texture2D(shifts,uv).r*255.+.5);
-}`;
-const movingVertex=deform+vertex.replace('centerView = (viewMatrix',`
-    float shift=displacement((grid+.5)*pitch);
-    if(shift>254.){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;return;}
-    grid.z-=shift*damagePitch/pitch;
-    centerView = (modelViewMatrix`);
 const staticVertex=vertex.replace('centerView = (viewMatrix','centerView = (modelViewMatrix');
+const movingFragment='uniform mat3 partRotation;\n'+fragment
+  .replace('vec3 origin = camRot * vec3((gl_FragCoord.xy - pixelCenter) * mmPerSample, 0.);',
+           'vec3 origin = (camRot * vec3((gl_FragCoord.xy - pixelCenter) * mmPerSample, 0.)) * partRotation;')
+  .replace('vec3 ray = -camRot[2];','vec3 ray = -camRot[2] * partRotation;')
+  .replace('if (fiber>.5', 'n=partRotation*n; strand=partRotation*strand; if (fiber>.5');
 
 function surfaceMesh(group,part,buffer,material){
   const n=part.vertices,off=part.meshOffset, dv=new DataView(buffer);
@@ -41,17 +32,16 @@ function surfaceMesh(group,part,buffer,material){
 
 export async function loadTargets(view,progress){
   const model=await (await fetch('data/model.json')).json();
-  const [solid,reference]=await Promise.all([bytes('range-volume'),bytes('mesh')]);
+  const [solid,reference,envelope]=await Promise.all([bytes('range-volume'),bytes('mesh'),bytes('range-envelope')]);
   const sim=new RangeVolume(solid);
-  const texture=new T.DataTexture(sim.drop,1024,sim.drop.length/1024,T.RedFormat);
-  texture.unpackAlignment=1;texture.needsUpdate=true;
-  const voxel=new T.Group(), mesh=new T.Group(), colliders=[];
-  const moveUniforms={shifts:{value:texture},gridSize:{value:new T.Vector3(...sim.size)},gridLo:{value:new T.Vector3(...sim.lo)},damagePitch:{value:sim.pitch}};
+  const voxel=new T.Group(),mesh=new T.Group(),colliders=[],layers=[];
   const common={camRot:{value:view.rotation},viewport:{value:view.pixels},proj:{value:view.camera.projectionMatrix}};
   const materials={};
   for(const group of groups){
     const fiber=['strands','lashes'].includes(group);
-    const [packed,planes]=await Promise.all([bytes(group+'-lod'),fiber?null:bytes(group+'-lod-planes')]);
+    const fine=['jacket','satchel','pants','boots','glove','mechanical'].includes(group);
+    const keyName=group+(fine?'':'-lod'),pitch=fine?model.pitch[group]:model.lodPitch;
+    const [packed,planes]=await Promise.all([bytes(keyName),fiber?null:bytes(keyName+'-planes')]);
     const n=packed.byteLength/12, dv=new DataView(packed);
     const xyz=new Int16Array(3*n), rgb=new Uint8Array(3*n), norm=new Int8Array(3*n);
     for(let i=0;i<n;i++)for(let k=0;k<3;k++){
@@ -62,9 +52,9 @@ export async function loadTargets(view,progress){
     geo.setAttribute('ink',new T.BufferAttribute(rgb,3,true));geo.setAttribute('surface',new T.BufferAttribute(norm,3,true));
     if(planes)geo.setAttribute('planeCode',new T.BufferAttribute(new Int8Array(planes),3));
     const gloss=group==='mechanical'?.21:group==='eyes'?.8:.025;
-    const uniforms={...common,...moveUniforms,pitch:{value:model.lodPitch},fiber:{value:+fiber},block:{value:.025},reconstruct:{value:true},gloss:{value:gloss}};
-    const mat=new T.ShaderMaterial({defines:planes?{LOCAL_PLANE:1}:{},uniforms,vertexShader:movingVertex,fragmentShader:fragment});
-    const cloud=new T.Points(geo,mat);cloud.frustumCulled=false;voxel.add(cloud);
+    const uniforms={...common,pitch:{value:pitch},fiber:{value:+fiber},block:{value:.025},reconstruct:{value:true},gloss:{value:gloss}};
+    const mat=new T.ShaderMaterial({defines:planes?{LOCAL_PLANE:1}:{},uniforms,vertexShader:staticVertex,fragmentShader:movingFragment});
+    layers.push({geo,mat,pitch,cell:surfaceCells(sim,xyz,pitch)});
     if(fiber){
       const m=new T.ShaderMaterial({uniforms,vertexShader:staticVertex,fragmentShader:fragment});
       const other=new T.Points(geo,m);other.frustumCulled=false;mesh.add(other);
@@ -80,36 +70,6 @@ export async function loadTargets(view,progress){
     progress(group);
   }
 
-  const cutMat=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.83,metalness:.16});
-  const cuts=new T.Group();voxel.add(cuts);
-  function rebuildCuts(){
-    for(const o of [...cuts.children]){cuts.remove(o);o.geometry.dispose();}
-    for(const body of sim.bodies.values()){
-      const verts=[],colors=[],indices=[];
-      for(const i of body.cells){
-        for(let k=0;k<6;k++){
-          const j=i+sim.neighbors[k];
-          if(!sim.material[j]||sim.owner[j]) continue;
-          const p=sim.center(i),axis=k>>1,sgn=k%2?1:-1;
-          const u=(axis+1)%3,v=(axis+2)%3;
-          const shade= .80+.20*((i*17)%23)/22;
-          const col=(sim.material[i]===10?[.34,.27,.17]:sim.material[i]===3?[.43,.43,.36]:[.16,.26,.27]).map(c=>c*shade);
-          const start=verts.length/3;
-          for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
-            const q=p.slice();q[axis]+=sgn*sim.pitch*.5;q[u]+=a*sim.pitch*.5;q[v]+=b*sim.pitch*.5;
-            verts.push(...q);colors.push(...col);
-          }
-          const corners=sgn>0?[0,1,2,0,2,3]:[0,2,1,0,3,2];
-          for(const c of corners)indices.push(start+c);
-        }
-      }
-      if(!indices.length)continue;
-      const g=new T.BufferGeometry();
-      g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-      g.setIndex(indices);g.computeVertexNormals();
-      const obj=new T.Mesh(g,cutMat);obj.userData.body=body.id;cuts.add(obj);
-    }
-  }
-  function sync(){texture.needsUpdate=true;for(const obj of cuts.children)obj.position.z=-sim.pitch*sim.bodies.get(obj.userData.body).offset;}
-  return {voxel,mesh,sim,colliders,rebuildCuts,sync};
+  const surface=new RangeSurface(sim,new Int8Array(envelope),voxel,layers);
+  return {voxel,mesh,sim,colliders,surface};
 }

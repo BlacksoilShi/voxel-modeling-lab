@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Einar 双靶射击场</title><link rel="stylesheet" href="range.css"></head>
-<body><main><header><div class="identity"><i aria-hidden="true">⌖</i><div><small>EINAR / FIRING RANGE</small><h1>双靶射击场</h1></div></div><div class="header-actions"><a href="./">模型查看器 ↗</a><button id="reset">↺ 重置靶场</button></div></header>
+<body><main><header><div class="identity"><i aria-hidden="true">⌖</i><div><small>EINAR / FIRING RANGE</small><h1>双靶射击场</h1></div></div><div class="header-actions"><a href="./">模型查看器 ↗</a><button id="film" title="空格播放实机演示，V 开始或保存录像，Esc 退出，1 / 2 切换脉冲，R 复位">摄影模式</button><button id="record" title="仅录制画布，V 或 Esc 保存">录制视频</button><button id="reset">↺ 重置靶场</button></div></header>
 <section id="stage" aria-label="交互式三维双靶场"><canvas id="game" aria-label="点击靶体发射，拖动旋转，滚轮缩放"></canvas>
 <div class="stage-actions"><button id="challenge">▷ 30 秒计分</button><span id="score">0 发 · 0 命中</span></div>
 <div class="tag" id="tag-v"><b>A</b>体素靶</div><div class="tag" id="tag-m"><b>B</b>网格靶</div>
@@ -8,4 +8,4 @@
 <div><small>脉冲范围</small><div class="choices" id="brush"><button data-size="small" aria-pressed="true">点射</button><button data-size="wide" aria-pressed="false">扩孔</button></div></div>
 <div class="repeat"><button id="repeat" disabled>原位复射</button><button id="probe" disabled>探测原弹道</button></div></div>
 <div class="readings"><div><span class="dot v"></span><strong>体素靶</strong><span id="voxelRead">等待命中</span></div><div><span class="dot m"></span><strong>网格靶</strong><span id="meshRead">等待命中</span></div></div></section>
-<footer><a href="./README.md#文件与授权">Einar · Blender Studio / BodyParts3D · DBCLS · 授权</a><span>模拟靶芯 · 12.5 mm 破坏格距</span></footer></main><script defer src="./range.min.js"></script></body></html>
+<footer><a href="./README.md#文件与授权">Einar · Blender Studio / BodyParts3D · DBCLS · 授权</a><span>模拟靶芯 · 12.5 mm 破坏格距</span></footer></main><script defer src="./range.min.js?v=continuous-fall"></script></body></html>

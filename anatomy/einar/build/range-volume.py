@@ -31,6 +31,11 @@ for n,name in enumerate(layers,1):
     solid = nd.binary_fill_holes(closed)
     volume[solid & (volume==0)] = n
     volume[shell] = n
+# A jacket, a sleeve and the fitted body can jointly close a cavity that
+# remains open in every individual source layer. Fill their sealed union.
+sealed=nd.binary_fill_holes(volume>0) & (volume==0)
+volume[sealed]=1
+print('Filled enclosed cells across layers:', int(sealed.sum()))
 # Fasten initially disconnected accessories to the nearest part of the dummy.
 labels,count = nd.label(volume,structure=cross)
 largest = 1+np.argmax(np.bincount(labels.ravel())[1:])
@@ -73,3 +78,21 @@ with gzip.GzipFile(str(data/'range-volume.gz'),'wb',mtime=0) as out:
     for layer in [volume,zones]:
         out.write(layer.transpose(2,1,0).copy().tobytes())
 print(pitch,lo,dims,anchor,len(occupied),'cells, original islands:',count)
+
+# A separate smooth external envelope trims the continuous inner wall at the
+# original silhouette. Preserve external openings, including gaps between pipes.
+sub=2
+shape=tuple(dims*sub)
+shell=np.zeros(shape,bool)
+for name in layers:
+    raw=np.frombuffer(gzip.decompress((data/(name+'-lod.gz')).read_bytes()),layout)
+    q=np.floor((raw['xyz'].astype(float)+.5)*sub/step).astype(int)-lo*sub
+    shell[tuple(q.T)]=True
+shell |= nd.binary_closing(shell,structure=cross)
+fine=nd.binary_fill_holes(shell)
+inside=nd.distance_transform_edt(fine)
+outside=nd.distance_transform_edt(~fine)
+sdf=(inside-outside)*pitch/sub
+sdf=nd.gaussian_filter(sdf,.55)
+with gzip.GzipFile(str(data/'range-envelope.gz'),'wb',mtime=0) as out:
+    out.write(np.rint(np.clip(sdf,-127,127)).astype('i1').transpose(2,1,0).copy().tobytes())

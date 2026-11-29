@@ -1,0 +1,8 @@
+{
+  "name": "einar-range",
+  "private": true,
+  "type": "module",
+  "scripts": {"build:range": "esbuild range.js --bundle --minify --outfile=range.min.js"},
+  "dependencies": {"cannon-es": "0.20.0", "three": "0.160.0"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}
