@@ -99,7 +99,10 @@ function finish(shader,kind){
   shader.fragmentShader=(kind==='outerSkin'?'uniform sampler2D lipMask;':'')+(fiber?'varying vec3 tissueF;':'')+'varying vec3 tissueP,tissueN;\n'+noise+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat detailHeight=0.;'+(fiber?muscle:skin)+(kind==='outerSkin'?`
     vec2 uvLip=(tissueP.xz-vec2(-27.,1448.))/vec2(53.,18.);
-    float lip=(1.-smoothstep(-173.,-166.,tissueP.y))*texture2D(lipMask,uvLip).r;
+    // Clamp-to-edge sampling repeats tinted border texels beyond the lip rectangle.
+    vec2 edgeMm=min(uvLip,1.-uvLip)*vec2(53.,18.);
+    float footprint=smoothstep(0.,.5,min(edgeMm.x,edgeMm.y));
+    float lip=footprint*(1.-smoothstep(-173.,-166.,tissueP.y))*texture2D(lipMask,uvLip).r;
     diffuseColor.rgb*=mix(vec3(1.),vec3(.86,.56,.60),lip);
     detailHeight+=.004*lip*filteredWave(tissueP.x*12.+tissueP.z*.7);
   `:''));
