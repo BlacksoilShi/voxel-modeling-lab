@@ -1468,5 +1468,287 @@
     "url": "https://anatomy.drtun.com/models/details/group:za-pelvic-detail.glb",
     "sha256": "f0f795fe17defa6eff23bf8e5c7d186597e40e04d17a6104d6a9a913f58c7ddf",
     "bytes": 40116
+  },
+  {
+    "path": "face/FMA46841.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46841.stl",
+    "sha256": "b21d8a97928ad97028231668a05053be7a9c55366c2efd633d8397c617ce1da2",
+    "bytes": 1880784
+  },
+  {
+    "path": "face/FMA46759.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46759.stl",
+    "sha256": "ef972431674a19559106ac2174cd7b731710ef8b6d084f80dfb74716f284df3f",
+    "bytes": 2944884
+  },
+  {
+    "path": "face/FMA46760.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46760.stl",
+    "sha256": "0725a39cc3d22d4ae742dec26c3ad7b3210a70b204e7dc44d44899e12e25105f",
+    "bytes": 2929684
+  },
+  {
+    "path": "face/FMA46761.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46761.stl",
+    "sha256": "678afc9625058e3e7eb0367866e2b5c98261038a6918775b54104b6f08aa5782",
+    "bytes": 1351284
+  },
+  {
+    "path": "face/FMA46762.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46762.stl",
+    "sha256": "d51c85fb0d2d9aa8f1da54ba185904715d13489a90d7b187d96d28b3adf4ec23",
+    "bytes": 1337884
+  },
+  {
+    "path": "face/FMA46782.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46782.stl",
+    "sha256": "61d26b1b92ce12439e800547d5694e60ad2372af17bb638c6fee9bd448b6b128",
+    "bytes": 416584
+  },
+  {
+    "path": "face/FMA46783.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46783.stl",
+    "sha256": "3d99ffdb400a80400432fa1702ff23c332e0effd8e5854daabd4e14dd63acd72",
+    "bytes": 414084
+  },
+  {
+    "path": "face/FMA46785.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46785.stl",
+    "sha256": "6c0fc03db7ffdd59267d90a3eb4da71883c3760813a37e1b0863bdcee62bed00",
+    "bytes": 1195384
+  },
+  {
+    "path": "face/FMA46786.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46786.stl",
+    "sha256": "4ebea417c4019046de11f0106cb05972e60594ea41ef64873b24e29cd6a71554",
+    "bytes": 1152184
+  },
+  {
+    "path": "face/FMA46796.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46796.stl",
+    "sha256": "3ebd2d5cd67006538ee054943a87344b86cebb3856de77eeb53a4bce05e1cb0b",
+    "bytes": 139284
+  },
+  {
+    "path": "face/FMA46797.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46797.stl",
+    "sha256": "62158210e1254c024a18ba2268c33fb01abfd87cb492f99a80fdd41920543d70",
+    "bytes": 138484
+  },
+  {
+    "path": "face/FMA46803.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46803.stl",
+    "sha256": "385e690e2a3c07c0bb8cf47da6dde3e7cbf514c48b07b305949a3b63acc8b941",
+    "bytes": 84484
+  },
+  {
+    "path": "face/FMA46804.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46804.stl",
+    "sha256": "d48adfe1e893a56f74a37d9aa033463234400f264ce9e37db6bb0a2e024136da",
+    "bytes": 82384
+  },
+  {
+    "path": "face/FMA46806.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46806.stl",
+    "sha256": "58b182f12a4345131aed997aeda0df70612d0c137e6b0a947fb8a3cccc27d94b",
+    "bytes": 271984
+  },
+  {
+    "path": "face/FMA46807.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46807.stl",
+    "sha256": "ad8826981f8409f28952de2ef735a6bc75ccbd06fbc94726764863cf6dd48e79",
+    "bytes": 268784
+  },
+  {
+    "path": "face/FMA46812.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46812.stl",
+    "sha256": "bd9ac7cbb94df80aa6f007e2dae2238ab2a56e9c8af36c247e45e19fe88e40da",
+    "bytes": 510984
+  },
+  {
+    "path": "face/FMA46813.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46813.stl",
+    "sha256": "dee6462e0633137cc7c7876052c09368596b1c438a67396077ab678ecc46654d",
+    "bytes": 506084
+  },
+  {
+    "path": "face/FMA46814.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46814.stl",
+    "sha256": "4706c3f607b3c4e8a2dbd3d449d128bdbb761df8fbe0c9c392b2e5b4cc0ad32a",
+    "bytes": 228484
+  },
+  {
+    "path": "face/FMA46815.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46815.stl",
+    "sha256": "2bddc999d377c2652e0a5670fca884a4528089a1e5cda6d19a893298005318dd",
+    "bytes": 227584
+  },
+  {
+    "path": "face/FMA46817.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46817.stl",
+    "sha256": "e2d4d41e29c0d0c0038b6e21ea8dba78d70811b5e112670a34ba36b1b5c77482",
+    "bytes": 498084
+  },
+  {
+    "path": "face/FMA46818.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46818.stl",
+    "sha256": "cdd9d3d2681f24d19be37c76a186a5b78b4e67fd5b348d4ef5a42d398b4efbae",
+    "bytes": 491684
+  },
+  {
+    "path": "face/FMA46823.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46823.stl",
+    "sha256": "c0afcf0394a8a38c0fa19570840d4f0ae54798a1731eced09ed9711fc4980f95",
+    "bytes": 202084
+  },
+  {
+    "path": "face/FMA46824.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46824.stl",
+    "sha256": "5f1b3edfb5098b58d260706d807e4b2fed58fbdcfb53ae201fcae002d76eb016",
+    "bytes": 199584
+  },
+  {
+    "path": "face/FMA46826.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46826.stl",
+    "sha256": "d22438085ba14b909d89d17e528a432db0cb8667244b1bab21b9f3a436998a53",
+    "bytes": 94684
+  },
+  {
+    "path": "face/FMA46827.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46827.stl",
+    "sha256": "86c141e355c1ae198c6aea7daa07c333848f0faada19f27b81b5f9e02dc803e2",
+    "bytes": 92684
+  },
+  {
+    "path": "face/FMA46829.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46829.stl",
+    "sha256": "096bf2e368121e675f7aacd98f11ec37c285115cd56ae4721d8547809f2b5486",
+    "bytes": 273184
+  },
+  {
+    "path": "face/FMA46830.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46830.stl",
+    "sha256": "17363fffc337108dea871271b99bf217ecf3e6fc5023fee375d593173d42b4e8",
+    "bytes": 268684
+  },
+  {
+    "path": "face/FMA46835.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46835.stl",
+    "sha256": "a55b169bedb62382acd952244b6aa4b02c269db1eab4de29fab86c9c4e0f762d",
+    "bytes": 442984
+  },
+  {
+    "path": "face/FMA46836.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46836.stl",
+    "sha256": "cf00adf5b29c29cd8a620f8b81edce24e30390827d35a37741507079d8397fe6",
+    "bytes": 441884
+  },
+  {
+    "path": "face/FMA46839.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46839.stl",
+    "sha256": "28622db8c30c870fc987c8efb51f3a09d18b5c8a68dc5c1dfa1db8466a83993a",
+    "bytes": 336884
+  },
+  {
+    "path": "face/FMA46840.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA46840.stl",
+    "sha256": "8b20c1b8332bc6ddc368a80b8ed6914c557230d5bd5f79c89c7c83c7bd56297f",
+    "bytes": 334284
+  },
+  {
+    "path": "face/FMA49001.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49001.stl",
+    "sha256": "fee4b965ec81af952ccbe015234eeb0da85c6e1b5aeaf224e2f225d857f579f3",
+    "bytes": 504484
+  },
+  {
+    "path": "face/FMA49002.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49002.stl",
+    "sha256": "417dc4146c3d56163538003523e30362ba99c4b24d8246919c192ba2ea051232",
+    "bytes": 501684
+  },
+  {
+    "path": "face/FMA49004.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49004.stl",
+    "sha256": "71328504726136d05b94af4610c07998ecbccb5f1f5425c25ada8ef28b8bfa9a",
+    "bytes": 707684
+  },
+  {
+    "path": "face/FMA49005.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49005.stl",
+    "sha256": "67efa6a045e74696ba0dadd4a111214b534a54b0ee4855a563a7102db8f9d473",
+    "bytes": 705784
+  },
+  {
+    "path": "face/FMA49007.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49007.stl",
+    "sha256": "4c078a06b48045d71313678e127f3f404f713e800b394aac802737610caaf265",
+    "bytes": 5312684
+  },
+  {
+    "path": "face/FMA49008.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49008.stl",
+    "sha256": "4dc81de50dd2ab6093d9867fe6270a372ad1a65607f980ad7f852134b9494d79",
+    "bytes": 5317884
+  },
+  {
+    "path": "face/FMA49012.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49012.stl",
+    "sha256": "fc491d9b6553421ed2c9fb9ee23b499fc94f0009431206bd824e37282f4e28e0",
+    "bytes": 372284
+  },
+  {
+    "path": "face/FMA49013.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49013.stl",
+    "sha256": "ccb35d95f04651a02af417fca54d281628c7d0366e89471731d01da741d6a184",
+    "bytes": 368484
+  },
+  {
+    "path": "face/FMA49022.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49022.stl",
+    "sha256": "5e92eeb597206d373e35e84c7937efece6c929407fbb180141b409acfe038526",
+    "bytes": 121084
+  },
+  {
+    "path": "face/FMA49023.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49023.stl",
+    "sha256": "f43508fb7f96b962f3500ffffb667c8339fb0f75e24c628af37fe55f01ba6b1b",
+    "bytes": 119584
+  },
+  {
+    "path": "face/FMA49024.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49024.stl",
+    "sha256": "2a0389e9fc523adc58311067498b7bb858f902c14e984d1d9ddd0bce97a58559",
+    "bytes": 116484
+  },
+  {
+    "path": "face/FMA49025.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA49025.stl",
+    "sha256": "38aa03ae4af90e77ea7ebb42bc571621c7ff51cc4be87b609a9464db409a3e8a",
+    "bytes": 115584
+  },
+  {
+    "path": "face/FMA52734.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA52734.stl",
+    "sha256": "0791c2e2dde886005d3d5997b75a05353d3ae20d908fc74ab820a58520d26f46",
+    "bytes": 1653184
+  },
+  {
+    "path": "face/FMA52892.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA52892.stl",
+    "sha256": "a7af6f93c52cd816c3b5f134811ebe1cba5766e0ab170747cff37c089cbcc001",
+    "bytes": 230684
+  },
+  {
+    "path": "face/FMA52893.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA52893.stl",
+    "sha256": "a47bff85f4f2fbde1ed67cdb79688414616f9ca05187425bc2ffa1b841295feb",
+    "bytes": 228084
+  },
+  {
+    "path": "face/FMA52748.stl",
+    "url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA52748.stl",
+    "sha256": "e0321ce797a06e8e14fea22261084262cf28099172224e22f44a60d66c42a888",
+    "bytes": 1082984
   }
 ]

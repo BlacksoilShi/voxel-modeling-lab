@@ -1,0 +1,174 @@
+{
+  "FMA46841": {
+    "zh": "口轮匝肌",
+    "en": "orbicularis oris"
+  },
+  "FMA46759": {
+    "zh": "右额肌",
+    "en": "right frontalis"
+  },
+  "FMA46760": {
+    "zh": "左额肌",
+    "en": "left frontalis"
+  },
+  "FMA46761": {
+    "zh": "右枕肌",
+    "en": "right occipitalis"
+  },
+  "FMA46762": {
+    "zh": "左枕肌",
+    "en": "left occipitalis"
+  },
+  "FMA46782": {
+    "zh": "右眼轮匝肌（眶部）",
+    "en": "orbital part of right orbicularis oculi"
+  },
+  "FMA46783": {
+    "zh": "左眼轮匝肌（眶部）",
+    "en": "orbital part of left orbicularis oculi"
+  },
+  "FMA46785": {
+    "zh": "右眼轮匝肌（睑部）",
+    "en": "palpebral part of right orbicularis oculi"
+  },
+  "FMA46786": {
+    "zh": "左眼轮匝肌（睑部）",
+    "en": "palpebral part of left orbicularis oculi"
+  },
+  "FMA46796": {
+    "zh": "右皱眉肌",
+    "en": "right corrugator supercilii"
+  },
+  "FMA46797": {
+    "zh": "左皱眉肌",
+    "en": "left corrugator supercilii"
+  },
+  "FMA46803": {
+    "zh": "右提上唇鼻翼肌",
+    "en": "right levator labii superioris alaeque nasi"
+  },
+  "FMA46804": {
+    "zh": "左提上唇鼻翼肌",
+    "en": "left levator labii superioris alaeque nasi"
+  },
+  "FMA46806": {
+    "zh": "右提上唇肌",
+    "en": "right levator labii superioris"
+  },
+  "FMA46807": {
+    "zh": "左提上唇肌",
+    "en": "left levator labii superioris"
+  },
+  "FMA46812": {
+    "zh": "右颧大肌",
+    "en": "right zygomaticus major"
+  },
+  "FMA46813": {
+    "zh": "左颧大肌",
+    "en": "left zygomaticus major"
+  },
+  "FMA46814": {
+    "zh": "右颧小肌",
+    "en": "right zygomaticus minor"
+  },
+  "FMA46815": {
+    "zh": "左颧小肌",
+    "en": "left zygomaticus minor"
+  },
+  "FMA46817": {
+    "zh": "右降下唇肌",
+    "en": "right depressor labii inferioris"
+  },
+  "FMA46818": {
+    "zh": "左降下唇肌",
+    "en": "left depressor labii inferioris"
+  },
+  "FMA46823": {
+    "zh": "右提口角肌",
+    "en": "right levator anguli oris"
+  },
+  "FMA46824": {
+    "zh": "左提口角肌",
+    "en": "left levator anguli oris"
+  },
+  "FMA46826": {
+    "zh": "右颏肌",
+    "en": "right mentalis"
+  },
+  "FMA46827": {
+    "zh": "左颏肌",
+    "en": "left mentalis"
+  },
+  "FMA46829": {
+    "zh": "右降口角肌",
+    "en": "right depressor anguli oris"
+  },
+  "FMA46830": {
+    "zh": "左降口角肌",
+    "en": "left depressor anguli oris"
+  },
+  "FMA46835": {
+    "zh": "右颊肌",
+    "en": "right buccinator"
+  },
+  "FMA46836": {
+    "zh": "左颊肌",
+    "en": "left buccinator"
+  },
+  "FMA46839": {
+    "zh": "右笑肌",
+    "en": "right risorius"
+  },
+  "FMA46840": {
+    "zh": "左笑肌",
+    "en": "left risorius"
+  },
+  "FMA49001": {
+    "zh": "右咬肌（浅部）",
+    "en": "superficial part of right masseter"
+  },
+  "FMA49002": {
+    "zh": "左咬肌（浅部）",
+    "en": "superficial part of left masseter"
+  },
+  "FMA49004": {
+    "zh": "右咬肌（深部）",
+    "en": "deep part of right masseter"
+  },
+  "FMA49005": {
+    "zh": "左咬肌（深部）",
+    "en": "deep part of left masseter"
+  },
+  "FMA49007": {
+    "zh": "右颞肌",
+    "en": "right temporalis"
+  },
+  "FMA49008": {
+    "zh": "左颞肌",
+    "en": "left temporalis"
+  },
+  "FMA49012": {
+    "zh": "右翼内肌",
+    "en": "right medial pterygoid"
+  },
+  "FMA49013": {
+    "zh": "左翼内肌",
+    "en": "left medial pterygoid"
+  },
+  "FMA49022": {
+    "zh": "右翼外肌（下头）",
+    "en": "lower head of right lateral pterygoid"
+  },
+  "FMA49023": {
+    "zh": "左翼外肌（下头）",
+    "en": "lower head of left lateral pterygoid"
+  },
+  "FMA49024": {
+    "zh": "右翼外肌（上头）",
+    "en": "upper head of right lateral pterygoid"
+  },
+  "FMA49025": {
+    "zh": "左翼外肌（上头）",
+    "en": "upper head of left lateral pterygoid"
+  }
+}

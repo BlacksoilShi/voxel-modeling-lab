@@ -117,7 +117,8 @@ def main():
     data = bytearray()
     count = 0
     for i, p in enumerate(parts):
-        if p['group'] in ('hair', 'skin') or p['bounds'][0][2] >= 1445:
+        # Facial additions already share one registered surface and solid grid.
+        if p['id'].startswith('face-') or p['group'] in ('hair', 'skin') or p['bounds'][0][2] >= 1445:
             continue
         shift = next((dz for prefix, dz in shifts.items() if p['id'].startswith(prefix)), 0)
         indices, offsets = fit(vertices_of(p), field, shift)

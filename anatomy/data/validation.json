@@ -1,11 +1,11 @@
 {
-  "parts": 2472,
+  "parts": 2515,
   "counts": {
     "skeletal": 296,
     "sensory": 45,
     "nerve": 268,
     "connective": 40,
-    "muscular": 397,
+    "muscular": 440,
     "arterial": 639,
     "brain": 107,
     "cord": 2,
@@ -20,13 +20,13 @@
     "reproductive": 12,
     "urinary": 6
   },
-  "labelVoxelCount": 5251378868,
-  "occupancyRuns": 93487079,
+  "labelVoxelCount": 5259748908,
+  "occupancyRuns": 94168993,
   "meshVolumeComparison": {
     "minMeshVolumeCm3": 0.05,
-    "structures": 2051,
-    "medianAbsolutePercent": 0.039,
-    "p95AbsolutePercent": 0.331,
+    "structures": 2094,
+    "medianAbsolutePercent": 0.038,
+    "p95AbsolutePercent": 0.33,
     "overFivePercent": []
   },
   "sourceVolumeComparison": {

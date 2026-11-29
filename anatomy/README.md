@@ -17,6 +17,8 @@ python3 anatomy/serve.py --port 8786
 
 全身肌骨的静态三维表面使用皮肤约束校正，直接打开 `/viewer/#body/full/all` 可检查全部组织。装配时在 2 mm 网格上填充皮肤轮廓，以平滑位移把浅表组织收回皮下。跨来源的腿部神经先依据足底轮廓校正高度，位移向膝部渐消。该校正用于外观装配；单件原面、标签体素和各运动预设各自使用原有数据。
 
+在「全身肌骨」选择「面肌正面」或「面肌侧面」可查看表情肌和咀嚼肌。肌束可按中文名或 FMA 编号检索，选择单件后可查看 0.25 mm 实体横切。
+
 ## 文件格式
 
 每个部件的 `scale` 表示每毫米的格数。体素中心为 `(index + 0.5) / scale` 毫米。volume 文件存放独立 zlib 数据段。清单中的 volume 为文件序号与部件起始偏移，slabs 为 8 mm 高度编号、部件内偏移、压缩字节数。每段解压后为小端 int16 四元组，依次表示 X 起点、连续格数、Y、Z，并按 Z、Y、X 排序。pose 文件沿用相同编码，偏移见 poses.json。发丝微区有独立局部原点和格距，见 hair.json；hair-micro.gz 存放按发丝构建的行程。
@@ -45,6 +47,7 @@ python3 anatomy/build/groom.py
 python3 anatomy/build/outer-surface.py
 python3 anatomy/build/relations.py
 python3 anatomy/build/thorax.py
+python3 anatomy/build/facial-muscles.py /tmp/anatomy-inputs/face
 python3 anatomy/build/verify.py
 anatomy/node_modules/.bin/esbuild anatomy/viewer/app.js --bundle --minify --outfile=anatomy/viewer/app.min.js
 ```
