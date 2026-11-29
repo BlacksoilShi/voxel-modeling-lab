@@ -1,0 +1,2 @@
+data/*.gz filter=lfs diff=lfs merge=lfs -text
+viewer.min.js linguist-generated whitespace=-blank-at-eol
