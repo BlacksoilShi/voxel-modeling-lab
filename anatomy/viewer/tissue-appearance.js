@@ -197,7 +197,7 @@ export function outerMaterial(p,geometry){
   if(/cornea|anterior chamber|vitreous/.test(name)){tint='#e5edf2';opacity=name.includes('cornea')?.06:.014;roughness=.14;}
   else if(name.includes('sclera'))tint='#e4dbcd';
   else if(name.includes('iris')){tint='#5e4031';roughness=.82;}
-  else if(/lens|choroid|retina/.test(name)){tint='#0e0d0c';roughness=.94;}
+  else if(/\b(?:lens|choroid|retina)\b/.test(name)){tint='#0e0d0c';roughness=.94;}
   const key=tint+opacity;
   if(!shared.has(key)){
     const material=new T.MeshStandardMaterial({color:tint,roughness,transparent:opacity<1,opacity,depthWrite:opacity===1});

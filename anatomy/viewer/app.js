@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id);
 const themes={skeletal:['骨','#e4d6b4'],muscular:['肌肉','#ad6358'],connective:['结缔组织','#e6c8a3'],brain:['脑与脑室','#daaba9'],cord:['脊髓','#ddc9a4'],nerve:['周围神经','#e9be65'],arterial:['动脉','#cb625b'],venous:['静脉','#6889aa'],cardiac:['心脏','#b64c53'],respiratory:['呼吸','#dfab9e'],digestive:['消化','#bd9168'],urinary:['泌尿','#a27a87'],endocrine:['内分泌','#d9a565'],reproductive:['生殖','#bd8d8a'],lymphatic:['淋巴','#91a781'],sensory:['感觉器官','#a7c5c4'],skin:['皮肤','#ddb196'],hair:['毛发','#4c413a']};
 const presets={body:['全身肌骨',['skeletal','muscular','connective']],solid:['全身体素原形',['skin','hair','sensory']],hairMicro:['发丝微区',[]],outer:['外皮毛发',['skin','hair','sensory']],brain:['颅脑',['brain','cord','nerve','sensory']],organs:['胸腹内脏',['cardiac','respiratory','digestive','urinary','endocrine','reproductive']],nerve:['神经',['brain','nerve','cord']],vessels:['血管',['arterial','venous','cardiac']],arm:['左肘联动',['skeletal','muscular','nerve','arterial']],neck:['头颈联动',['skeletal','brain','cord','nerve','hair']],breath:['呼吸联动',['respiratory','cardiac','digestive','muscular']],heart:['心动循环',['cardiac','arterial','venous']]};
 const bookmarks={body:[[0,-85,785],1900,[.20,-1,.02]],outer:[[0,-85,785],1900,[.16,-1,.02]],brain:[[0,-96,1493],285,[.8,-1,.2]],organs:[[0,-105,941],905,[.13,-1,.07]],nerve:[[0,-75,795],1840,[.1,-1,.03]],vessels:[[0,-85,785],1850,[.12,-1,.02]],arm:[[204,-94,1075],625,[.8,-1,.16]],neck:[[0,-90,1457],395,[.7,-1,.15]],breath:[[0,-96,1173],410,[.3,-1,.08]],heart:[[12,-128,1237],215,[.33,-1,.18]]};
-const tissueCorrections={FJ1423:'connective',FJ1423M:'connective',FJ1438:'muscular',FJ1438M:'muscular'};
+const tissueCorrections={FJ1423:'connective',FJ1423M:'connective',FJ1438:'muscular',FJ1438M:'muscular',FJ1471:'connective',FJ1471M:'connective'};
 const organNames={'髂胫束':'iliotibial tract','阔筋膜张肌':'tensor fasciae latae','肩胛':'scapula','肱二头肌':'biceps brachii','肱三头肌':'triceps brachii','肱骨':'humerus','桡骨':'radius','尺骨':'ulna','尺神经':'ulnar nerve','正中神经':'median nerve','坐骨神经':'sciatic nerve','头发':'hair of head','皮肤':'skin','小脑':'cerebellum','脊髓':'spinal cord','心室':'ventricle','主动脉':'aorta','肾':'kidney','肝':'hepato','肺':'pulmonary','横膈':'diaphragm'};
 const $status=$('loading'),canvas=$('scene'),stage=$('stage'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setClearColor(0x203036);renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,1,9000);camera.up.set(0,0,1);
@@ -167,7 +167,7 @@ function portraitGaze(mesh,enabled){
  const state=mesh.userData;
  if(!state.eyeAim&&enabled){
   const name=state.p.name.toLowerCase();
-  if(state.p.group!=='sensory'||!/cornea|iris|sclera|lens|choroid|retina|eyeball|vitreous|corona ciliaris/.test(name))return;
+  if(state.p.group!=='sensory'||!/\b(?:cornea|iris|sclera|lens|choroid|retina|eyeball|vitreous|corona ciliaris)\b/.test(name))return;
   const left=name.includes('left');
   const pivot=new T.Vector3(left?29.16:-30.47,-152.,1518.07);
   const iris=new T.Vector3(left?29.76:-31.08,-161.16,1517.74);
