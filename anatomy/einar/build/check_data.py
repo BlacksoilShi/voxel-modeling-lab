@@ -23,6 +23,7 @@ for group,pitch in m['pitch'].items():
         if group=='satchel':assert center[:,2].min()>700,p['id']
         if 'meshOffset' not in p:continue
         d=np.load(work/'meshes'/(p['id']+'.npz'))
+        if p['id'] in ('GEO-einar_hat','GEO-einar_sweater'):d=np.load(work/(p['id']+'-knit.npz'))
         tri=d['v'][d['f']];area=np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1).astype('f8')
         count=min(2000,max(96,len(tri)//5))
         triangles=tri[rng.choice(len(tri),count,p=area/area.sum())]

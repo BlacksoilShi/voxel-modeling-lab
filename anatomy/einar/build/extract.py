@@ -57,7 +57,9 @@ for o in original:
     for m in o.modifiers:
         if m.type=='SUBSURF':
             m.show_viewport=True
-            m.levels=2 if o.name in ('GEO-einar_head','GEO-einar_jacket_main','GEO-einar_pants_main') else 1
+            m.levels=3 if o.name=='GEO-einar_head' else 2 if o.name in ('GEO-einar_jacket_main','GEO-einar_pants_main','GEO-einar_hat') else 1
+        elif m.type=='NODES' and m.name=='RIG-Displacement':
+            m.show_viewport=True
         elif m.type in ('ARMATURE','LATTICE','NODES','CORRECTIVE_SMOOTH','SURFACE_DEFORM','MULTIRES'):
             m.show_viewport=False
     o.update_tag()
@@ -66,6 +68,7 @@ bpy.context.view_layer.update()
 selected=[(o,o,group(o)) for o in original if group(o) and o.type=='MESH']
 dg=bpy.context.evaluated_depsgraph_get()
 index=[]
+relief={}
 for src,o,g in selected:
     obj=o.evaluated_get(dg);m=obj.to_mesh();m.calc_loop_triangles()
     f=arr(m.loop_triangles,'vertices',3,'i4')
@@ -96,6 +99,17 @@ for src,o,g in selected:
     np.savez(dst/(src.name+'.npz'),influence=influence,strength=strength,bones=names_b,rigid=rigid,v=v,f=f,mat=indices,colors=(colors*255).round().astype('u1'),uv=uv,w=w)
     index.append(dict(name=src.name,group=g,materials=names,triangles=len(f)))
     obj.to_mesh_clear()
+    displacement=src.modifiers.get('RIG-Displacement')
+    if displacement and displacement.type=='NODES':
+        displacement.show_viewport=False
+        bpy.context.view_layer.update()
+        neutral=src.evaluated_get(dg);base=neutral.to_mesh()
+        neutral_v=world(src,arr(base.vertices,'co',3,'f4'))
+        delta=np.linalg.norm(v-neutral_v,axis=1)
+        relief[src.name]={'vertices':len(v),'p95Mm':float(np.percentile(delta,95)),'maxMm':float(delta.max())}
+        neutral.to_mesh_clear()
+        displacement.show_viewport=True
+        bpy.context.view_layer.update()
 for src in original:
     if src.type!='CURVES' or 'GEO-einar_' not in src.name: continue
     d=src.data
@@ -104,5 +118,6 @@ for src in original:
     offset=arr(d.curve_offset_data,'value',1,'i4').ravel()
     np.savez(dst/(src.name+'.npz'),v=pos,offset=offset)
     index.append(dict(name=src.name,group='strands',curves=len(offset)-1))
+(work/'relief.json').write_text(json.dumps(relief))
 (work/'objects.json').write_text(json.dumps(index))
 print('Extracted',len(index),'parts')

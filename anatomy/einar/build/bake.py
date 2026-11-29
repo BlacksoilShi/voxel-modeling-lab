@@ -6,18 +6,20 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import binary_fill_holes
 from atlas import assets
+from surface_material import SurfaceMaterial,sample,knit
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'data'
 WORK=Path(sys.argv[1]); DATA.mkdir(exist_ok=True)
 subprocess.run(['c++','-O3','-std=c++17',str(ROOT/'build/raster.cpp'),'-o',str(WORK/'raster')],check=True)
-pitch={'skin':.85,'strands':.55,'eyes':.28,'lashes':.32,'hairbase':.85,'mechanical':1.8,'jacket':2,'pants':2.5,'boots':2,'hat':1.5,'satchel':2,'glove':1.5,'sweater':2,'bone':2.5,'underbody':2.5}
+pitch={'skin':.45,'strands':.30,'eyes':.28,'lashes':.22,'hairbase':.85,'mechanical':1.15,'jacket':1.20,'pants':1.55,'boots':1.45,'hat':.48,'satchel':1.40,'glove':.85,'sweater':.95,'bone':2.5,'underbody':2.5}
 streams={};parts=[]; offsets=defaultdict(int)
 def write(key,data):
     if key not in streams:streams[key]=gzip.GzipFile(str(DATA/(key+'.gz')),'wb',compresslevel=5,mtime=0)
     pos=offsets[key];streams[key].write(data);offsets[key]+=len(data)
     return pos
 celltype=np.dtype([('p','<i2',3),('c','u1',3),('n','i1',3)])
-def raster(tri,p):
-    return np.frombuffer(subprocess.run([str(WORK/'raster'),str(p)],input=np.ascontiguousarray(tri,'<f4').tobytes(),stdout=subprocess.PIPE,check=True).stdout,celltype)
+def raster(tri,p,mapping=False):
+    args=[str(WORK/'raster'),str(p)]+([str(WORK/'cell-map.bin')] if mapping else [])
+    return np.frombuffer(subprocess.run(args,input=np.ascontiguousarray(tri,'<f4').tobytes(),stdout=subprocess.PIPE,check=True).stdout,celltype)
 def store(ident,name,g,cells,record):
     if not len(cells):return
     part=dict(id=ident,name=name,group=g,offset=write(g,cells.tobytes())//12,count=len(cells),**record)
@@ -40,29 +42,41 @@ def curves(v,off,ident,p):
     cells=np.empty(len(idx),celltype);cells['p']=xyz[idx]
     root=np.searchsorted(off[1:],i[k[idx]])
     tone=((root.astype('int64')*16807)%127)/126.
+    # Root-to-tip pigment for the grey groom. Each occupied cell also keeps
+    # the local direction of its strand, used for anisotropic shading.
     dark='eyelash' in ident or 'nose' in ident
-    cells['c']=((np.array([43,33,30]) if dark else [64,54,48])+tone[:,None]*(35 if dark else 84)).astype('u1')
-    # Approximate the groom envelope normal from the cranium for diffuse lighting.
-    normal=cells['p']*p-[0,-38,1690];normal/=np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1)
-    cells['n']=np.rint(normal*127);return cells
+    scalp='hair' in ident and 'ears' not in ident
+    factor=(i[k[idx]]-off[root])/np.maximum(off[root+1]-off[root]-1,1)
+    if dark:base=[46,36,31];variation=[38,35,32]
+    elif scalp:base=[80,74,65];variation=[93,94,91]
+    else:base=[108,98,81];variation=[112,116,120]
+    cells['c']=np.clip(np.array(base)+tone[:,None]*variation+(factor[:,None]-.45)*18,0,255)
+    tangents=d[k[idx]]
+    tangents/=np.maximum(np.linalg.norm(tangents,axis=1,keepdims=True),1.e-8)
+    cells['n']=np.rint(tangents*127);return cells
 
 def bake_source():
-    texture=np.asarray(Image.open(WORK/'source/textures/face/einar_skin.albedo.tif').convert('RGB'))
-    cloth=np.asarray(Image.open(WORK/'source/textures/einar.clothing.color_base.tif').convert('RGB'))
+    bounds=json.loads((ROOT/'materials/bounds.json').read_text())
+    relief=json.loads((WORK/'relief.json').read_text())
     for it in json.loads((WORK/'objects.json').read_text()):
         name=it['name'];g=it['group'];d=np.load(WORK/'meshes'/(name+'.npz'));v=d['v']
         if g=='strands':
             if 'eyelash' in name:g='lashes'
             store(name,name,g,curves(v,d['offset'],name,pitch[g]),{'curves':it['curves']});continue
         if name.startswith('GEO-eye'):g='eyes'
-        f=d['f'];tri=np.empty((len(f),3,6),'f4');tri[:,:,:3]=v[f]
-        tri[:,:,3:]=d['colors'][np.minimum(d['mat'],len(d['colors'])-1)][:,None,:]
-        if len(d['uv']):
-            uv=d['uv']%1
-            image=texture if name=='GEO-einar_head' else cloth
-            tex=image[((1-uv[:,:,1])*len(image)).astype(int)%len(image),(uv[:,:,0]*image.shape[1]).astype(int)%image.shape[1]]
-            if name=='GEO-einar_head':tri[:,:,3:]=tex
-            else:tri[:,:,3:]=np.where((tex.max(2)>16)[:,:,None],tex*.75+tri[:,:,3:]*.25,tri[:,:,3:])
+        f=d['f'];uv=d['uv'];mat=d['mat']
+        if name in ('GEO-einar_hat','GEO-einar_sweater'):
+            v,f,uv,mat,shift=knit(ROOT,name,v,f,uv,mat,bounds)
+            np.savez(WORK/(name+'-knit.npz'),v=v,f=f)
+            relief[name]={'vertices':len(v),'p95Mm':float(np.percentile(abs(shift),95)),'maxMm':float(abs(shift).max())}
+        tri=np.empty((len(f),3,6),'f4');tri[:,:,:3]=v[f]
+        tri[:,:,3:]=d['colors'][np.minimum(mat,len(d['colors'])-1)][:,None,:]
+        material=None
+        if name in bounds:
+            material=SurfaceMaterial(ROOT,name,uv,v,f,bounds)
+            for start in range(0,len(f),60000):
+                sub=slice(start,start+60000)
+                tri[sub,:,3:]=sample(material.color,material.uv[sub])
         if g=='hairbase':tri[:,:,3:]=[80,69,61]
         if name in ('GEO-eye.L','GEO-eye.R'):
             colors={'eyes.pupil':[29,22,17],'eyes.iris':[104,92,66],'eyes.white':[199,180,163]}
@@ -80,7 +94,11 @@ def bake_source():
         np.add.at(col,f.ravel(),tri[:,:,3:].reshape(-1,3))
         raw=np.rint(v*10).astype('<i2').tobytes()+(col/den[:,None]).astype('u1').tobytes()+f.astype('<u4').tobytes()
         ref={'meshOffset':write('mesh',raw),'vertices':len(v),'triangles':len(f)}
-        store(name,name,g,raster(tri,pitch[g]),ref)
+        cells=raster(tri,pitch[g],material is not None)
+        if material:cells=material.project(cells,WORK/'cell-map.bin')
+        store(name,name,g,cells,ref)
+
+    (DATA/'surface-relief.json').write_text(json.dumps(relief))
 
 def bake_atlas():
     for ident,name,g,v,f in assets(WORK):

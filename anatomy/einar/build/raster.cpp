@@ -11,13 +11,17 @@
 struct Corner { float p[3], color[3]; };
 struct Cell { int16_t grid[3]; uint8_t color[3]; int8_t normal[3]; };
 static_assert(sizeof(Cell)==12);
-struct Hit { Cell cell; float distance; };
+struct Hit { Cell cell; float distance; uint32_t face; float w1,w2; };
 int main(int argc,char** argv) {
- if(argc!=2)return 2;
+ if(argc<2 || argc>3)return 2;
+ FILE* mapping=argc==3?std::fopen(argv[2],"wb"):nullptr;
+ if(argc==3 && !mapping)return 3;
+ uint32_t face=0;
  const float pitch=std::atof(argv[1]);
  if(!(pitch>0))return 2;
  Corner t[3]; std::unordered_map<uint64_t,Hit> cells;
  while(std::fread(t,sizeof(t),1,stdin)==1){
+  uint32_t current=face++;
   float u[3],v[3],n[3];
   for(auto &c:t)for(float &x:c.p)x/=pitch;
   for(int j=0;j<3;j++){u[j]=t[1].p[j]-t[0].p[j];v[j]=t[2].p[j]-t[0].p[j];}
@@ -43,7 +47,7 @@ int main(int argc,char** argv) {
     float distance=std::abs((g[d]+.5f-z)*n[d])/length;
     uint64_t key=(uint64_t(uint16_t(g[2]))<<32)|(uint64_t(uint16_t(g[1]))<<16)|uint16_t(g[0]);
     auto it=cells.find(key);if(it!=cells.end()&&it->second.distance<=distance)continue;
-    Hit h{}; h.distance=distance;
+    Hit h{}; h.distance=distance;h.face=current;h.w1=w1/total;h.w2=w2/total;
     for(int j=0;j<3;j++){
      h.cell.grid[j]=g[j];h.cell.normal[j]=std::lround(n[j]/length*127);
      h.cell.color[j]=std::clamp(std::lround((w0*t[0].color[j]+w1*t[1].color[j]+w2*t[2].color[j])/total),0l,255l);
@@ -52,5 +56,10 @@ int main(int argc,char** argv) {
   }
  }
  std::vector<uint64_t> keys;for(auto &kv:cells)keys.push_back(kv.first);std::sort(keys.begin(),keys.end());
- for(auto key:keys)if(std::fwrite(&cells[key].cell,sizeof(Cell),1,stdout)!=1)return 3;
+ for(auto key:keys){
+  const auto& hit=cells[key];
+  if(std::fwrite(&hit.cell,sizeof(Cell),1,stdout)!=1)return 3;
+  if(mapping){std::fwrite(&hit.face,4,1,mapping);std::fwrite(&hit.w1,4,1,mapping);std::fwrite(&hit.w2,4,1,mapping);}
+ }
+ if(mapping && std::fclose(mapping))return 3;
 }
