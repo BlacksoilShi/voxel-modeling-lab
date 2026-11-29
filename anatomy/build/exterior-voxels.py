@@ -150,37 +150,88 @@ class Pack:
                 for p in self.pages+self.blocks:gz.write(p)
         return dict(origin=origin.tolist(),size=shape,scale=s,occupied=self.cells,mixed=self.mixed)
 
+def sculpt_body(origin,shape,s):
+    from scipy.ndimage import maximum_filter
+    from body_geometry import body_field
+    w,h,depth=shape
+    reference=Pack()
+    for start in range(0,depth,8):
+        reference.append(np.stack([baseline(origin[2]+(iz+.5)/s,origin,(h,w),s) for iz in range(start,start+8)]))
+    base=reference.save('body-reference',origin,shape,s)
+    pages=np.frombuffer(b''.join(reference.pages),'<u4').reshape(depth//8,h//8,w//8)
+    cells=np.frombuffer(b''.join(reference.blocks),'u1').reshape(-1,256)
+    # Expand the destination band by the actual maximum shift plus half a
+    # cell. Thin extremities can move into previously empty neighbouring bricks.
+    field=body_field()
+    radius=int(np.ceil((np.max(abs(field.values))*s+.5)/8))
+    active=maximum_filter(pages!=0,size=2*radius+1)
+    def labels(x,y,z):
+        ok=(x>=0)&(x<w)&(y>=0)&(y<h)&(z>=0)&(z<depth)
+        result=np.zeros(x.shape,'u1')
+        x,y,z=x[ok],y[ok],z[ok]
+        brick=pages[z//8,y//8,x//8];mixed=brick>=16
+        value=brick.astype('u1')
+        index=((z[mixed]%8)*8+y[mixed]%8)*8+x[mixed]%8
+        byte=cells[brick[mixed]-16,index//2]
+        value[mixed]=(byte>>(4*(index%2)))&15
+        result[ok]=value
+        return result
+    changed=0;new=Pack()
+    for k,block in enumerate(active):
+        y,x=np.nonzero(block.repeat(8,axis=0).repeat(8,axis=1))
+        slab=np.zeros((8,h,w),'u1')
+        for j in range(8):
+            z=np.full_like(x,8*k+j)
+            points=origin+(np.column_stack((x,y,z))+.5)/s
+            delta=field.sample(points)
+            near=np.max(abs(delta),axis=1)>.20
+            original=labels(x,y,z);values=original.copy()
+            if near.any():
+                query=points[near]
+                inverse=query-delta[near]
+                for _ in range(2):
+                    inverse=query-field.sample(inverse)
+                coords=np.floor((inverse-origin)*s).astype('i4')
+                values[near]=labels(*coords.T)
+            changed+=np.count_nonzero(values!=original)
+            slab[j,y,x]=values
+        new.append(slab)
+    info=dict(body=new.save('body',origin,shape,s),reference=base,changed=int(changed))
+    (DATA/'exterior-body.json').write_text(json.dumps(info,separators=(',',':')))
+    print(info,flush=True)
+
+
 def build(zone):
-    if zone=='head':origin=np.array([-96,-216,1412]);shape=[768,1032,1048];s=4
-    else:origin=np.array([-340,-252,-80]);shape=[1360,608,2984];s=2
-    w,h,depth=shape;old=Pack();new=Pack();locks,count=make_locks(origin,s,depth) if zone=='head' else (None,0)
-    lids=make_lids(origin,s,depth) if zone=='head' else None
-    brows=make_brows(origin,s,depth) if zone=='head' else None
+    if zone=='body':
+        return sculpt_body(np.array([-340,-252,-80]),[1360,608,2984],2)
+    origin=np.array([-96,-216,1412]);shape=[768,1032,1048];s=4
+    w,h,depth=shape;old=Pack();new=Pack()
+    locks,count=make_locks(origin,s,depth)
+    lids=make_lids(origin,s,depth)
+    brows=make_brows(origin,s,depth)
     adds=drops=0;bands={}
     for start in range(0,depth,8):
         slabs=[];original=[]
         for iz in range(start,start+8):
             z=origin[2]+(iz+.5)/s
             a=baseline(z,origin,(h,w),s)
-            if zone=='head':
-                ref=a.copy();original.append(ref)
-                if np.any(a==5):
-                    a=baseline(z,origin,(h,w),s,include_brows=False)
-                sculpt_face(a,z,origin,s);stamp(a,z,origin,s,lids[iz],1);stamp(a,z,origin,s,locks[iz])
-                stamp(a,z,origin,s,brows[iz],5)
-                added=int(np.count_nonzero((a>0)&(ref==0)));removed=int(np.count_nonzero((a==0)&(ref>0)))
-                adds+=added;drops+=removed
-                if added or removed:
-                    band=int(z//8)*8;b=bands.setdefault(band,[0,0]);b[0]+=added;b[1]+=removed
+            ref=a.copy();original.append(ref)
+            if np.any(a==5):
+                a=baseline(z,origin,(h,w),s,include_brows=False)
+            sculpt_face(a,z,origin,s);stamp(a,z,origin,s,lids[iz],1);stamp(a,z,origin,s,locks[iz])
+            stamp(a,z,origin,s,brows[iz],5)
+            added=int(np.count_nonzero((a>0)&(ref==0)));removed=int(np.count_nonzero((a==0)&(ref>0)))
+            adds+=added;drops+=removed
+            if added or removed:
+                band=int(z//8)*8;b=bands.setdefault(band,[0,0]);b[0]+=added;b[1]+=removed
             slabs.append(a)
         new.append(np.stack(slabs))
-        if original:old.append(np.stack(original))
+        old.append(np.stack(original))
         if start%256==0:print(zone,start,'/',depth,flush=True)
     info={zone:new.save(zone,origin,shape,s)}
-    if zone=='head':
-        info['reference']=old.save('reference',origin,shape,s)
-        info.update(added=adds,removed=drops,hairLocks=count,changedByHeight=bands)
+    info['reference']=old.save('reference',origin,shape,s)
+    info.update(added=adds,removed=drops,hairLocks=count,changedByHeight=bands)
     (DATA/f'exterior-{zone}.json').write_text(json.dumps(info,separators=(',',':')))
-    print(info if zone=='body' else (zone,count,adds,drops),flush=True)
+    print((zone,count,adds,drops),flush=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('zone',choices=['head','body']);build(ap.parse_args().zone)

@@ -132,6 +132,27 @@ function finish(shader,kind){
     diffuseColor.rgb*=1.+(bodyDetail.rbr-.5)*vec3(.030,.041,.045);
     float mottling=grain(tissueP.xz*.041+grain(tissueP.yz*.063))-.5;
     diffuseColor.rgb*=1.+vec3(.052,.088,.099)*mottling*(1.-fade);
+    vec3 bodyP=vec3(abs(tissueP.x),tissueP.yz);
+    float toe=1.-smoothstep(-25.,24.,tissueP.z);
+    float hand=smoothstep(205.,230.,bodyP.x)*(1.-smoothstep(795.,832.,bodyP.z));
+    float digits=max(toe,hand);
+    float knee=exp(-dot((bodyP-vec3(83.,-134.,381.))/vec3(40.,40.,31.),(bodyP-vec3(83.,-134.,381.))/vec3(40.,40.,31.)));
+    float elbow=exp(-dot((bodyP-vec3(221.,-36.,1052.))/vec3(33.,29.,37.),(bodyP-vec3(221.,-36.,1052.))/vec3(33.,29.,37.)));
+    float palm=hand*smoothstep(.30,.92,-tissueN.y);
+    float sole=toe*smoothstep(.34,.94,-tissueN.z);
+    float glabrous=max(palm,sole);
+    vec2 ridgesUV=vec2(bodyP.x*.60+bodyP.z*.38,bodyP.z*.67-bodyP.x*.26+bodyP.y*.34);
+    float ridgePhase=12.3*ridgesUV.y+4.*sin(ridgesUV.x*.33)+2.*sin(ridgesUV.y*.16+ridgesUV.x*.13);
+    detailHeight+=glabrous*.021*filteredWave(ridgePhase);
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.10,1.055,1.015),glabrous);
+    float warmth=.18*digits+.32*(knee+elbow);
+    float fleck=grain(tissueP.xz*.096+drift*.13)-.5;
+    diffuseColor.rgb*=vec3(1.+.12*warmth,1.-.26*warmth,1.-.25*warmth);
+    diffuseColor.rgb*=1.+(1.-fade)*vec3(.055,.091,.110)*(mottling+.35*fleck);
+    // Center the areola on the measured local projection of the atlas chest.
+    vec2 areolarP=vec2((bodyP.x-108.)/11.3,(bodyP.z-1199.)/10.8);
+    float areola=(1.-smoothstep(.76,1.18,length(areolarP)+.075*fleck))*smoothstep(170.,202.,-bodyP.y);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.75,.53,.51),areola*(.91+.15*fleck));
     vec2 uvLip=(tissueP.xz-vec2(-27.,1448.))/vec2(53.,18.);
     // Clamp-to-edge sampling repeats tinted border texels beyond the lip rectangle.
     vec2 edgeMm=min(uvLip,1.-uvLip)*vec2(53.,18.);
@@ -242,6 +263,20 @@ export function outerMaterial(p,geometry){
   return shared.get(key);
 }
 
+export async function loadNails(){
+  const geo=await loadOuterSurface('nails');
+  const mat=new T.MeshPhysicalMaterial({color:0xdab0a0,roughness:.44,clearcoat:.35,clearcoatRoughness:.28,side:T.DoubleSide});
+  mat.onBeforeCompile=s=>{
+    s.vertexShader='attribute vec2 plateUV;varying vec2 nailP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nnailP=plateUV*2.-1.;');
+    s.fragmentShader='varying vec2 nailP;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float edge=smoothstep(.78,.95,nailP.y);
+      float moon=(1.-smoothstep(.76,1.,length(vec2(nailP.x/.77,(nailP.y+1.12)/.51))))*.34;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.65,.54),.75*edge+moon);
+      diffuseColor.rgb*=1.-.12*pow(abs(nailP.x),4.);`);
+  };
+  return new T.Mesh(geo,mat);
+}
+
 export async function loadLidMargin(){
   const geo=await loadOuterSurface('lid-margin');
   const mat=new T.MeshPhysicalMaterial({color:0xc08d83,roughness:.40,clearcoat:.58,clearcoatRoughness:.14,side:T.DoubleSide,transparent:true,depthWrite:false});
@@ -268,9 +303,9 @@ export async function loadOuterSurface(id){
   g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bytes,20+6*n,3*n),3,true));
   const indices=bytes.slice(20+9*n);
   g.setIndex(new T.BufferAttribute(n<65536?new Uint16Array(indices,0,f*3):new Uint32Array(indices,0,f*3),1));
-  if(id==='lid-margin'){
+  if(id==='lid-margin'||id==='nails'){
     const tail=20+9*n+3*f*(n<65536?2:4);
-    g.setAttribute('lidContact',new T.BufferAttribute(new Uint8Array(bytes,tail,2*n),2,true));
+    g.setAttribute(id==='nails'?'plateUV':'lidContact',new T.BufferAttribute(new Uint8Array(bytes,tail,2*n),2,true));
   }
   return g;
 }

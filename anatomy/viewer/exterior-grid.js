@@ -166,7 +166,7 @@ export const solidLabels=['空气','皮肤','头发或体毛','眼球','外耳',
 export class Exterior {
   constructor(limit){this.limit=limit;this.group=new T.Group();this.grids=[];this.mask=126;}
   async load(ref){
-    const grids=await Promise.all([get('body',this.limit),get(ref?'reference':'head',this.limit)]);
+    const grids=await Promise.all([get(ref?'body-reference':'body',this.limit),get(ref?'reference':'head',this.limit)]);
     return grids;
   }
   use(grids,active,facets){

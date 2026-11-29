@@ -7,6 +7,7 @@ export async function loadGroom(id) {
   const [count,steps]=new Uint32Array(raw,0,2),origin=new Float32Array(raw,8,3);
   const centers=new Uint16Array(raw,20,count*steps*3);
   const radii=new Uint8Array(raw,20+centers.byteLength,count),tints=new Uint8Array(raw,20+centers.byteLength+count,count);
+  const bodyHair=id==='body-hair',precision=bodyHair?32:128;
   const sides=3,total=count*steps*sides;
   const positions=new Float32Array(total*3),normals=new Int8Array(total*3),colors=new Uint8Array(total*3);
   const index=new Uint32Array(count*(steps-1)*sides*6);
@@ -25,10 +26,11 @@ export async function loadGroom(id) {
       for(let k=0;k<sides;k++){
         const [c,s]=radial[k];out.copy(u).multiplyScalar(c).addScaledVector(v,s);
         for(let h=0;h<3;h++){
-          positions[3*(base+k)+h]=origin[h]+centers[pos+h]/128+out.getComponent(h)*radius;
+          positions[3*(base+k)+h]=origin[h]+centers[pos+h]/precision+out.getComponent(h)*radius;
           normals[3*(base+k)+h]=Math.round(out.getComponent(h)*127);
         }
-        colors.set([Math.round(7+tone*24+3*t),Math.round(4+tone*14+2*t),Math.round(3+tone*9+t)],3*(base+k));
+        const pigment=bodyHair?[40+tone*34,24+tone*22,17+tone*14]:[7+tone*24+3*t,4+tone*14+2*t,3+tone*9+t];
+        colors.set(pigment,3*(base+k));
         if(j+1<steps){
           const a=base+k,b=base+(k+1)%sides;
           index[at++]=a;index[at++]=b;index[at++]=a+sides;index[at++]=b;index[at++]=b+sides;index[at++]=a+sides;

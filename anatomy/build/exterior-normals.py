@@ -42,4 +42,4 @@ def generate(key):
         with gzip.GzipFile(fileobj=f,mode='wb',mtime=0,filename='',compresslevel=5) as gz:gz.write(output)
     print(key,n,'gradient bricks',flush=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('key',choices=['head','reference','body']);generate(ap.parse_args().key)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('key',choices=['head','reference','body','body-reference']);generate(ap.parse_args().key)

@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {contactDetail,detailNormals,sourceGeometry,voxelPatch,surfacePlane,specimenRows,nativePlane,nativePatch} from './atlas-detail.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {surfaceMaterial,outerMaterial,loadLidMargin,loadOuterSurface,loadLipMask,pickOnlyMaterial} from './tissue-appearance.js';
+import {surfaceMaterial,outerMaterial,loadNails,loadLidMargin,loadOuterSurface,loadLipMask,pickOnlyMaterial} from './tissue-appearance.js';
 import {loadGroom,loadLocks} from './groom.js';
 import {Exterior,solidLabels} from './exterior-grid.js';
 import {makeHair} from './hair.js';
@@ -45,9 +45,9 @@ function yawTo(rad){
 }
 ctl.addEventListener('start',()=>spinState(false));
 const regionViews={
- solid:{full:['全身',[0,-90,785],1850,[.2,-1,.02]],face:['正面',[0,-91,1530],285,[0,-1,0]],side:['侧面',[0,-91,1530],285,[1,0,0]],back:['背面',[0,-91,1530],285,[0,1,0]],nose:['鼻唇',[0,-184,1475],92,[.7,-1,.04]],ear:['耳廓',[73,-85,1510],86,[1,.22,.02]],locks:['后脑发束',[18,15,1550],94,[.4,1,.18]],hand:['手部',[270,-128,735],185,[.66,.85,.09]]},
+ solid:{full:['全身',[0,-90,785],1850,[.2,-1,.02]],face:['正面',[0,-91,1530],285,[0,-1,0]],side:['侧面',[0,-91,1530],285,[1,0,0]],back:['背面',[0,-91,1530],285,[0,1,0]],nose:['鼻唇',[0,-184,1475],92,[.7,-1,.04]],ear:['耳廓',[73,-85,1510],86,[1,.22,.02]],locks:['后脑发束',[18,15,1550],94,[.4,1,.18]],chest:['肩胸',[0,-120,1182],522,[.28,-1,.13]],scapula:['肩背',[0,-42,1206],475,[.32,1,.1]],knee:['膝部',[83,-87,365],230,[.48,-1,.09]],foot:['足背',[103,-140,-28],248,[.53,-.65,.78]],hand:['手部',[270,-128,735],185,[.66,.85,.09]]},
  body:{full:['全身',...bookmarks.body],face:['面肌正面',[0,-116,1518],245,[0,-1,0]],faceSide:['面肌侧面',[0,-109,1518],245,[1,-.12,0]],chest:['肩胸',[0,-94,1273],372,[.22,-1,.12]],abdomen:['腹部正中',[0,-164,984],459,[0,-1,0]],arm:['前臂',[211,-84,988],210,[.75,-1,.17]],thigh:['大腿外侧',[-124,-75,638],690,[-1,-.06,.015]],leg:['膝周',[101,-66,401],225,[.45,-1,.06]]},
- outer:{full:['全身',...bookmarks.outer],face:['面部',[0,-120,1529],276,[.24,-1,.06]],side:['侧脸',[0,-90,1530],278,[1,-.045,.015]],back:['后脑',[0,-80,1532],278,[.15,1,.06]],mouth:['鼻唇',[0,-180,1476],94,[.27,-1,-.03]],brow:['眉发际',[22,-160,1553],82,[.23,-1,.16]],hand:['手背',[270,-128,737],185,[.66,.85,.09]]},
+ outer:{full:['全身',...bookmarks.outer],face:['面部',[0,-120,1529],276,[.24,-1,.06]],side:['侧脸',[0,-90,1530],278,[1,-.045,.015]],back:['后脑',[0,-80,1532],278,[.15,1,.06]],mouth:['鼻唇',[0,-180,1476],94,[.27,-1,-.03]],brow:['眉发际',[22,-160,1553],82,[.23,-1,.16]],chest:['躯干正面',[0,-120,1135],635,[.2,-1,.12]],scapula:['肩背',[0,-42,1206],460,[.32,1,.10]],arm:['肘与前臂',[211,-85,1010],350,[.85,.48,.07]],knee:['膝部',[83,-87,365],230,[.48,-1,.09]],calf:['小腿后侧',[80,-65,209],402,[.53,1,.04]],foot:['足背',[103,-140,-28],248,[.53,-.65,.78]],hand:['手背',[267,-134,739],187,[.27,.94,-.52]]},
  hairMicro:{bundle:['整束'],roots:['发根'],shaft:['单根']}
 };
 const groomMeshes=new Map(),groomLoads=new Map(),outerSurfaces=new Map(),outerLoads=new Map();
@@ -232,12 +232,15 @@ function portraitShadows(enabled){
  portraitFill.visible=enabled;key.intensity=enabled?.82:1.72;
  renderer.shadowMap.enabled=enabled;key.castShadow=enabled;
  if(!enabled)return;
- key.target.position.set(0,-88,1530);key.target.updateMatrixWorld();
- key.position.copy(key.target.position).add(toV([-250,-520,280]));
+ const head=ctl.target.z>1370;
+ const span=camera.position.distanceTo(ctl.target)*Math.tan(camera.fov*Math.PI/360);
+ const extent=head?139:Math.max(130,span*1.2);
+ if(head)key.target.position.set(0,-88,1530);else key.target.position.copy(ctl.target);key.target.updateMatrixWorld();
+ key.position.copy(key.target.position).addScaledVector(toV([-250,-520,280]),Math.max(1,extent/400));
  key.shadow.mapSize.set(2048,2048);
- Object.assign(key.shadow.camera,{left:-139,right:139,top:139,bottom:-139,near:280,far:980});
+ Object.assign(key.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent,near:head?280:2,far:head?980:extent*3+1000});
  key.shadow.camera.updateProjectionMatrix();
- key.shadow.normalBias=.15;key.shadow.bias=-.00018;
+ key.shadow.normalBias=Math.max(.15,extent*.0014);key.shadow.bias=-.00018;
  renderer.shadowMap.needsUpdate=true;
 }
 async function refresh(){
@@ -255,16 +258,19 @@ async function refresh(){
  for(const m of groomMeshes.values())m.visible=false;
  const outerView=mode==='outer'&&!focused&&hdOn()&&display==='surface';
  const exterior=outerView&&camera.position.distanceTo(ctl.target)<1450;
- const headShadows=exterior&&ctl.target.z>1370;
+ const headClose=exterior&&ctl.target.z>1370;
+ const headShadows=outerView;
  if(mode==='outer')portraitShadows(headShadows);
- const groomParts=outerView&&active.has('hair')?(exterior?['FJ2813','FJ2812','locks','loose','lashes']:['farLocks']):[];
- if(exterior&&active.has('sensory')&&active.has('skin'))groomParts.push('lidMargin');
+ const groomParts=outerView&&active.has('hair')?(headClose?['FJ2813','FJ2812','locks','loose','lashes']:['farLocks']):[];
+ if(outerView&&active.has('skin')&&!headClose)groomParts.push('nails');
+ if(exterior&&!headClose&&active.has('hair'))groomParts.push('body-hair');
+ if(headClose&&active.has('sensory')&&active.has('skin'))groomParts.push('lidMargin');
  for(const id of groomParts){
-   if(!groomLoads.has(id))groomLoads.set(id,(id==='lidMargin'?loadLidMargin():id==='locks'||id==='farLocks'?loadLocks(id==='farLocks'):loadGroom(id)).then(g=>{g.visible=false;scene.add(g);groomMeshes.set(id,g);
+   if(!groomLoads.has(id))groomLoads.set(id,(id==='nails'?loadNails():id==='lidMargin'?loadLidMargin():id==='locks'||id==='farLocks'?loadLocks(id==='farLocks'):loadGroom(id)).then(g=>{g.visible=false;scene.add(g);groomMeshes.set(id,g);
     if(id==='locks')g.children[0].castShadow=true;
     if(id==='FJ2812')g.castShadow=true;}).catch(e=>{groomLoads.delete(id);throw e;}));
  }
- const refine=exterior?visible.filter(p=>['FJ2810','FJ2811','FJ2813'].includes(p.id)):[];
+ const refine=outerView?visible.filter(p=>p.id==='FJ2810'||(headClose&&['FJ2811','FJ2813'].includes(p.id))):[];
  for(const p of refine){
    if(!outerLoads.has(p.id))outerLoads.set(p.id,loadOuterSurface(p.id).then(g=>outerSurfaces.set(p.id,g)).catch(e=>{outerLoads.delete(p.id);throw e;}));
  }
@@ -283,7 +289,7 @@ async function refresh(){
  if(gen!==loadGen)return;
  lastScale=camera.position.distanceTo(ctl.target);lastTarget.copy(ctl.target);
  for(const p of visible){const m=meshes.get(p.id);m.visible=display==='surface';if(m.visible){
-  m.userData.useOuter=exterior&&outerSurfaces.has(p.id);
+  m.userData.useOuter=refine.includes(p);
   if(m.userData.useOuter)m.userData.outerSurface=outerSurfaces.get(p.id);
   const level=quality&&m.userData.hdNormals&&!focused?(near.has(p.id)&&mode!=='arm'&&mode!=='breath'?2:1):0;
   surfaceFor(m,mode,level);
@@ -294,7 +300,7 @@ async function refresh(){
  if(display==='surface'&&quality&&enriched.length)$('legend').textContent=focused?(donor?(donor==='female'?'女性':'男性')+'标本 · 0.25 mm 重建':'配准高清原面')+' · '+focusedHD(focused).triangles.toLocaleString()+' 个三角面':'接触轮廓保持 · '+enriched.length+' 个部件使用高清表面法线 · 点击结构可近看原面';
  if(!focused&&display==='surface'&&quality){
   if(mode==='body'&&active.has('muscular'))$('legend').textContent='图谱肌骨 · 肌束纹理为程序示意';
-  if(mode==='outer')$('legend').textContent=exterior&&groomParts.length?'扫描皮纹 · 三维发束与睫毛':'图谱外皮 · 选择面部或眉发际可看单丝';
+  if(mode==='outer')$('legend').textContent=headClose?'扫描皮纹 · 三维发束与睫毛':'外皮 · 肌骨轮廓与分区肤色';
  }
  if(display==='slice')await section();
 }
@@ -480,7 +486,7 @@ let elapsed=0,pumpTime=0,previous=0;function tick(now){requestAnimationFrame(tic
    const length=[.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].filter(n=>n<=mmPerPx*85).at(-1)||.01;
    scale.style.width=Math.round(length/mmPerPx)+'px';scale.textContent=length<1?Math.round(length*1000)+' µm':length+' mm';
   }
-  if(mode==='body'&&!focused&&display==='surface'){
+  if((mode==='body'||mode==='outer')&&!focused&&display==='surface'){
    // Keep millimetre-scale contacts distinguishable even in full-body framing.
    const near=Math.max(.05,camera.position.distanceTo(ctl.target)*.012);
    if(near!==camera.near){camera.near=near;camera.updateProjectionMatrix();}

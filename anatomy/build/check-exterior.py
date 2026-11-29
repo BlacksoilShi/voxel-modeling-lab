@@ -29,11 +29,27 @@ def audit():
     head,ref,body=[Grid(k) for k in ('head','reference','body')]
     meta=json.loads((DATA/'exterior-head.json').read_text())
     assert body.origin[2]+body.d/body.scale==head.origin[2]
-    total=0
+    old_body=Grid('body-reference')
+    body_meta=json.loads((DATA/'exterior-body.json').read_text())
+    assert body.origin==old_body.origin and body.page.shape==old_body.page.shape and body.scale==old_body.scale
+    total=old_total=changed=0
+    # Check local occupancy in each independent region, plus the neck interface.
+    bands={'torso':(920,1360,0,173),'arms':(825,1240,185,332),'hands':(645,797,212,334),
+           'knees':(330,420,25,151),'calves':(85,325,12,140),'feet':(-78,43,22,184)}
+    regional=dict.fromkeys(bands,0)
+    ax=abs(body.origin[0]+(np.arange(body.w)+.5)/body.scale)
     for k in range(len(body.page)):
         a=body.slab(k);assert a.max()<=6;total+=np.count_nonzero(a)
         assert not a[:,[0,-1]].any() and not a[:,:,[0,-1]].any()
-    assert total==json.loads((DATA/'exterior-body.json').read_text())['body']['occupied']
+        b=old_body.slab(k);old_total+=np.count_nonzero(b)
+        diff=a!=b;changed+=np.count_nonzero(diff)
+        if k==len(body.page)-1:assert not diff[-1].any()
+        z=body.origin[2]+(8*k+np.arange(8)+.5)/body.scale
+        for name,(lo,hi,left,right) in bands.items():
+            iz=(z>=lo)&(z<hi)
+            if iz.any():regional[name]+=int(diff[iz][:,:,(ax>=left)&(ax<right)].sum())
+    assert (total,old_total,changed)==(body_meta['body']['occupied'],body_meta['reference']['occupied'],body_meta['changed'])
+    assert all(regional.values())
     added=removed=gaps=old_count=new_count=profile_changed=front_changed=0
     depths={'noseLipsFront':[],'earSide':[],'hairRear':[]}
     for k in range(len(head.page)):
@@ -63,7 +79,7 @@ def audit():
     assert (old_count,new_count,added,removed)==(meta['reference']['occupied'],meta['head']['occupied'],meta['added'],meta['removed'])
     assert gaps>1000 and profile_changed>0 and front_changed>0
     summary={k:dict(rays=len(v),p95Mm=round(float(np.percentile(v,95)),2),maxMm=max(v)) for k,v in depths.items()}
-    return dict(bodyCells=int(total),headCells=int(new_count),added=int(added),removed=int(removed),
+    return dict(bodyCells=int(total),bodyChangedCells=int(changed),bodyChangesByRegion=regional,headCells=int(new_count),added=int(added),removed=int(removed),
                 changedProfileSilhouettePixels=int(profile_changed),changedFrontSilhouettePixels=int(front_changed),
                 posteriorRaysWithAirGapAtLeastHalfMm=int(gaps),orthographicDepthChanges=summary)
 if __name__=='__main__':

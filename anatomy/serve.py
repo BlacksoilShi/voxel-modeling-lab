@@ -65,6 +65,11 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError,KeyError,IndexError,AssertionError):return self.send_error(400)
         if url.path=='/':self.path='/viewer/index.html'
         return super().do_GET()
+class AtlasServer(ThreadingHTTPServer):
+    # A full portrait view opens several asset and texture requests together.
+    request_queue_size=128
+
+
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--port',type=int,default=8769);a=ap.parse_args()
-    server=ThreadingHTTPServer(('127.0.0.1',a.port),Handler);print(f'http://127.0.0.1:{server.server_port}',flush=True);server.serve_forever()
+    server=AtlasServer(('127.0.0.1',a.port),Handler);print(f'http://127.0.0.1:{server.server_port}',flush=True);server.serve_forever()

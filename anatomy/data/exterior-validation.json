@@ -1,5 +1,14 @@
 {
-  "bodyCells": 25526069,
+  "bodyCells": 25901974,
+  "bodyChangedCells": 17618633,
+  "bodyChangesByRegion": {
+    "torso": 5823524,
+    "arms": 2048192,
+    "hands": 142991,
+    "knees": 476729,
+    "calves": 1364885,
+    "feet": 428601
+  },
   "headCells": 61456184,
   "added": 18757962,
   "removed": 784439,

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from body_geometry import body_field
 from portrait_geometry import face_depth, lid_margins, drape_lid
 
 DATA=Path(__file__).resolve().parents[1]/'data'
@@ -43,6 +44,10 @@ def refine(part):
     u,w,y=(inverse.reshape(-1,3)+len(pos)).T;a,b,c=faces.T
     f=np.stack((a,u,y,u,b,w,y,w,c,u,w,y),axis=1).reshape(-1,3)
     if part['id']=='FJ2810':
+        body=v[:,2]<1412
+        offset_body=body_field().sample(v[body])
+        moved=body.copy();moved[body]=np.max(abs(offset_body),axis=1)>.002
+        v[body]+=offset_body
         x,y,z=v.T.copy()
         front=np.clip((-143-y)/12,0,1)
         region=(z>1424)&(z<1551)&(front>0)
@@ -61,7 +66,8 @@ def refine(part):
         tri=v[f];fn=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
         local=np.zeros_like(v)
         for col in f.T:np.add.at(local,col,fn)
-        normals[region]=unit(local[region])
+        recalc=region|moved
+        normals[recalc]=unit(local[recalc])
     if part['id']=='FJ2811':
         x,y,z=v.T.copy()
         u=(y+84.7+.16*(z-1507.5))/15.7;h=(z-1508)/25.5

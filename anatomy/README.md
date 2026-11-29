@@ -47,6 +47,7 @@ python3 anatomy/build/portrait-skin.py /tmp/anatomy-inputs/portrait
 python3 anatomy/build/groom.py
 python3 anatomy/build/portrait-groom.py
 python3 anatomy/build/outer-surface.py
+python3 anatomy/build/body_surface.py
 python3 anatomy/build/relations.py
 python3 anatomy/build/thorax.py
 python3 anatomy/build/facial-muscles.py /tmp/anatomy-inputs/face
@@ -113,6 +114,13 @@ python3 anatomy/build/audit-detail.py
 - [实机近看对照](previews/hd-audit.jpg)
 
 
+### 全身外形近看
+
+外皮模式提供躯干正面、肩背、肘与前臂、手背、膝部、小腿后侧和足背机位。锁骨、肩胛、肌腹、髌骨、跟腱以及手足腱脊的起伏同时用于外皮表面与 0.5 mm 身体实体格。近景的二十片甲面按末节骨方向投射到细化后的皮肤，四肢与胸前的体毛随皮肤曲面分布。这两类细节使用独立表面几何。模型表现的是图谱人物的静止外形。
+
+- [全身与局部实机近看](previews/body-portrait.jpg)
+- [同机位无纹理体素对照](previews/body-solid-comparison.jpg)
+
 ### 肌骨、外皮与发丝近看
 
 「全身肌骨」可直接定位肩胸、前臂或膝周。肌肉表面按各部件的长轴和分段中心生成随肌腹转向的束纹，用于辨读走向。束纹和皮肤毛孔均为程序材质。关闭「高清细节」可在原相机位置查看图谱基准面。
@@ -124,9 +132,9 @@ python3 anatomy/build/audit-detail.py
 
 ### 全身体素原形
 
-在「全身体素原形」里可选择全身、正面、侧面、背面、鼻唇、耳廓、后脑发束和手部。拖动旋转或播放环绕。原始占用对照在同一机位、格距和灯光下切换头部数据。皮肤、眼、耳和毛发使用同一灰模材质。显示器直接沿视线遍历占用格，命中首个非空格后写入该格的深度。普通光照使用占用梯度；「突出格面」把光照方向切向命中的立方体面。局部取样窗和轴位横切都读取同一份原始砖数据。
+在「全身体素原形」里可选择全身、正面、侧面、背面、鼻唇、耳廓、后脑发束和手部。拖动旋转或播放环绕。原始占用对照在同一机位、格距和灯光下切换全身数据。皮肤、眼、耳和毛发使用同一灰模材质。显示器直接沿视线遍历占用格，命中首个非空格后写入该格的深度。普通光照使用占用梯度；「突出格面」把光照方向切向命中的立方体面。局部取样窗和轴位横切都读取同一份原始砖数据。
 
-静止外形共有两个区域，颈部以下 0.5 mm，头部 0.25 mm。身体按原图谱外皮、体毛等标签采样。头部以同一套图谱为基准，鼻唇和外耳进行限于局部的体积塑形，上下睑缘沿皮肤开口生成，后脑与侧头发束沿发团引导线填入体素。造型参数为游戏模型设定。占用数量仅计算外部组织标签。静止实体原形与运动预设使用各自的数据，内部组织和联动仍在图谱预设中查看。
+静止外形共有两个区域，颈部以下 0.5 mm，头部 0.25 mm。身体从图谱外皮与体毛标签采样，再用同一组三维位移细化躯干、四肢和手足。原始身体占用和法线独立保留供同机位比较。头部以同一套图谱为基准，鼻唇和外耳进行限于局部的体积塑形，上下睑缘沿皮肤开口生成，后脑与侧头发束沿发团引导线填入体素。造型参数为游戏模型设定。占用数量仅计算外部组织标签。静止实体原形与运动预设使用各自的数据，内部组织和联动仍在图谱预设中查看。
 
 8³ 砖索引按 Z、Y、X 排列。0 为空，1–6 表示均一组织，16 起索引混合砖。每个混合砖按 X 最快顺序存 512 个四位标签。法线包由这些占用格滤波求梯度生成。重建流程如下。
 
@@ -134,6 +142,7 @@ python3 anatomy/build/audit-detail.py
 python3 anatomy/build/exterior-voxels.py body
 python3 anatomy/build/exterior-voxels.py head
 python3 anatomy/build/exterior-normals.py body
+python3 anatomy/build/exterior-normals.py body-reference
 python3 anatomy/build/exterior-normals.py head
 python3 anatomy/build/exterior-normals.py reference
 python3 anatomy/build/check-exterior.py
