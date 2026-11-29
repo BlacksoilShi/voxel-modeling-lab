@@ -3,6 +3,9 @@
 export const vertex = `
 uniform float pitch;
 uniform vec2 viewport;
+#ifdef CELL_QUAD
+attribute vec3 cellCoord;
+#endif
 attribute vec3 ink;
 attribute vec3 surface;
 #ifdef LOCAL_PLANE
@@ -12,14 +15,8 @@ varying vec4 plane;
 #ifdef MECHANICAL_FIELD
 attribute vec4 distanceLower;
 attribute vec4 distanceUpper;
-attribute vec3 fieldNormal;
-attribute vec3 normalDx;
-attribute vec3 normalDy;
-attribute vec3 normalDz;
-attribute vec3 fieldColour;
-attribute vec3 colourDx;
-attribute vec3 colourDy;
-attribute vec3 colourDz;
+attribute vec4 normalA, normalB, normalC;
+attribute vec4 colourA, colourB, colourC;
 varying vec4 bottom, top;
 varying mat3 normalGradient, colourGradient;
 uniform bool reconstruct;
@@ -31,20 +28,30 @@ varying vec3 centerView;
 varying vec2 pixelCenter;
 
 void main() {
-    centerView = (viewMatrix * vec4((position + .5) * pitch, 1.)).xyz;
+#ifdef CELL_QUAD
+    vec3 grid = cellCoord;
+#else
+    vec3 grid = position;
+#endif
+    centerView = (viewMatrix * vec4((grid + .5) * pitch, 1.)).xyz;
     gl_Position = projectionMatrix * vec4(centerView, 1.);
     pixelCenter = (.5 * gl_Position.xy + .5) * viewport;
-    gl_PointSize = max(2., ceil(1.733 * pitch * projectionMatrix[1][1] * viewport.y * .5) + 2.);
+    float diameter = max(2., ceil(1.733 * pitch * projectionMatrix[1][1] * viewport.y * .5) + 2.);
+#ifdef CELL_QUAD
+    gl_Position.xy += position.xy * diameter / viewport;
+#else
+    gl_PointSize = diameter;
+#endif
     rgb = ink;
     normalW = surface;
 #ifdef MECHANICAL_FIELD
     bottom = distanceLower / 64.;
     top = distanceUpper / 64.;
-    normalGradient = mat3(normalDx,normalDy,normalDz) / 127.;
-    colourGradient = mat3(colourDx,colourDy,colourDz) / 127.;
+    normalGradient = mat3(vec3(normalA.w,normalB.xy),vec3(normalB.zw,normalC.x),normalC.yzw) / 127.;
+    colourGradient = mat3(vec3(colourA.w,colourB.xy),vec3(colourB.zw,colourC.x),colourC.yzw) / 127.;
     if (reconstruct && block < .99) {
-        normalW = fieldNormal / 127.;
-        rgb = (fieldColour + 128.) / 255.;
+        normalW = normalA.xyz / 127.;
+        rgb = (colourA.xyz + 128.) / 255.;
     }
 #endif
 #ifdef LOCAL_PLANE
@@ -127,6 +134,9 @@ void main() {
 #ifdef LOCAL_PLANE
     bool usePlane = reconstruct && block < .99 && plane.w >= -1.;
 #ifdef MECHANICAL_FIELD
+#ifdef BOUNDED_EDGES
+    if (reconstruct && block < .99 && bottom.x <= -2.) discard;
+#endif
     if (reconstruct && block < .99 && plane.w < -1.) discard;
     if (reconstruct && block < .99 && bottom.x > -2.) {
         // Cast in cell-local units to avoid loss of precision near grazing angles.

@@ -1,5 +1,7 @@
 import * as T from 'three';
 import {vertex, fragment, lighting, resolveFragment} from './voxel-surface.js';
+import { updateCloseView } from './close-voxels.js';
+import { mechanicalEdges } from './mechanical-edges.js';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('canvas'),status=$('#status');
 const labels={skin:'原作皮肤与口腔',eyes:'眼球与眼角',strands:'头发眉毛胡须',lashes:'睫毛',hat:'帽子',jacket:'外套与护肩',sweater:'毛衣',pants:'裤子与护膝',boots:'靴子',glove:'手套',satchel:'挎包与工具',mechanical:'机械左臂',underbody:'衣下补建皮肤',bone:'配准骨架',hairbase:'毛发预览壳'};
@@ -7,7 +9,27 @@ const defaults=Object.keys(labels).filter(k=>!['bone','underbody','hairbase'].in
 const selected=new Set(defaults),cache=new Map(),buffers=new Map();
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const camera=new T.OrthographicCamera(-1,1,1,-1,1,15000);camera.up.set(0,0,1);
-const scene=new T.Scene(),control=new OrbitControls(camera,canvas);control.minZoom=.35;control.maxZoom=35;
+const scene=new T.Scene(),control=new OrbitControls(camera,canvas);control.zoomToCursor=true;
+const nearestSpan=2, farthestSpan=8000;
+const spanLabel=document.querySelector('#span');
+const wheelBefore=new T.Vector3(),wheelAfter=new T.Vector3();
+// Normalise line-wheel, pixel-trackpad and browser pinch deltas in CSS pixels.
+canvas.addEventListener('wheel',event=>{
+ if(!control.enabled || !control.enableZoom || !event.deltaY)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const rect=canvas.getBoundingClientRect();
+ const unit=event.deltaMode===1?16:event.deltaMode===2?rect.height:1;
+ const delta=T.MathUtils.clamp(event.deltaY*unit*(event.ctrlKey?4:1),-640,640);
+ const zoom=T.MathUtils.clamp(camera.zoom*Math.exp(-delta*.0024),control.minZoom,control.maxZoom);
+ if(zoom===camera.zoom)return;
+ const x=2*(event.clientX-rect.left)/rect.width-1,y=1-2*(event.clientY-rect.top)/rect.height;
+ wheelBefore.set(x,y,0).unproject(camera);
+ camera.zoom=zoom;camera.updateProjectionMatrix();
+ wheelAfter.set(x,y,0).unproject(camera);
+ wheelBefore.sub(wheelAfter);
+ camera.position.add(wheelBefore);control.target.add(wheelBefore);control.update();render();
+ if(model&&!motion&&!$('#test').value&&lastLod!==lod())refresh();
+},{capture:true,passive:false});
 scene.add(new T.HemisphereLight(0xfff5e8,0xb6c4d4,1.8));
 const sun=new T.DirectionalLight(0xffe9cb,2);sun.position.set(-1100,-1800,2400);scene.add(sun);
 const rim=new T.DirectionalLight(0xc9e8ff,1);rim.position.set(800,900,1200);scene.add(rim);
@@ -23,14 +45,44 @@ const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,transparent:tr
  vertexShader:`varying vec2 tc;void main(){tc=uv;gl_Position=vec4(position.xy,0.,1.);}`,
  fragmentShader:resolveFragment});
 screen.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
+// Read one depth sample only on a deliberate focus gesture, including the true
+// voxel intersection depth. Move the orbit pivot onto the clicked surface.
+const pickTarget=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
+const pickScene=new T.Scene(),pickPixel=new Uint8Array(4);
+const pickDepth=new T.ShaderMaterial({
+ depthTest:false,depthWrite:false,
+ uniforms:{depth:{value:surfaceTarget.depthTexture},point:{value:new T.Vector2()}},
+ vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform sampler2D depth;uniform vec2 point;void main(){
+   float q=min(16777215.,floor(texture2D(depth,point).r*16777215.+.5));
+   gl_FragColor=vec4(floor(q/65536.),mod(floor(q/256.),256.),mod(q,256.),255.)/255.;
+ }`
+});
+pickScene.add(new T.Mesh(screen.children[0].geometry,pickDepth));
+canvas.addEventListener('dblclick',e=>{
+ if(motion || scheduled || !model)return;
+ const rect=canvas.getBoundingClientRect();
+ const uv=pickDepth.uniforms.point.value.set((e.clientX-rect.left)/rect.width,1-(e.clientY-rect.top)/rect.height);
+ renderer.setRenderTarget(pickTarget);renderer.render(pickScene,screenCamera);
+ renderer.readRenderTargetPixels(pickTarget,0,0,1,1,pickPixel);renderer.setRenderTarget(null);
+ const depth=(65536*pickPixel[0]+256*pickPixel[1]+pickPixel[2])/16777215;
+ if(depth>=1)return;
+ const hit=new T.Vector3(2*uv.x-1,2*uv.y-1,2*depth-1).unproject(camera);
+ const offset=camera.position.clone().sub(control.target);
+ control.target.copy(hit);camera.position.copy(hit).add(offset);control.update();render();
+});
 function render(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{
- scheduled=false;camera.updateMatrixWorld();camRot.setFromMatrix4(camera.matrixWorld);
+ scheduled=false;camera.updateMatrixWorld();
+ const span=base/camera.zoom;
+ spanLabel.textContent='视野高度 '+(span<10?span.toFixed(1):Math.round(span))+' mm';camRot.setFromMatrix4(camera.matrixWorld);
  if(motion){renderer.setRenderTarget(null);renderer.render(scene,camera);return;}
+ for(const obj of scene.children)if(obj.visible&&obj.isPoints)updateCloseView(obj,camera,viewport,maxPointSize);
  post.uniforms.mmPerPixel.value=base/(camera.zoom*viewport.y);
  renderer.setRenderTarget(surfaceTarget);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(screen,screenCamera);
 });}
 const displaySize=new T.Vector2();
 const gl=renderer.getContext();
+const maxPointSize=gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1];
 const targetLimit=Math.min(renderer.capabilities.maxTextureSize,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
 function size(){
  const w=stage.clientWidth,h=stage.clientHeight;
@@ -46,7 +98,7 @@ function size(){
  camera.left=-base*w/h/2;camera.right=-camera.left;camera.top=base/2;camera.bottom=-base/2;
  camera.updateProjectionMatrix();render();
 }
-function cameraAt(center,span,direction){base=span;camera.zoom=1;control.target.fromArray(center);camera.position.copy(control.target).add(new T.Vector3(...direction).normalize().multiplyScalar(4300));size();control.update();}
+function cameraAt(center,span,direction){base=span;control.minZoom=span/farthestSpan;control.maxZoom=span/nearestSpan;camera.zoom=1;control.target.fromArray(center);camera.position.copy(control.target).add(new T.Vector3(...direction).normalize().multiplyScalar(4300));size();control.update();}
 function setView(v){const presets={body:[[180,0,920],2020,[.18,-1,.10]],face:[[0,-45,1660],370,[.32,-1,.08]],profile:[[0,-42,1660],370,[1,.06,.03]],nape:[[0,-40,1650],390,[.32,1,.1]],back:[[180,0,920],2020,[-.24,1,.13]],hydraulics:[[510,-15,1497],177,[-.08,-1,.38]],hand:[[820,-5,1490],420,[.45,-1,.53]]};cameraAt(...presets[v]);}
 function lod(){return !$('#fine').checked && base/camera.zoom>690?'lod':'fine';}
 control.addEventListener('change',()=>{render();if(model&&!motion&&!$('#test').value&&lastLod!==lod())refresh();});
@@ -73,14 +125,20 @@ async function object(group,level,source){
    const fields=new Int8Array(await bytes('mechanical'+(coarse?'-lod':'')+'-field'));
    if(fields.length!==32*n)throw Error('机械表面数据与体素数量不符');
    const packed=new T.InterleavedBuffer(fields,32);
-   const styles=[['distanceLower',4,0],['distanceUpper',4,4],['fieldNormal',3,8],
-                 ['normalDx',3,11],['normalDy',3,14],['normalDz',3,17],['fieldColour',3,20],
-                 ['colourDx',3,23],['colourDy',3,26],['colourDz',3,29]];
+   const styles=[['distanceLower',4,0],['distanceUpper',4,4],['normalA',4,8],['normalB',4,12],
+                 ['normalC',4,16],['colourA',4,20],['colourB',4,24],['colourC',4,28]];
    for(const [name,width,offset] of styles)geo.setAttribute(name,new T.InterleavedBufferAttribute(packed,width,offset,false));
    defines.MECHANICAL_FIELD=1;
+   if(!coarse)defines.BOUNDED_EDGES=1;
  }
  const mat=new T.ShaderMaterial({defines,vertexShader:vertex,fragmentShader:fragment,uniforms:{reconstruct:{value:$('#aa').checked},pitch:{value:pitch},camRot:{value:camRot},viewport:{value:viewport},proj:{value:camera.projectionMatrix},block:{value:.025},fiber:{value:['strands','lashes'].includes(group)?1:0},gloss:{value:group==='eyes'?.80:group==='mechanical'?.21:.025}}});
- obj=new T.Points(geo,mat);obj.userData.ranges=Object.fromEntries(parts.map(p=>[p.id,[coarse?p.lodOffset:p.offset,coarse?p.lodCount:p.count]]));
+ obj=new T.Points(geo,mat);
+ if(defines.BOUNDED_EDGES){
+   obj.userData.edges=mechanicalEdges(await bytes('mechanical-edges'),v,parts,pitch,camRot);
+   obj.add(obj.userData.edges);
+   buffers.delete('mechanical-edges');
+ }
+ obj.userData.ranges=Object.fromEntries(parts.map(p=>[p.id,[coarse?p.lodOffset:p.offset,coarse?p.lodCount:p.count]]));
  }else{
  const buf=await bytes('mesh'),dv=new DataView(buf),nv=parts.reduce((n,p)=>n+p.vertices,0),nf=parts.reduce((n,p)=>n+p.triangles,0);
  const v=new Float32Array(nv*3),c=new Uint8Array(nv*3),ix=new Uint32Array(nf*3);let vi=0,fi=0;const ranges={};
@@ -102,8 +160,10 @@ async function refresh(){
  const objs=await Promise.all(groups.map(g=>object(g,level,mode==='mesh'&&!['strands','lashes','bone','underbody'].includes(g))));
  if(ticket!==serial)return;for(const o of scene.children)if(o.userData.group)o.visible=false;
  let count=0;for(const o of objs){o.visible=true;const range=id?o.userData.ranges[id]:[0,Infinity];o.geometry.setDrawRange(...range);if(o.material.uniforms?.block){o.material.uniforms.block.value=$('#block').checked?1:.025;o.material.uniforms.reconstruct.value=$('#aa').checked;}
+ const edges=o.userData.edges;
+ if(edges){edges.visible=$('#aa').checked&&!$('#block').checked;edges.geometry.setDrawRange(...(id?edges.userData.ranges[id]:[0,Infinity]));}
  if(o.isPoints)count+=id?range[1]:o.geometry.attributes.position.count;}
- status.textContent=(mode==='mesh'?'源网格 · 毛发曲线与图谱层沿用体素':(level==='lod'?'全身体素 · 2.5 mm 预览':'精细体素 · 按部位 0.22–2.5 mm'))+'　'+(count?(count/10000).toFixed(1)+' 万格　':'')+'拖动旋转 · 滚轮缩放';render();}catch(e){status.textContent='载入失败 '+e.message;console.error(e);}
+ status.textContent=(mode==='mesh'?'源网格 · 毛发曲线与图谱层沿用体素':(level==='lod'?'全身体素 · 2.5 mm 预览':'精细体素 · 按部位 0.22–2.5 mm'))+'　'+(count?(count/10000).toFixed(1)+' 万格　':'')+'拖动旋转 · 指向细节滚轮缩放 · 双击设旋转中心';render();}catch(e){status.textContent='载入失败 '+e.message;console.error(e);}
 }
 function checkLayers(){for(const b of document.querySelectorAll('#layers input'))b.checked=selected.has(b.value);}
 function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));refresh();}
