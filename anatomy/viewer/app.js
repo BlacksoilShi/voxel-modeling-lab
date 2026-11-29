@@ -159,8 +159,26 @@ function correctedGeometry(state,key){
   }
  (state.corrected??={})[key]=g;return g;
 }
+// Resting gaze for the portrait. Keep globe layers concentric while aiming at one point.
+function portraitGaze(mesh,enabled){
+ const state=mesh.userData;
+ if(!state.eyeAim&&enabled){
+  const name=state.p.name.toLowerCase();
+  if(state.p.group!=='sensory'||!/cornea|iris|sclera|lens|choroid|retina|eyeball|vitreous|corona ciliaris/.test(name))return;
+  const left=name.includes('left');
+  const pivot=new T.Vector3(left?29.16:-30.47,-152.,1518.07);
+  const iris=new T.Vector3(left?29.76:-31.08,-161.16,1517.74);
+  const gaze=new T.Vector3(-.65,-1800,1518.07);
+  const rotation=new T.Quaternion().setFromUnitVectors(iris.sub(pivot).normalize(),gaze.sub(pivot).normalize());
+  state.eyeAim={rotation,translation:pivot.clone().sub(pivot.clone().applyQuaternion(rotation))};
+ }
+ if(!state.eyeAim)return;
+ if(enabled){mesh.quaternion.copy(state.eyeAim.rotation);mesh.position.copy(state.eyeAim.translation);}
+ else{mesh.quaternion.identity();mesh.position.set(0,0,0);}
+}
 function surfaceFor(mesh,key,level){
  const state=mesh.userData,p=state.p;
+ portraitGaze(mesh,!focused&&hdOn()&&key==='outer');
  state.rest??={geometry:mesh.geometry,material:mesh.material};
  const moving=key==='heart'||key==='neck',wall=p.group==='cardiac'&&/wall/i.test(p.name);
  if(focused&&hdOn()&&state.sources?.[donor||'atlas']){
@@ -355,7 +373,7 @@ let start;canvas.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);
  if(beating){$('info').textContent='暂停心动后可点选当前姿态的结构。';return;}
  if(Math.abs(pose.angle.value)+Math.abs(pose.yaw.value)+Math.abs(pose.breath.value)>.001){$('info').textContent='视角复位后可拾取原始图谱表面。屈肘帧可在体素横切中检查。';return;}
  const h=mode==='heart'?cardiacHit(e):hit(e);
- if(h){selected=h.object.userData.p;lastHit=h.point.clone();explain(selected);}
+ if(h){selected=h.object.userData.p;lastHit=h.object.userData.eyeAim?h.object.worldToLocal(h.point.clone()):h.point.clone();explain(selected);}
 });
 async function showPatch(){
  if(mode==='solid'){

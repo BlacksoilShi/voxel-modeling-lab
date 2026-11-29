@@ -75,14 +75,18 @@ def main(folder):
     # This scan has closed lids. Remove its brow/lid pigment before transfer:
     # the atlas supplies an open aperture and separately groomed eyebrows.
     yy,xx=np.indices(albedo.shape[:2])/np.array(albedo.shape[:2])[:,None,None]
-    eye=np.maximum(0,1-((np.abs(xx-.5)-.073)/.073)**4-((yy-.282)/.055)**4)
-    mix=np.clip(eye*2,0,1)
+    eye=((np.abs(xx-.5)-.073)/.075)**4+((yy-.292)/.069)**4
+    mix=np.clip((1.25-eye)/.68,0,1)
+    mix=mix**2*(3-2*mix)
     valid=1-mix
     weight=np.maximum(.001,gaussian_filter(valid,28))
     for channel in albedo.transpose(2,0,1):
         healed=gaussian_filter(channel*valid,28)/weight
-        donor=np.roll(channel,65,axis=0)
-        channel[:]=channel*(1-mix)+(healed+donor-gaussian_filter(donor,2.5))*mix
+        forehead=channel[178:216,456:565]
+        pores=forehead-gaussian_filter(forehead,2.5)
+        grain=np.pad(pores,((0,pores.shape[0]),(0,pores.shape[1])),mode='symmetric')
+        iy,ix=np.indices(channel.shape)
+        channel[:]=channel*(1-mix)+(healed+.45*grain[iy%grain.shape[0],ix%grain.shape[1]])*mix
     heightmap=np.asarray(Image.open(folder/'Infinite-Level_02_Disp_NoSmoothUV-4096.jpg').convert('L'),dtype='f4')
     # A periodic forehead patch provides body-scale pore relief without facial landmarks.
     def detail_tile(source):

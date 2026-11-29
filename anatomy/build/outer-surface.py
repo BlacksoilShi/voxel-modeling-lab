@@ -46,7 +46,7 @@ def refine(part):
         x,y,z=v.T.copy()
         front=np.clip((-143-y)/12,0,1)
         region=(z>1424)&(z<1551)&(front>0)
-        v[region,1]-=front[region]*face_depth(x[region],z[region])
+        v[region,1]-=front[region]*face_depth(x[region],z[region],y[region])
         # Restore modeled lid rolls along the actual aperture, preserving its corners.
         for side,upper,curve in lid_margins():
             xx,yy,zz=curve.T
@@ -56,7 +56,7 @@ def refine(part):
             dz=z[sel]-zc
             rim=np.exp(-.5*(dz/3.1)**2)*np.exp(-.5*((y[sel]-yc)/5.5)**2)
             v[sel,2]+=rim*np.interp(xc,xx,drape_lid(side,upper,curve))
-            v[sel,1]-=weight*(1.05*np.exp(-.5*((dz-(1.2 if upper else -.5))/1.55)**2)-.88*np.exp(-.5*((dz-(4.5 if upper else -4.1))/1.12)**2))
+            v[sel,1]-=weight*(.58*np.exp(-.5*((dz-(1.1 if upper else -.4))/1.8)**2)-.35*np.exp(-.5*((dz-(4.5 if upper else -4.1))/1.45)**2))
         # Recompute local lighting normals from the sculpted face, including shared edges.
         tri=v[f];fn=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
         local=np.zeros_like(v)

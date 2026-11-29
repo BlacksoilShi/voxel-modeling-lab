@@ -82,15 +82,15 @@ def main():
         pts[:,2]+=drape_lid(side,upper,pts)
         pts=pts[np.argsort(pts[:,0]*side)]
         arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]
-        n=92 if upper else 51
+        n=84 if upper else 40
         for j in range(n):
             u=(j+rng.uniform(.05,.95))/n
             root=np.array([np.interp(arc[-1]*u,arc,col) for col in pts.T])
-            length=(2.5+4.9*np.sin(np.pi*u*.89))*(1 if upper else .52)*rng.uniform(.80,1.1)
+            length=(2.2+3.8*np.sin(np.pi*u*.89))*(1 if upper else .43)*rng.uniform(.67,1.12)
             t=np.linspace(0,1,8)
-            drift=side*(.20+.75*u+rng.uniform(-.12,.12))
+            drift=side*(.12+.64*u+.13*np.sin(u*43)+rng.uniform(-.18,.18))
             curve=root+length*np.column_stack((drift*t,-.79*t+.38*t*t,(1 if upper else -1)*(.09*t+.64*t*t)))
-            lashes.append(curve);radii.append(rng.uniform(.046,.061));tones.append(rng.integers(0,75))
+            lashes.append(curve);radii.append(rng.uniform(.034,.054));tones.append(rng.integers(18,105))
     strands('lashes',lashes,radii,tones)
     print(len(paths),'locks,',len(strays),'loose strands,',len(lashes),'lashes')
 

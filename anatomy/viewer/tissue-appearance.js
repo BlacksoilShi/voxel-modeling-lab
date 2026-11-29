@@ -108,27 +108,27 @@ function finish(shader,kind){
     float faceX=abs(tissueP.x+.65);
     // Leave the recipient's lid openings, eyebrows and lip boundary in their own positions.
     vec2 orbit=vec2((faceX-30.)/18.,(tissueP.z-1518.)/8.5);
-    vec2 brow=vec2((faceX-30.)/24.,(tissueP.z-1537.)/6.);
     float front=1.-smoothstep(-151.,-125.,tissueP.y);
-    fade*=mix(1.,smoothstep(.8,1.42,length(orbit))*smoothstep(.74,1.30,length(brow)),front);
+    float orbitalBlend=smoothstep(.82,1.75,length(orbit));
+    fade*=mix(1.,.76+.24*orbitalBlend,front);
     vec2 lips=vec2((tissueP.x+.65)/28.,(tissueP.z-1457.)/12.);
     fade*=mix(1.,.80+.20*smoothstep(.83,1.2,length(lips)),front);
     vec3 complexion=scan.rgb*vec3(1.05,.99,.96);
     diffuseColor.rgb=mix(diffuseColor.rgb,complexion,fade*.85);
-    detailHeight+=fade*(scan.a-.5)*.64;
+    detailHeight+=fade*(scan.a-.5)*.18*mix(1.,smoothstep(1.15,2.15,length(orbit)),front);
     vec2 nostril=vec2((faceX-8.1)/3.55,(tissueP.z-1481.-.10*faceX)/1.75);
     float cavity=exp(-.57*dot(nostril,nostril))*front;
     diffuseColor.rgb*=1.-.57*cavity;
     float mouthZ=1457.15-.045*faceX+.35*cos(faceX*.21);
     float crease=exp(-.5*pow((tissueP.z-mouthZ)/.73,2.))*(1.-smoothstep(16.,25.,faceX))*front;
-    diffuseColor.rgb*=1.-.19*crease;
+    diffuseColor.rgb*=1.-.09*crease;
     // Subtle broken pigmentation and relief on the neck, torso and limbs.
     vec3 texP=tissueP*.053;
     vec2 shift=.11*drift;
     vec3 bodyDetail=texture2D(bodyGrain,texP.yz+shift).rgb*weights.x+
                     texture2D(bodyGrain,texP.xz+shift).rgb*weights.y+
                     texture2D(bodyGrain,texP.xy+shift).rgb*weights.z;
-    detailHeight+=(bodyDetail.g-.5)*.11;
+    detailHeight+=(bodyDetail.g-.5)*mix(.11,.022,fade);
     diffuseColor.rgb*=1.+(bodyDetail.rbr-.5)*vec3(.030,.041,.045);
     float mottling=grain(tissueP.xz*.041+grain(tissueP.yz*.063))-.5;
     diffuseColor.rgb*=1.+vec3(.052,.088,.099)*mottling*(1.-fade);
@@ -169,17 +169,46 @@ export function outerMaterial(p,geometry){
   const name=p.name.toLowerCase();
   if(/tarsal plate|anterior chamber/.test(name))return pickOnlyMaterial;
   if(name.includes('cornea')){
-    if(!shared.has('cornea'))shared.set('cornea',new T.MeshPhongMaterial({color:0,specular:0xffffff,shininess:240,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.22}));
+    if(!shared.has('cornea'))shared.set('cornea',new T.ShaderMaterial({
+      transparent:true,depthWrite:false,
+      vertexShader:`varying vec3 surface,axis;
+        void main(){
+          vec3 center=vec3(position.x>0.?29.53:-30.84,-157.91,1517.91);
+          surface=(modelMatrix*vec4(position,1.)).xyz;
+          axis=mat3(modelMatrix)*(position-center);
+          gl_Position=projectionMatrix*viewMatrix*vec4(surface,1.);
+        }`,
+      fragmentShader:`varying vec3 surface,axis;
+        void main(){
+          vec3 ray=reflect(normalize(surface-cameraPosition),normalize(axis));
+          vec3 key=normalize(vec3(-1.25,-2.6,1.4));
+          vec3 right=normalize(cross(key,vec3(0.,0.,1.)));
+          vec3 up=cross(right,key);
+          vec2 panel=vec2(dot(ray,right)/.14,dot(ray,up)/.17);
+          float reflection=(1.-smoothstep(.55,1.35,length(panel)))*max(dot(ray,key),0.);
+          gl_FragColor=vec4(1.,.96,.88,.84*reflection);
+          #include <colorspace_fragment>
+        }`
+    }));
     return shared.get('cornea');
   }
   let tint='#cf9d87',opacity=1,roughness=.64;
   if(/cornea|anterior chamber|vitreous/.test(name)){tint='#e5edf2';opacity=name.includes('cornea')?.06:.014;roughness=.14;}
   else if(name.includes('sclera'))tint='#e4dbcd';
-  else if(name.includes('iris')){tint='#654732';roughness=.82;}
+  else if(name.includes('iris')){tint='#5e4031';roughness=.82;}
   else if(/lens|choroid|retina/.test(name)){tint='#0e0d0c';roughness=.94;}
   const key=tint+opacity;
   if(!shared.has(key)){
     const material=new T.MeshStandardMaterial({color:tint,roughness,transparent:opacity<1,opacity,depthWrite:opacity===1});
+    if(name.includes('sclera')){
+      material.onBeforeCompile=shader=>{
+        shader.vertexShader='varying vec3 eyePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\neyePos=position;');
+        shader.fragmentShader='varying vec3 eyePos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+          float corner=smoothstep(6.,12.,abs(abs(eyePos.x+.65)-30.35));
+          float lidShade=smoothstep(1516.,1522.,eyePos.z+.022*pow(abs(eyePos.x+.65)-30.35,2.));
+          diffuseColor.rgb*=mix(vec3(.98),vec3(.91,.77,.74),corner)*(1.-.23*lidShade);`);
+      };material.customProgramCacheKey=()=>'outer-sclera';
+    }
     if(name.includes('iris')){
       material.onBeforeCompile=shader=>{
         shader.vertexShader='varying vec3 eyePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\neyePos=position;');
@@ -188,7 +217,9 @@ export function outerMaterial(p,geometry){
           float r=length(iris),a=atan(iris.y,iris.x);
           float ray=.12*cos(49.*a+1.5*sin(11.*a)+1.2*r)+.08*sin(101.*a-.8*r);
           float limbus=smoothstep(4.9,6.2,r);
-          diffuseColor.rgb*=1.25+ray-.72*limbus;
+          float collarette=exp(-.5*pow((r-3.-.22*sin(15.*a))/.58,2.));
+          diffuseColor.rgb*=(1.17+ray-.55*limbus)*mix(vec3(1.),vec3(1.15,1.06,.92),collarette);
+          diffuseColor.rgb*=1.-.27*smoothstep(-1.5,4.8,iris.y+.018*iris.x*iris.x);
           diffuseColor.rgb=mix(vec3(.004,.0025,.0018),diffuseColor.rgb,smoothstep(2.15,2.55,r));
         `);
       };material.customProgramCacheKey=()=>'outer-iris';

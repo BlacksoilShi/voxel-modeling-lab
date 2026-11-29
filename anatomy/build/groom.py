@@ -23,7 +23,7 @@ def portrait_brows(part):
     from portrait_geometry import PART, plane
     from scipy.ndimage import gaussian_filter1d, map_coordinates
     rng=np.random.default_rng(9265)
-    xs=np.arange(-60,60.01,.25);zs=np.arange(1530,1552.01,.25)
+    xs=np.arange(-60,60.01,.25);zs=np.arange(1525,1554.01,.25)
     skin=np.full((len(zs),len(xs)),np.nan);mask=np.zeros_like(skin,bool)
     for k,z in enumerate(zs):
         for dest,key in ((skin,'FJ2810'),(mask,part['id'])):
@@ -42,10 +42,15 @@ def portrait_brows(part):
         xx=side*xs[idx];order=np.argsort(xx);xx=xx[order]
         lo=gaussian_filter1d(lo[order],3);hi=gaussian_filter1d(hi[order],3)
         n=1400;t=np.linspace(0,1,8)
-        fraction=rng.beta(1.45,1.65,n);x=xx.min()+fraction*np.ptp(xx)
+        fraction=rng.beta(1.72,1.84,n)
+        x=xx.min()+fraction*np.ptp(xx)+rng.normal(0,.72,n)
+        x=np.clip(x,xx.min()-.8,xx.max())
         cross=rng.beta(1.4,1.6,n);z=np.interp(x,xx,lo)*(1-cross)+np.interp(x,xx,hi)*cross
+        # A resting brow descends toward its medial end and arches over the outer iris.
+        z-=2.35+2.1*(1-fraction)**2-1.1*np.sin(np.pi*fraction)
+        z+=.45*side*(1-fraction)+rng.normal(0,.40,n)
         length=rng.uniform(2.8,6.0,n)*(.70+.30*np.sin(np.pi*fraction)**.65)
-        rise=(1.13*np.exp(-5*fraction)+.63-1.12*fraction-.95*cross+rng.normal(0,.11,n))
+        rise=(.86*np.exp(-5*fraction)+.64-.98*fraction-.68*cross+rng.normal(0,.17,n))
         xt=x[:,None]+length[:,None]*(.38+.65*fraction[:,None]+.14*t)*t
         zt=z[:,None]+length[:,None]*((rise[:,None]+.20)*t-.28*t*t)
         xt*=side
@@ -56,7 +61,7 @@ def portrait_brows(part):
     centers=np.concatenate(curves)
     origin=np.floor(centers.min((0,1)));n,steps,_=centers.shape
     data=struct.pack('<II3f',n,steps,*origin)+np.rint((centers-origin)*128).astype('<u2').tobytes()
-    data+=rng.integers(150,245,n,dtype='u1').tobytes()+rng.integers(20,210,n,dtype='u1').tobytes()
+    data+=rng.integers(123,220,n,dtype='u1').tobytes()+rng.integers(20,210,n,dtype='u1').tobytes()
     (DATA/('groom-'+part['id']+'.gz')).write_bytes(gzip.compress(data,6,mtime=0))
 
 

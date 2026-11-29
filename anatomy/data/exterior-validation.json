@@ -1,16 +1,16 @@
 {
   "bodyCells": 25526069,
-  "headCells": 57709572,
-  "added": 14780371,
-  "removed": 553460,
-  "changedProfileSilhouettePixels": 38618,
+  "headCells": 57713541,
+  "added": 14949091,
+  "removed": 718211,
+  "changedProfileSilhouettePixels": 38516,
   "changedFrontSilhouettePixels": 31292,
   "posteriorRaysWithAirGapAtLeastHalfMm": 353728,
   "orthographicDepthChanges": {
     "noseLipsFront": {
       "rays": 36288,
-      "p95Mm": 4.0,
-      "maxMm": 5.25
+      "p95Mm": 3.0,
+      "maxMm": 4.75
     },
     "earSide": {
       "rays": 14971,
